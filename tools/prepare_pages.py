@@ -96,14 +96,16 @@ def stage_comparison(dest, viewer, revision, routes, add_tab=True):
     next(item for item in catalog["objects"] if item["id"] == "portrait")["photo"] = (
         "data:image/jpeg;base64," + base64.b64encode(photo).decode("ascii"))
     report = f"downloads/{revision.lower()}/fit-validation.json"
-    case_size = load(routes[report])["assembled_size_xyz_mm"]
+    compact = revision == "D2.9"
+    case_size = load(routes[report])["bare_shell_size_xyz_mm" if compact else "assembled_size_xyz_mm"]
     label = revision
-    if "reference/d2.8/m25/geometry.json" in routes:
+    if not compact and "reference/d2.8/m25/geometry.json" in routes:
         label = revision + " · пробне дно M2,5"
         report = "reference/d2.8/m25/geometry.json"
         require(load(routes[report])["size_xyz_mm"] == case_size, "trial dimensions differ from comparison")
     catalog["enclosure"] = {"id": "enclosure", "name": label, "size": case_size,
-                            "basis": "Габарит складання за CAD, з ніжками", "url": "../" + report}
+                            "basis": ("Габарит корпусу за CAD, без накладних ніжок" if compact else
+                                      "Габарит складання за CAD, з ніжками"), "url": "../" + report}
     mac_size = catalog["mac"]["size"]
     case_area, mac_area = case_size[0] * case_size[1], mac_size[0] * mac_size[1]
 
@@ -125,7 +127,9 @@ def stage_comparison(dest, viewer, revision, routes, add_tab=True):
     page = Template((source / "page.html").read_text(encoding="utf-8")).substitute(
         revision=label, canonical=PAGES + "compare/", rows=''.join(rows), choices=choices,
         sources=''.join(sources), case_area=uk_number(case_area / 100), mac_area=uk_number(mac_area / 100),
-        depth_delta=uk_number(mac_size[1] - case_size[1]), height_delta=uk_number(case_size[2] - mac_size[2]),
+        depth_delta=uk_number(mac_size[1] - case_size[1]), height_delta=uk_number(abs(case_size[2] - mac_size[2])),
+        height_direction="нижчий" if case_size[2] < mac_size[2] else "вищий",
+        height_basis=" Габарит D2.9 вказано без накладних ніжок." if compact else "",
         area_delta=uk_number(100 * (1 - case_area / mac_area), places=1),
         shared_css=(viewer.parent / "d1/style.css").read_text(encoding="utf-8"),
         css=(source / "style.css").read_text(encoding="utf-8"),
@@ -239,11 +243,8 @@ def download_routes(routes, revision):
             Path(r).suffix in {".stl", ".step", ".sc", ".zip"}} | {f"reference/{tag}/mac-board-reference.glb"}
 
 
-def package(dest):
-    project = load(ROOT / "project.json")
-    if project["revision"] != "D2.8":
-        return package_legacy(dest)
-    manifest, routes = verify(ROOT)
+def package_d28(dest, manifest_path=None):
+    manifest, routes = verify(ROOT, manifest_path)
     require(manifest["revision"] == "D2.8", "D2.8 publication receipt is required")
     require(not dest.exists(), f"destination already exists; choose a new directory: {dest}")
     if "engineering_manifest" in manifest:
@@ -295,6 +296,52 @@ def package(dest):
     for page in ("compare/index.html", "d2.8/index.html", "d2.7/index.html", "d2.6/index.html"):
         check_html(dest, page)
     print(f"Organization Pages ready: {dest}; active D2.8 and D2.7 archive verified.")
+
+
+def package(dest):
+    project = load(ROOT / "project.json")
+    if project["revision"] == "D2.8":
+        return package_d28(dest)
+    if project["revision"] != "D2.9":
+        return package_legacy(dest)
+    require(not dest.exists(), f"destination already exists; choose a new directory: {dest}")
+    manifest, routes = verify(ROOT)
+    viewer = ROOT / "cad/solidcraft-m1/viewer/d28"
+    with TemporaryDirectory(prefix="compact-atlas-") as tmp:
+        rebuilt = Path(tmp) / "atlas"
+        subprocess.run(["node", str(viewer / "atlas-page/build.mjs"), "--d29", "--output", str(rebuilt)],
+                       cwd=ROOT, check=True)
+        require((rebuilt / "index.html").read_bytes() == routes["index.html"].read_bytes(),
+                "D2.9 atlas sources do not reproduce the published page")
+    archive = dest / "d2.8"
+    package_d28(archive, "release/d2.8-m25-atlas-manifest.json")
+    # Relative links inside the immutable D2.8 page resolve at its archive base.
+    # Preserve historic root URLs as well (including the original D2.8 page).
+    for child in archive.iterdir():
+        if child.name in {"index.html", "compare", "d2.8"}:
+            continue
+        if child.is_dir():
+            shutil.copytree(child, dest / child.name)
+        else:
+            shutil.copyfile(child, dest / child.name)
+    for route, source in routes.items():
+        target = inside(dest, route)
+        require(not target.exists(), f"D2.9 collides with an existing route: {route}")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+    stage_comparison(dest, viewer, manifest["revision"], routes, add_tab=False)
+    alias = dest / "d2.9/index.html"
+    alias.parent.mkdir()
+    alias.write_text('<!doctype html><html lang="uk"><meta charset="utf-8"><title>D2.9 · Enclosure Lab</title>'
+                     '<script>location.replace("../"+location.search+location.hash)</script>'
+                     '<meta http-equiv="refresh" content="0; url=../"><a href="../">D2.9 ↗</a></html>',
+                     encoding="utf-8", newline="\n")
+    home = check_html(dest, "index.html")
+    require(download_routes(routes, "D2.9") <= home.downloads, "missing D2.9 downloads")
+    for page in ("compare/index.html", "d2.9/index.html", "d2.8/index.html", "d2.8-original.html",
+                 "d2.8/compare/index.html", "d2.7/index.html", "d2.6/index.html"):
+        check_html(dest, page)
+    print(f"Organization Pages ready: {dest}; D2.9 compact trial, comparison and archives verified.")
 
 
 if __name__ == "__main__":

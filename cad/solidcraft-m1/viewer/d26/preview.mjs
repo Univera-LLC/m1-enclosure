@@ -16,7 +16,7 @@ const types={html:'text/html; charset=utf-8',md:'text/plain; charset=utf-8',txt:
 export async function startPreview(port=0, onlineArchives=false, buildCandidate=true, engineeringDir=null){
   // Serve verified paths only. No CAD tree, unrelated workspace files or .git directory are exposed.
   const python=process.env.PYTHON||(process.platform==='win32'?'python':'python3');
-  const pages=['D2.7','D2.8'].includes(manifest.revision)?join(await mkdtemp(join(tmpdir(),'enclosure-pages-')),'site'):null;
+  const pages=['D2.7','D2.8','D2.9'].includes(manifest.revision)?join(await mkdtemp(join(tmpdir(),'enclosure-pages-')),'site'):null;
   if(pages)execFileSync(python,[join(root,'tools/prepare_pages.py'),'--output',pages],{stdio:'inherit'});
   else execFileSync(python,[join(root,'tools/verify_release.py')],{stdio:'inherit'});
   const candidate=engineeringDir||join(root,'build/d26-viewer');

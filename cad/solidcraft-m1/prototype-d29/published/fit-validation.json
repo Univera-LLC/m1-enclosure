@@ -1,0 +1,1135 @@
+{
+  "revision": "D2.9 trial",
+  "status": "passed",
+  "physical_status": "NOT TESTED",
+  "units": "mm",
+  "basis": "Registered D2.8 board frame. +Y is external I/O. Z6 is underside of shell. Feet, desk and replacement leads are not modelled.",
+  "bare_shell_size_xyz_mm": [
+    167.0,
+    109.91,
+    35.4
+  ],
+  "outer_min_xyz_mm": [
+    -89.5,
+    -51.5,
+    6.0
+  ],
+  "outer_max_xyz_mm": [
+    77.5,
+    58.41,
+    41.4
+  ],
+  "inner_power_side_x_mm": -87.1,
+  "inner_front_y_mm": -49.1,
+  "roof_underside_z_mm": 39.0,
+  "fin_to_roof_mm": [
+    2.1,
+    2.1
+  ],
+  "fin_crests": 23,
+  "front_socket_clearance_mm": {
+    "seated": 5.95,
+    "insertion": 3.85
+  },
+  "power_side_plane_clearance_mm": {
+    "D2_POWER_SADDLE": 1.45,
+    "D2_CMTPD_FR4_GAUGE": 8.8,
+    "D2_MINI560_FR4_GAUGE": 8.8,
+    "D2_CMTPD_POPULATION_GAUGE": 4.8,
+    "D2_MINI560_POPULATION_GAUGE": 5.0,
+    "D2_CMTPD_SOLDER_GAUGE": 10.4,
+    "D2_MINI560_SOLDER_GAUGE": 10.4,
+    "D2_USB_C_SHELL_GAUGE": 5.55,
+    "D24_PD_DIELECTRIC_TONGUE": 6.845
+  },
+  "antenna_11_front_plane_gap_mm": 0.601,
+  "native_bodies": 16,
+  "component_pair_overlap_tests": 136,
+  "historical_antenna_static_checks": 48,
+  "continuous_motion": {
+    "Mac installation with rear panel seated": {
+      "steps_xyz_mm": [
+        [
+          0,
+          -2.1,
+          38
+        ],
+        [
+          0,
+          -2.1,
+          0.27
+        ],
+        [
+          0,
+          0,
+          0.27
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "rigid_pairs_and_moves": 6,
+      "slabs": 18,
+      "max_overlap_bound_mm3": 0.0
+    },
+    "panel vertical removal with lid, board and carrier removed": {
+      "steps_xyz_mm": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0.0,
+          0.0,
+          45.0
+        ]
+      ],
+      "leading_face_prisms": 380,
+      "max_overlap_bound_mm3": 8.881784197001252e-16
+    },
+    "loaded carrier with both boards and USB socket": {
+      "steps_xyz_mm": [
+        [
+          0,
+          -2.1,
+          49
+        ],
+        [
+          0,
+          -2.1,
+          0.27
+        ],
+        [
+          0,
+          0,
+          0.27
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "rigid_pairs_and_moves": 81,
+      "slabs": 25,
+      "max_overlap_bound_mm3": 0.0
+    },
+    "lid removal with all internals installed": {
+      "steps_xyz_mm": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          49
+        ]
+      ],
+      "rigid_pairs_and_moves": 12,
+      "slabs": 5,
+      "max_overlap_bound_mm3": 0.0
+    }
+  },
+  "port_entrance_and_mask_witnesses": [
+    "A1",
+    "A2",
+    "HDMI",
+    "TB1",
+    "TB2",
+    "RJ",
+    "audio",
+    "PD"
+  ],
+  "panel_stop_challenge_mm3": {
+    "up": 34.9997,
+    "down": 36.7698,
+    "to-wall": 2.202,
+    "to-cables": 11.114,
+    "left": 0.1449,
+    "right": 0.1449
+  },
+  "upper_guide_clearance_at_two_heights_mm": {
+    "-54.0": [
+      0.08,
+      0.08
+    ],
+    "69.5": [
+      0.08,
+      0.08
+    ]
+  },
+  "power_carrier_stop_challenges_mm3": {
+    "carrier before FR4": 0.9709,
+    "metal upper": 0.5505,
+    "metal lower": 1.1177,
+    "metal thrust": 1.037
+  },
+  "lid_fasteners": {
+    "D2_LID_FIXING_1": {
+      "axis_xy_mm": [
+        -62.0,
+        -47.0
+      ],
+      "lid_lift_blocked_mm3": 4.0333
+    },
+    "D2_LID_FIXING_2": {
+      "axis_xy_mm": [
+        70.0,
+        -47.0
+      ],
+      "lid_lift_blocked_mm3": 4.0333
+    },
+    "D2_LID_FIXING_3": {
+      "axis_xy_mm": [
+        -85.45,
+        27.0
+      ],
+      "lid_lift_blocked_mm3": 4.0333
+    },
+    "D2_LID_FIXING_4": {
+      "axis_xy_mm": [
+        72.5,
+        51.9
+      ],
+      "lid_lift_blocked_mm3": 4.0333
+    }
+  },
+  "clearance_to_relocated_side_post_mm": {
+    "D2_POWER_SADDLE": 2.9,
+    "D2_CMTPD_FR4_GAUGE": 4.8231,
+    "D2_MINI560_FR4_GAUGE": 10.0,
+    "D2_CMTPD_POPULATION_GAUGE": 1.25,
+    "D2_MINI560_POPULATION_GAUGE": 10.0,
+    "D2_CMTPD_SOLDER_GAUGE": 6.6387,
+    "D2_MINI560_SOLDER_GAUGE": 10.0,
+    "D2_USB_C_SHELL_GAUGE": 10.0,
+    "D24_PD_DIELECTRIC_TONGUE": 10.0
+  },
+  "power_side_installation": {
+    "seated_PD_to_post_mm": 1.25,
+    "min_post_to_loaded_carrier_mm": 0.55,
+    "phase_minimum_clearances_mm": [
+      {
+        "start_xyz_mm": [
+          0,
+          -2.1,
+          49
+        ],
+        "end_xyz_mm": [
+          0,
+          -2.1,
+          0.27
+        ],
+        "minimum_to_each_part_mm": {
+          "D2_POWER_SADDLE": 1.0762,
+          "D2_CMTPD_FR4_GAUGE": 4.55,
+          "D2_MINI560_FR4_GAUGE": 12.0,
+          "D2_CMTPD_POPULATION_GAUGE": 0.55,
+          "D2_MINI560_POPULATION_GAUGE": 12.0,
+          "D2_CMTPD_SOLDER_GAUGE": 6.15,
+          "D2_MINI560_SOLDER_GAUGE": 12.0,
+          "D2_USB_C_SHELL_GAUGE": 12.0,
+          "D24_PD_DIELECTRIC_TONGUE": 12.0
+        }
+      },
+      {
+        "start_xyz_mm": [
+          0,
+          -2.1,
+          0.27
+        ],
+        "end_xyz_mm": [
+          0,
+          0,
+          0.27
+        ],
+        "minimum_to_each_part_mm": {
+          "D2_POWER_SADDLE": 1.5583,
+          "D2_CMTPD_FR4_GAUGE": 4.7404,
+          "D2_MINI560_FR4_GAUGE": 12.0,
+          "D2_CMTPD_POPULATION_GAUGE": 1.25,
+          "D2_MINI560_POPULATION_GAUGE": 12.0,
+          "D2_CMTPD_SOLDER_GAUGE": 6.5418,
+          "D2_MINI560_SOLDER_GAUGE": 12.0,
+          "D2_USB_C_SHELL_GAUGE": 12.0,
+          "D24_PD_DIELECTRIC_TONGUE": 12.0
+        }
+      },
+      {
+        "start_xyz_mm": [
+          0,
+          0,
+          0.27
+        ],
+        "end_xyz_mm": [
+          0,
+          0,
+          0
+        ],
+        "minimum_to_each_part_mm": {
+          "D2_POWER_SADDLE": 2.9,
+          "D2_CMTPD_FR4_GAUGE": 4.7404,
+          "D2_MINI560_FR4_GAUGE": 12.0,
+          "D2_CMTPD_POPULATION_GAUGE": 1.25,
+          "D2_MINI560_POPULATION_GAUGE": 12.0,
+          "D2_CMTPD_SOLDER_GAUGE": 6.5418,
+          "D2_MINI560_SOLDER_GAUGE": 12.0,
+          "D2_USB_C_SHELL_GAUGE": 12.0,
+          "D24_PD_DIELECTRIC_TONGUE": 12.0
+        }
+      }
+    ],
+    "per_part_distance_report_cap_mm": 12.0,
+    "witness": {
+      "part": "D2_CMTPD_POPULATION_GAUGE",
+      "offset_xyz_mm": [
+        0.0,
+        -2.1,
+        13.4271
+      ],
+      "post_xyz_mm": [
+        -82.85,
+        27.0,
+        35.7
+      ],
+      "moving_xyz_mm": [
+        -82.3,
+        27.0,
+        35.7
+      ]
+    },
+    "relief": {
+      "horizontal_depth_mm": 0.7,
+      "ramp_starts_z_mm": 31.6,
+      "full_section_from_z_mm": 32.3,
+      "modeled_screw_tip_z_mm": 33.395,
+      "tip_above_full_section_mm": 1.095,
+      "engaged_post_height_mm": 5.605,
+      "display_pilot_xy_mm": [
+        2.5615,
+        2.5615
+      ],
+      "pilot_vertex_circle_diameter_mm": 2.6,
+      "min_pilot_to_outer_material_edge_mm": 1.2,
+      "pilot_to_PD_side_face_mm": 1.3,
+      "display_facets_min_pilot_ligament_mm": 1.2193
+    },
+    "scope": "Exact triangle sweeps vs isolated wall pillar for the three nominal carrier moves; intentionally seated contacts elsewhere excluded. No allowance for printed warp, screw length or hand tilt."
+  },
+  "power_vent_areas_mm2": {
+    "floor": 291.6,
+    "unblocked_at_carrier_underside": 216.81,
+    "free_fraction": 0.7435,
+    "roof": 233.68
+  },
+  "heat_set_post_sections": {
+    "native_display": [
+      {
+        "axis_xy_mm": [
+          -52.0,
+          -34.35
+        ],
+        "bearing_z_mm": 14.0,
+        "pocket_depth_mm": 5.13,
+        "plastic_under_mm": 2.87,
+        "section_bore_range_mm": [
+          3.1351,
+          3.1351
+        ],
+        "section_boss_range_mm": [
+          6.9794,
+          6.9794
+        ]
+      },
+      {
+        "axis_xy_mm": [
+          47.95,
+          -34.35
+        ],
+        "bearing_z_mm": 14.0,
+        "pocket_depth_mm": 5.13,
+        "plastic_under_mm": 2.87,
+        "section_bore_range_mm": [
+          3.1351,
+          3.1351
+        ],
+        "section_boss_range_mm": [
+          6.9794,
+          6.9794
+        ]
+      }
+    ],
+    "print_03": [
+      {
+        "axis_xy_mm": [
+          -52.0,
+          -34.35
+        ],
+        "bearing_z_mm": 14.0,
+        "pocket_depth_mm": 5.13,
+        "plastic_under_mm": 2.87,
+        "section_bore_range_mm": [
+          3.2,
+          3.2
+        ],
+        "section_boss_range_mm": [
+          6.9794,
+          7.0
+        ]
+      },
+      {
+        "axis_xy_mm": [
+          47.95,
+          -34.35
+        ],
+        "bearing_z_mm": 14.0,
+        "pocket_depth_mm": 5.13,
+        "plastic_under_mm": 2.87,
+        "section_bore_range_mm": [
+          3.2,
+          3.2
+        ],
+        "section_boss_range_mm": [
+          6.9794,
+          7.0
+        ]
+      }
+    ]
+  },
+  "main_vent_open_areas_mm2": [
+    1003.3591,
+    2075.4106
+  ],
+  "air_corridors": {
+    "M1-1-floor": {
+      "path_xyz_mm": [
+        [
+          12.9963,
+          -57.0,
+          4.5
+        ],
+        [
+          12.9963,
+          -45.5,
+          4.5
+        ],
+        [
+          12.9963,
+          -45.5,
+          10.3
+        ],
+        [
+          12.9963,
+          -44.38,
+          10.3
+        ],
+        [
+          12.9963,
+          -44.38,
+          28.2
+        ],
+        [
+          12.9963,
+          18.0,
+          28.2
+        ],
+        [
+          12.9963,
+          18.0,
+          44.0
+        ]
+      ],
+      "checks": 102
+    },
+    "M1-1-nose": {
+      "path_xyz_mm": [
+        [
+          12.9963,
+          -54.0,
+          11.25
+        ],
+        [
+          12.9963,
+          -44.38,
+          11.25
+        ],
+        [
+          12.9963,
+          -44.38,
+          28.2
+        ],
+        [
+          12.9963,
+          -13.0,
+          28.2
+        ],
+        [
+          12.9963,
+          -13.0,
+          44.0
+        ]
+      ],
+      "checks": 68
+    },
+    "M1-2-floor": {
+      "path_xyz_mm": [
+        [
+          6.72348,
+          -57.0,
+          4.5
+        ],
+        [
+          6.72348,
+          -45.5,
+          4.5
+        ],
+        [
+          6.72348,
+          -45.5,
+          10.3
+        ],
+        [
+          6.72348,
+          -44.38,
+          10.3
+        ],
+        [
+          6.72348,
+          -44.38,
+          28.2
+        ],
+        [
+          6.72348,
+          18.0,
+          28.2
+        ],
+        [
+          6.72348,
+          18.0,
+          44.0
+        ]
+      ],
+      "checks": 102
+    },
+    "M1-2-nose": {
+      "path_xyz_mm": [
+        [
+          6.72348,
+          -54.0,
+          11.25
+        ],
+        [
+          6.72348,
+          -44.38,
+          11.25
+        ],
+        [
+          6.72348,
+          -44.38,
+          28.2
+        ],
+        [
+          6.72348,
+          -13.0,
+          28.2
+        ],
+        [
+          6.72348,
+          -13.0,
+          44.0
+        ]
+      ],
+      "checks": 68
+    },
+    "M1-3-floor": {
+      "path_xyz_mm": [
+        [
+          0.45067,
+          -57.0,
+          4.5
+        ],
+        [
+          0.45067,
+          -45.5,
+          4.5
+        ],
+        [
+          0.45067,
+          -45.5,
+          10.3
+        ],
+        [
+          0.45067,
+          -44.38,
+          10.3
+        ],
+        [
+          0.45067,
+          -44.38,
+          28.2
+        ],
+        [
+          0.45067,
+          18.0,
+          28.2
+        ],
+        [
+          0.45067,
+          18.0,
+          44.0
+        ]
+      ],
+      "checks": 102
+    },
+    "M1-3-nose": {
+      "path_xyz_mm": [
+        [
+          0.45067,
+          -54.0,
+          11.25
+        ],
+        [
+          0.45067,
+          -44.38,
+          11.25
+        ],
+        [
+          0.45067,
+          -44.38,
+          28.2
+        ],
+        [
+          0.45067,
+          -13.0,
+          28.2
+        ],
+        [
+          0.45067,
+          -13.0,
+          44.0
+        ]
+      ],
+      "checks": 68
+    },
+    "M1-4-floor": {
+      "path_xyz_mm": [
+        [
+          -5.96617,
+          -57.0,
+          4.5
+        ],
+        [
+          -5.96617,
+          -45.5,
+          4.5
+        ],
+        [
+          -5.96617,
+          -45.5,
+          10.3
+        ],
+        [
+          -5.96617,
+          -44.38,
+          10.3
+        ],
+        [
+          -5.96617,
+          -44.38,
+          28.2
+        ],
+        [
+          -5.96617,
+          18.0,
+          28.2
+        ],
+        [
+          -5.96617,
+          18.0,
+          44.0
+        ]
+      ],
+      "checks": 102
+    },
+    "M1-4-nose": {
+      "path_xyz_mm": [
+        [
+          -5.96617,
+          -54.0,
+          11.25
+        ],
+        [
+          -5.96617,
+          -44.38,
+          11.25
+        ],
+        [
+          -5.96617,
+          -44.38,
+          28.2
+        ],
+        [
+          -5.96617,
+          -13.0,
+          28.2
+        ],
+        [
+          -5.96617,
+          -13.0,
+          44.0
+        ]
+      ],
+      "checks": 68
+    },
+    "M1-5-floor": {
+      "path_xyz_mm": [
+        [
+          -12.38808,
+          -57.0,
+          4.5
+        ],
+        [
+          -12.38808,
+          -45.5,
+          4.5
+        ],
+        [
+          -12.38808,
+          -45.5,
+          10.3
+        ],
+        [
+          -12.38808,
+          -44.38,
+          10.3
+        ],
+        [
+          -12.38808,
+          -44.38,
+          28.2
+        ],
+        [
+          -12.38808,
+          18.0,
+          28.2
+        ],
+        [
+          -12.38808,
+          18.0,
+          44.0
+        ]
+      ],
+      "checks": 102
+    },
+    "M1-5-nose": {
+      "path_xyz_mm": [
+        [
+          -12.38808,
+          -54.0,
+          11.25
+        ],
+        [
+          -12.38808,
+          -44.38,
+          11.25
+        ],
+        [
+          -12.38808,
+          -44.38,
+          28.2
+        ],
+        [
+          -12.38808,
+          -13.0,
+          28.2
+        ],
+        [
+          -12.38808,
+          -13.0,
+          44.0
+        ]
+      ],
+      "checks": 68
+    },
+    "M1-6-floor": {
+      "path_xyz_mm": [
+        [
+          -21.21048,
+          -57.0,
+          4.5
+        ],
+        [
+          -21.21048,
+          -45.5,
+          4.5
+        ],
+        [
+          -21.21048,
+          -45.5,
+          10.3
+        ],
+        [
+          -21.21048,
+          -44.38,
+          10.3
+        ],
+        [
+          -21.21048,
+          -44.38,
+          28.2
+        ],
+        [
+          -21.21048,
+          18.0,
+          28.2
+        ],
+        [
+          -21.21048,
+          18.0,
+          44.0
+        ]
+      ],
+      "checks": 102
+    },
+    "M1-6-nose": {
+      "path_xyz_mm": [
+        [
+          -21.21048,
+          -54.0,
+          11.25
+        ],
+        [
+          -21.21048,
+          -44.38,
+          11.25
+        ],
+        [
+          -21.21048,
+          -44.38,
+          28.2
+        ],
+        [
+          -21.21048,
+          -13.0,
+          28.2
+        ],
+        [
+          -21.21048,
+          -13.0,
+          44.0
+        ]
+      ],
+      "checks": 68
+    },
+    "M1-7-floor": {
+      "path_xyz_mm": [
+        [
+          -27.63288,
+          -57.0,
+          4.5
+        ],
+        [
+          -27.63288,
+          -45.5,
+          4.5
+        ],
+        [
+          -27.63288,
+          -45.5,
+          10.3
+        ],
+        [
+          -27.63288,
+          -44.38,
+          10.3
+        ],
+        [
+          -27.63288,
+          -44.38,
+          28.2
+        ],
+        [
+          -27.63288,
+          18.0,
+          28.2
+        ],
+        [
+          -27.63288,
+          18.0,
+          44.0
+        ]
+      ],
+      "checks": 102
+    },
+    "M1-7-nose": {
+      "path_xyz_mm": [
+        [
+          -27.63288,
+          -54.0,
+          11.25
+        ],
+        [
+          -27.63288,
+          -44.38,
+          11.25
+        ],
+        [
+          -27.63288,
+          -44.38,
+          28.2
+        ],
+        [
+          -27.63288,
+          -13.0,
+          28.2
+        ],
+        [
+          -27.63288,
+          -13.0,
+          44.0
+        ]
+      ],
+      "checks": 68
+    },
+    "M1-8-floor": {
+      "path_xyz_mm": [
+        [
+          -34.04978,
+          -57.0,
+          4.5
+        ],
+        [
+          -34.04978,
+          -45.5,
+          4.5
+        ],
+        [
+          -34.04978,
+          -45.5,
+          10.3
+        ],
+        [
+          -34.04978,
+          -44.38,
+          10.3
+        ],
+        [
+          -34.04978,
+          -44.38,
+          28.2
+        ],
+        [
+          -34.04978,
+          18.0,
+          28.2
+        ],
+        [
+          -34.04978,
+          18.0,
+          44.0
+        ]
+      ],
+      "checks": 102
+    },
+    "M1-8-nose": {
+      "path_xyz_mm": [
+        [
+          -34.04978,
+          -54.0,
+          11.25
+        ],
+        [
+          -34.04978,
+          -44.38,
+          11.25
+        ],
+        [
+          -34.04978,
+          -44.38,
+          28.2
+        ],
+        [
+          -34.04978,
+          -13.0,
+          28.2
+        ],
+        [
+          -34.04978,
+          -13.0,
+          44.0
+        ]
+      ],
+      "checks": 68
+    },
+    "M1-9-floor": {
+      "path_xyz_mm": [
+        [
+          -40.32259,
+          -57.0,
+          4.5
+        ],
+        [
+          -40.32259,
+          -45.5,
+          4.5
+        ],
+        [
+          -40.32259,
+          -45.5,
+          10.3
+        ],
+        [
+          -40.32259,
+          -44.38,
+          10.3
+        ],
+        [
+          -40.32259,
+          -44.38,
+          28.2
+        ],
+        [
+          -40.32259,
+          18.0,
+          28.2
+        ],
+        [
+          -40.32259,
+          18.0,
+          44.0
+        ]
+      ],
+      "checks": 102
+    },
+    "M1-9-nose": {
+      "path_xyz_mm": [
+        [
+          -40.32259,
+          -54.0,
+          11.25
+        ],
+        [
+          -40.32259,
+          -44.38,
+          11.25
+        ],
+        [
+          -40.32259,
+          -44.38,
+          28.2
+        ],
+        [
+          -40.32259,
+          -13.0,
+          28.2
+        ],
+        [
+          -40.32259,
+          -13.0,
+          44.0
+        ]
+      ],
+      "checks": 68
+    },
+    "M1-10-floor": {
+      "path_xyz_mm": [
+        [
+          -46.5954,
+          -57.0,
+          4.5
+        ],
+        [
+          -46.5954,
+          -45.5,
+          4.5
+        ],
+        [
+          -46.5954,
+          -45.5,
+          10.3
+        ],
+        [
+          -46.5954,
+          -44.38,
+          10.3
+        ],
+        [
+          -46.5954,
+          -44.38,
+          28.2
+        ],
+        [
+          -46.5954,
+          18.0,
+          28.2
+        ],
+        [
+          -46.5954,
+          18.0,
+          44.0
+        ]
+      ],
+      "checks": 102
+    },
+    "M1-10-nose": {
+      "path_xyz_mm": [
+        [
+          -46.5954,
+          -54.0,
+          11.25
+        ],
+        [
+          -46.5954,
+          -44.38,
+          11.25
+        ],
+        [
+          -46.5954,
+          -44.38,
+          28.2
+        ],
+        [
+          -46.5954,
+          -13.0,
+          28.2
+        ],
+        [
+          -46.5954,
+          -13.0,
+          44.0
+        ]
+      ],
+      "checks": 68
+    },
+    "power": {
+      "path_xyz_mm": [
+        [
+          -98,
+          10.0,
+          4.5
+        ],
+        [
+          -84.6,
+          10.0,
+          4.5
+        ],
+        [
+          -84.6,
+          10.0,
+          44.0
+        ]
+      ],
+      "checks": 34
+    }
+  },
+  "candidate_cad_report_sha256": "a17ef0722ed0d708faa0078d8e4ebff0b748b792f88d63969ef93ca3d117c734",
+  "measured_print_base_sha256": "b35f3a369473a5767f67a9a3978f3674088bedcec44031dcc5a1806a070a5b3f",
+  "upstream_board_sha256": "489d22c92a27049087070525864da23cdae05c28305007ce0eed05d3c0c9e6e1",
+  "upstream_antenna_reference_sha256": "c147fff4ef094e736106da6a07e6283801bf66329e8a76e27d37af621ea09942",
+  "scope": "Digital nominal dimensions, assuming the board, module and optional antenna references; each motion tested through all intermediate rigid positions. No fasteners or inserts assumed for the Mac posts. Feet, hand clearance at the desk, soldered wiring, printed fits, cooling, strength and RF remain untested."
+}

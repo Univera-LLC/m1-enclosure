@@ -1,0 +1,8 @@
+{
+  "revision": "D2.9",
+  "input_stl_sha256": "fef57910855c934b302175b01d4d0d131c41f425357b41ebc38864fe43667d9d",
+  "gcode_sha256": "212d6ac94fda5fbb17b57277c9c2cf132072e0888c2f92ed12f736f642d0da3f",
+  "distinct_connector_openings_first_four_layers": 8,
+  "layers_with_all_eight_centres_open": 26,
+  "physical_status": "NOT TESTED"
+}

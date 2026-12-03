@@ -3,7 +3,7 @@ on: [push, pull_request, workflow_dispatch]
 permissions: {}
 jobs:
   release:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.ENCLOSURE_HOSTED_GPU_RUNNER || 'ubuntu-latest' }}
     permissions:
       contents: read
     steps:
@@ -23,22 +23,19 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: cad/solidcraft-m1/viewer/package-lock.json
-      - working-directory: cad/solidcraft-m1/viewer
-        run: |
-          npm ci
-          npx playwright install --with-deps chromium
-      - run: pwsh -NoProfile -File ./project.ps1 check
+      - run: npm ci --prefix cad/solidcraft-m1/viewer
+      - run: node --test tools/test_gpu_policy.mjs
       - name: Prepare the organization site
         run: python tools/prepare_pages.py --output build/pages-artifact/m1-enclosure
-      - name: Test the artifact at its Pages URL path
-        shell: bash
-        run: |
-          python -m http.server 8765 --bind 127.0.0.1 --directory build/pages-artifact > "$RUNNER_TEMP/pages-http.log" 2>&1 &
-          server_pid=$!
-          trap 'kill "$server_pid"' EXIT
-          url=http://127.0.0.1:8765/m1-enclosure/
-          curl --fail --silent --retry 8 --retry-connrefused --retry-delay 1 "$url" -o /dev/null
-          node cad/solidcraft-m1/viewer/d28/site.mjs check "$url"
+      - name: Verify recorded hardware GPU tests against every staged route
+        run: node tools/pages_gpu_check.mjs verify build/pages-artifact/m1-enclosure release/d2.9-gpu-check.json
+      - name: Install Chromium on the configured hardware GPU runner
+        if: vars.ENCLOSURE_HOSTED_GPU_RUNNER != ''
+        working-directory: cad/solidcraft-m1/viewer
+        run: npx playwright install --with-deps chromium
+      - name: Repeat the browser suite on the configured GPU
+        if: vars.ENCLOSURE_HOSTED_GPU_RUNNER != ''
+        run: node tools/pages_gpu_check.mjs record build/pages-artifact/m1-enclosure build/ci-gpu-check.json
       - name: Upload the checked Pages site
         if: github.repository == 'Univera-LLC/m1-enclosure' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

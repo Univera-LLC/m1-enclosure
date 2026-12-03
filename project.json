@@ -1,8 +1,7 @@
 {
-  "revision": "D2.8",
-  "cad": "cad/solidcraft-m1/prototype-d28",
+  "revision": "D2.9",
+  "cad": "cad/solidcraft-m1/prototype-d29",
   "viewer": "cad/solidcraft-m1/viewer/d28",
-  "first_fit": "cad/solidcraft-m1/prototype-d28/d2.8-first-fit.zip",
-  "mount_trial_kit": "cad/solidcraft-m1/prototype-d28/m25-trial/board-M25-trial.zip",
-  "published_manifest": "release/d2.8-m25-atlas-manifest.json"
+  "first_fit": "cad/solidcraft-m1/prototype-d29/published/d29-compact-cold-fit.zip",
+  "published_manifest": "release/d2.9-manifest.json"
 }

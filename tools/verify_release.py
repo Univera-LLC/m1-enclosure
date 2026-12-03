@@ -33,6 +33,13 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def atlas_slot(page, name, kind):
+    pattern = rb'<script id="' + name + rb'" type="' + kind + rb'">([^<]*)</script>'
+    matches = re.findall(pattern, page)
+    require(len(matches) == 1, f"missing or duplicate atlas element: {name.decode()}")
+    return matches[0]
+
+
 def verify_mount_trial(paths, geometry, engineering_scene, assembly):
     """Bind the downloadable trial, its three slices and the visible chassis to each other."""
     prefix = "downloads/d2.8/m25-trial/"
@@ -104,16 +111,11 @@ def verify_atlas(root, manifest, paths, scene, assembly):
     prefix = "reference/d2.8/m25/" if trial else "reference/d2.8/atlas/"
     geometry, posters = (load(paths[prefix + name]) for name in ("geometry.json", "posters.json"))
     page = paths["index.html"].read_bytes()
-    def slot(name, kind):
-        pattern = rb'<script id="' + name + rb'" type="' + kind + rb'">([^<]*)</script>'
-        matches = re.findall(pattern, page)
-        require(len(matches) == 1, f"missing or duplicate atlas element: {name.decode()}")
-        return matches[0]
-    refs = gzip.decompress(base64.b64decode(slot(b"atlas-reference-bytes", b"application/octet-stream"), validate=True))
+    refs = gzip.decompress(base64.b64decode(atlas_slot(page, b"atlas-reference-bytes", b"application/octet-stream"), validate=True))
     require(all(r["revision"] == manifest["revision"] and r["assembly_sha256"] == hashlib.sha256(assembly).hexdigest()
                 and r["reference_sha256"] == hashlib.sha256(refs).hexdigest() for r in (geometry, posters)),
             "atlas evidence references different geometry")
-    embedded = json.loads(slot(b"posters", b"application/json"))
+    embedded = json.loads(atlas_slot(page, b"posters", b"application/json"))
     require(embedded.keys() == posters["posters"].keys(), "atlas screenshot set differs")
     for key, uri in embedded.items():
         media, _, payload = uri.partition(",")
@@ -146,6 +148,15 @@ def verify(root, manifest_path=None):
         data = path.read_bytes()
         require(len(data) == entry["bytes"] and hashlib.sha256(data).hexdigest() == entry["sha256"],
                 f"published bytes differ: {entry['source']} ({route})")
+
+    if rev == "D2.9":
+        from verify_d29 import verify_compact
+        if project["revision"] == rev:
+            require(inside(root, project["first_fit"]) == paths[prefix + "d29-compact-cold-fit.zip"],
+                    "active first_fit differs from the D2.9 cold-fit kit")
+        previous = load(inside(root, "release/d2.8-m25-atlas-manifest.json"))
+        verify_compact(manifest, paths, previous)
+        return manifest, paths
 
     first_fit = f"{prefix}{rev.lower()}-first-fit.zip"
     if project["revision"] == rev:
@@ -239,9 +250,11 @@ def main():
                 target.write_bytes(path.read_bytes())
         receipt = "Pages " + manifest["pages_commit"][:12] if "pages_commit" in manifest else "pinned release receipt"
         trial = " plus the three M2.5 trial STLs, visible base and trial kit" if manifest.get("atlas_variant") == "M2.5" else ""
+        inventory = ("four sliced STLs, compact cold-fit kit, atlas and screenshot gallery"
+                     if manifest["revision"] == "D2.9" else
+                     f"{sum(route.endswith('.stl') for route in manifest['files'])} original sliced STLs and both kits{trial}")
         print(f"Verified {manifest['revision']}: {len(manifest['files'])} release files, "
-              f"{len(manifest.get('companion_files', {}))} companion assets, "
-              f"{sum(route.endswith('.stl') for route in manifest['files'])} original sliced STLs and both kits{trial}; "
+              f"{len(manifest.get('companion_files', {}))} companion assets, {inventory}; "
               f"{receipt}; physical fit: {manifest['physical_status']}.")
     except (OSError, ValueError, KeyError, IndexError, struct.error, BadZipFile) as err:
         print(f"Release verification failed: {err}", file=sys.stderr)

@@ -1,0 +1,125 @@
+{
+  "units": "mm",
+  "revision": "D2.9",
+  "inputs_sha256": {
+    "CAD ledger": "a17ef0722ed0d708faa0078d8e4ebff0b748b792f88d63969ef93ca3d117c734",
+    "D2.8 M2.5 assembly": "f637f30cba42718933ecad43b5136622774f0933c222fc4b58b45c97b0e6b218",
+    "CAD base": "c26c1888ef162adf2851520e0764c19eefa3e1e55431e2e23923947ff47aef55",
+    "CAD saddle": "cfc907758d5a409f687424c5561a7b4ac2fa5f17132de217004e4e0580c941cc",
+    "CAD boards": "faf09c7d7db78f1643eeaa602aabd09105dc1814a681bd49e83f66d5b615f7bf",
+    "CAD population": "e7c70120cea65e603f0e863bbcc05217e492f00b109a75f0f635521dd68fc4ad",
+    "CAD socket": "964ac0cf9270aba5ceada92c95557cb34d6c6d5cb3565e054be8a613264ada04",
+    "CAD lid": "dcd8789821ef6bec8fda9fe75c71f4e9431302f9372bdf018080cdfb1be53153",
+    "CAD panel": "4a0cab1e63c54938fbc50322a5be99cae0d2ff8a1b9ca73c32ae033bba4598b4",
+    "Independent fit report": "c803b932132157a23024152f14fcd677367d0606dfafc2cfa180d12fce44e605"
+  },
+  "comparison": "Printed shell and assembled component envelopes in D2.8 coordinates. Feet excluded on both versions.",
+  "old_bounds": [
+    [
+      -92.5,
+      -53.5,
+      6.0
+    ],
+    [
+      77.5,
+      58.41,
+      42.0
+    ]
+  ],
+  "new_bounds": [
+    [
+      -89.5,
+      -51.5,
+      6.0
+    ],
+    [
+      77.5,
+      58.41,
+      41.4
+    ]
+  ],
+  "wall_x": [
+    -90.1,
+    -87.1
+  ],
+  "front_inner_y": [
+    -51.1,
+    -49.1
+  ],
+  "socket_front_y": -43.15,
+  "to_bare_socket": 5.95,
+  "insertion_advance": 2.1,
+  "stations": [
+    {
+      "y": -30,
+      "limiting_power_part": "saddle",
+      "outer_x": -85.65,
+      "old_plane_gap": 4.45,
+      "new_plane_gap": 1.45
+    },
+    {
+      "y": -14,
+      "limiting_power_part": "buck",
+      "outer_x": -82.1,
+      "old_plane_gap": 8.0,
+      "new_plane_gap": 5.0
+    },
+    {
+      "y": 29,
+      "limiting_power_part": "pd",
+      "outer_x": -82.3,
+      "old_plane_gap": 7.8,
+      "new_plane_gap": 4.8
+    },
+    {
+      "y": 52,
+      "limiting_power_part": "saddle",
+      "outer_x": -84.4,
+      "old_plane_gap": 5.7,
+      "new_plane_gap": 2.7
+    }
+  ],
+  "width_gaps_to_flat_inside_wall": {
+    "saddle": 1.45,
+    "buck": 5.0,
+    "pd": 4.8,
+    "usb": 5.55,
+    "buck_fr4": 8.8,
+    "pd_fr4": 8.8
+  },
+  "roof_z": 39.0,
+  "fin_z": 36.9,
+  "fin_gap": 2.1,
+  "roof_skin": 2.4,
+  "relocated_post_axis_xy_mm": [
+    -85.45,
+    27.0
+  ],
+  "pd_to_relocated_post_mm": 1.25,
+  "post_min_during_install_mm": 0.55,
+  "installation_witness": {
+    "part": "D2_CMTPD_POPULATION_GAUGE",
+    "offset_xyz_mm": [
+      0.0,
+      -2.1,
+      13.4271
+    ],
+    "post_xyz_mm": [
+      -82.85,
+      27.0,
+      35.7
+    ],
+    "moving_xyz_mm": [
+      -82.3,
+      27.0,
+      35.7
+    ]
+  },
+  "local_post_relief": {
+    "depth_mm": 0.7,
+    "constant_through_z_mm": 31.6,
+    "full_section_from_z_mm": 32.3,
+    "lid_screw_tip_z_mm": 33.394999999999996
+  },
+  "physical_status": "NOT TESTED"
+}

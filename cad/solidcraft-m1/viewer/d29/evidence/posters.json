@@ -1,0 +1,31 @@
+{
+  "revision": "D2.9",
+  "edition": "compact cold-fit",
+  "assembly_sha256": "52687d3babc8159eb72cf8191a94574667202035f9ebf9e4bbff60ec8469e20f",
+  "reference_sha256": "45d3da6e14015e93d025fa178deca2211bcbc3df32ace1589a63843f703962d9",
+  "base_sha256": "b35f3a369473a5767f67a9a3978f3674088bedcec44031dcc5a1806a070a5b3f",
+  "geometry_sha256": "7be32cec8e6dfec192e06c01879e9b2215d823c4603d45c82444e2d5246b3b02",
+  "gpu_renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+  "posters": {
+    "overview": "f21a659ca6101e9ade680b64dfc26cb44828e763c6c465330bc128994273e5a8",
+    "inside": "4323702c36fbbef6cc590c8ee0cf6f22b7d454c85b78382ac8f1d5b2a5b1f3d1",
+    "board": "a1febef8b94bd2fab246dfc604b0f549d85401225c117d79327de9b846186fa3",
+    "board-back": "b6287cb2cb67ec34f676840b8b247ba2273d081a57691becb67f2503087550fb",
+    "base": "680a349baed8bc90bbe30022419e2f8018a77d74c97e5ae7156ef1aa220920bd",
+    "bottom": "3cb6cd0a119c1d100aa895c2b888e8ead06be1fcc1c5cf10256414edc5bc20c4",
+    "rear": "2b0ca3e5a4839460d71a528a633788c69ea4dee7aa0269c5954088d66af62f72",
+    "rear-usb": "de0e11701d279b115f6f9ef9190002c6bdb5ce40cb59d486561cf45f4715c6d6",
+    "rear-audio": "d7d5372a59f4491ec0cc135a3207437144ca32505d622e80e3316e7e789c80bb",
+    "rear-hdmi": "4d94dd9217682186c4d6e26fb669a6f24aebb1332468364b4ba1c422041178c5",
+    "rear-tb": "4874b8d11246b95688768f4695345fc1a94881dc8d2fc77893b9910cfad9e109",
+    "rear-ethernet": "8d813c3f4f530fbf3914c671e6d5187599378612123ef397ece53e567ae0b8f2",
+    "rear-pd": "4cd799f7879be33dfc42ced199059475d630ff31e4b9deeb09d820209232f228",
+    "rear-lid": "eba32c3fb1440e726971accde45a7819c38c976ce2bf67d427babc8b8e632421",
+    "rear-feed": "2b62754e605bd63b2b9898d7929b6843d66a8d546f275bf58b8e7b5d7591fdf0",
+    "rear-clear": "2aef5e3f18e86e922bf85ed95af6e8aec075c669a6ee4f63a124240ccd1e5ac2",
+    "rear-open": "77ef50ede0266b3ede741adbc70a32920fa3a50525d3e1b30dfbdc24b0a23a53",
+    "panel-back": "c0731e8ea7f02f19f3fb6cb72a54b6bf51a13dbd637f9da509f2d84e9c4fffc4",
+    "power": "108349b7710750e64543301658a6a0027ac474c6b73a5ac4a54a8be2024802ca",
+    "pcb": "d03d4c4ae716454c623e3cecbf6fce98bf3b047dbb575771e3e0e3acee1bb7f8"
+  }
+}

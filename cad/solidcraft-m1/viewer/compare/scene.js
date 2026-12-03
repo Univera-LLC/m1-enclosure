@@ -78,8 +78,8 @@ import {rulerGroup} from './rulers.js';
     const art=(markup)=>top(h,'<g transform="scale('+w/100+' '+d/140+')">'+markup+'</g>');
     switch(item.id){
       case 'enclosure': {
-        const compact=item.name==='D2.8',padHeight=compact?3:6;
-        const feet=[-1,1].flatMap(x=>[-1,1].map(y=>block(12,12,6,0,padHeight,dark,x*(w/2-18),y*(d/2-15)))).join('');
+        const compact=__D29_COMPARE__||item.name==='D2.8',padHeight=__D29_COMPARE__?0:compact?3:6;
+        const feet=__D29_COMPARE__?'':[-1,1].flatMap(x=>[-1,1].map(y=>block(12,12,6,0,padHeight,dark,x*(w/2-18),y*(d/2-15)))).join('');
         const body=block(w,d,4,padHeight,h-2.4,slate)+block(w,d,4,h-2.4,h,['#687f78','#507169','#47655c','#435d55']);
         const vents=Array.from({length:10},(_,i)=>[-1,1].map(y=>rect(i*6-29,y*12-10,2.8,20,1.2,'#2a453d')).join('')).join('');
         const screws=[-1,1].flatMap(x=>[-1,1].map(y=>'<circle cx="'+x*(w/2-8)+'" cy="'+y*(d/2-8)+'" r="1.9" fill="#9db1a8"/>')).join('');

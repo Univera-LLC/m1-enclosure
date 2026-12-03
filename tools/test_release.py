@@ -26,6 +26,8 @@ class FrozenRelease(unittest.TestCase):
                 receipts.append(manifest["engineering_manifest"])
             if "previous_atlas_manifest" in manifest:
                 receipts.append(manifest["previous_atlas_manifest"])
+            if manifest["revision"] == "D2.9":
+                receipts.append("release/d2.8-m25-atlas-manifest.json")
             for name in ("project.json", *receipts, *paths):
                 (dest / name).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT / name, dest / name)
@@ -44,6 +46,17 @@ class FrozenRelease(unittest.TestCase):
                     self.assertIn(part, failed.stderr)
                     self.assertIn("published bytes differ", failed.stderr)
                     shutil.copyfile(ROOT / part, dest / part)
+            if manifest["revision"] == "D2.9":
+                # A fresh hash alone cannot make another print file the part shown in the atlas or kit.
+                route = "downloads/d2.9/03-monolithic-base.stl"
+                entry = manifest["files"][route]
+                wrong = manifest["files"]["downloads/d2.9/04-vented-lid.stl"]
+                shutil.copyfile(ROOT / wrong["source"], dest / entry["source"])
+                entry.update(bytes=wrong["bytes"], sha256=wrong["sha256"])
+                (dest / manifest_path).write_text(json.dumps(manifest), encoding="utf-8")
+                failed = subprocess.run([sys.executable, "-O", VERIFY, "--root", dest], text=True, capture_output=True)
+                self.assertNotEqual(failed.returncode, 0)
+                self.assertIn("wrong printable base", failed.stderr)
 
 
 if __name__ == "__main__":

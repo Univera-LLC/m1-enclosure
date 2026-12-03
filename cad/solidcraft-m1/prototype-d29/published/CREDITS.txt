@@ -1,0 +1,19 @@
+Mac mini M1 enclosure D2.9 compact trial · Univera LLC / Enclosure Lab
+
+The D2.9 prototype revises the enclosure geometry from D2.8 and retains the
+two trial M2.5 board mounts. The print kit contains enclosure parts and samples;
+the original Mac logic board, heatsink, electronics, fasteners and adhesive feet
+are not parts to print. No physical fit or thermal result is claimed.
+
+Mac board, ports, heatsink and historical antenna references: Quinn Nelson /
+SnazzyLabs, “Shrink the M1 Mac mini!”, Printables 139893, CC BY-NC (version
+unspecified). Preserve this attribution and the independent noncommercial terms.
+3DParts is the source for the two nominal M2.5 brass insert sizes. The printed
+bore is a trial dimension. The current USB-C supply is the CMT-PD and Mini-560
+pair; model envelopes are based on referenced component and supplier drawings.
+USB, Ethernet, HDMI and audio references and other historical contributors are
+credited in THIRD_PARTY.md. Apple names identify the donor device only.
+
+The local interactive viewer uses Three.js (MIT); its license is embedded.
+The project license covers independently authored project material only.
+See LICENSE and THIRD_PARTY.md accompanying the trial kit.

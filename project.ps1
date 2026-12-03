@@ -58,6 +58,26 @@ try {
         Write-Output 'For browser or native CAD prerequisites: ./project.ps1 doctor -Profile viewer or -Profile cad.'
     } elseif ($Task -eq 'build' -or ($Task -eq 'doctor' -and $ToolProfile -eq 'cad')) {
         $uv = Find-Tool @('uv') 'Install uv and follow docs/CAD-BUILD.md for the native build.'
+        if ($project.revision -eq 'D2.9') {
+            if ($InputsPath -or $Assembly) { throw 'D2.9 uses the published D2.8 CAD and M2.5 trial base.' }
+            if ($Task -eq 'doctor') {
+                & $uv run --locked python -c "import sys; sys.path.insert(0,'tools'); import cad_build; print(cad_build.toolchain()[2])"
+            } else {
+                $node = Get-ViewerNode
+                $generated = Join-Path $runPath 'cad'
+                $review = Join-Path $runPath 'review'
+                & $uv run --locked python "$($project.cad)/build_d29.py" --output $generated
+                if ($LASTEXITCODE) { exit $LASTEXITCODE }
+                & $uv run --locked python "$($project.cad)/check_trial.py" $generated
+                if ($LASTEXITCODE) { exit $LASTEXITCODE }
+                & $uv run --locked python "$($project.cad)/pack_fit.py" $generated
+                if ($LASTEXITCODE) { exit $LASTEXITCODE }
+                & $uv run --locked python "$($project.cad)/review.py" --cad $generated --output $review
+                if ($LASTEXITCODE) { exit $LASTEXITCODE }
+                & $node "$($project.cad)/build_review.mjs" $generated $review
+            }
+            exit $LASTEXITCODE
+        }
         if ($project.revision -eq 'D2.8') {
             if ($InputsPath -or $Assembly) { throw 'D2.8 uses the pinned public D2.7 reference. Do not pass -InputsPath or -Assembly.' }
             if ($Task -eq 'doctor') {
@@ -118,7 +138,7 @@ try {
             Write-Output 'Run ./project.ps1 check to exercise the installed browser.'
         } else {
             $command = if ($Task -eq 'check') { 'check' } else { 'preview' }
-            if ($project.revision -eq 'D2.8') {
+            if ($project.revision -in @('D2.8','D2.9')) {
                 $node = Get-ViewerNode
                 & $node "$($project.viewer)/site.mjs" $command
             } else {

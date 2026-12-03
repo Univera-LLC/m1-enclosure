@@ -1,5 +1,4 @@
-import {chromium} from 'playwright';
-import {existsSync} from 'node:fs';
+import {launch} from '../d28/browser-lib.mjs';
 import {mkdir,mkdtemp,readFile,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {dirname,join,resolve} from 'node:path';
@@ -17,7 +16,8 @@ const engineeringDir=engineering?resolve(root,process.argv[3]):null;
 const posterSite=posters&&process.argv[3]?resolve(root,process.argv[3]):null;
 const candidateDir=engineeringDir||posterSite;
 const candidate=candidateDir?JSON.parse(await readFile(join(candidateDir,'engineering-check.json'),'utf8')):null;
-const manifest=active.revision==='D2.8'?JSON.parse(await readFile(join(root,'release/d2.7-manifest.json'),'utf8')):active;
+const archive=['D2.8','D2.9'].includes(active.revision);
+const manifest=archive?JSON.parse(await readFile(join(root,'release/d2.7-manifest.json'),'utf8')):active;
 const revision=candidate?.revision||manifest.revision;
 assert(['D2.6','D2.7'].includes(revision));
 if(engineering)assert.equal(revision,manifest.revision,'The engineering preview must use the active release.');
@@ -31,7 +31,6 @@ const hash=b=>createHash('sha256').update(b).digest('hex');
 let url=posters?pathToFileURL(join(posterSite||join(root,'build',slug+'-draft'),'index.html')).href:base;
 let server,browser;
 const exact='?view=rear&spread=96&cam=0.8822%2C0.2619%2C0.3914%2C-7.5%2C56.76%2C23%2C1';
-const edge='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 
 async function checkComparison(page, url) {
   await page.locator('#tabs .compare-tab').click();
@@ -141,9 +140,9 @@ async function checkComparison(page, url) {
 try{
   if(!url){
     ({server,url}=await startPreview(0,false,!published&&!engineering,engineeringDir));
-    if(active.revision==='D2.8'&&!engineering)url=new URL('d2.7/',url).href;
+    if(archive&&!engineering)url=new URL('d2.7/',url).href;
   }
-  browser=await chromium.launch({...(existsSync(edge)?{executablePath:edge}:{}),args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-gpu-sandbox']});
+  browser=await launch();
   const page=await browser.newPage({viewport:{width:1440,height:960},deviceScaleFactor:1});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   if(!base&&!posters)await page.route(/^https?:\/\//,r=>{

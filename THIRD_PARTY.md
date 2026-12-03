@@ -1,5 +1,7 @@
 # Sources and rights
 
+**D2.9 compact trial.** The [release credits](cad/solidcraft-m1/prototype-d29/CREDITS.txt), project license and independent notices accompany the cold-fit kit. The displayed enclosure uses the four D2.9 case meshes. Its board, heatsink, antenna references, separate PCB study, original Mac comparison model and A4 image retain the source attributions and terms below. The M2.5 gauge and two-post sample are unchanged from D2.8.
+
 **D2.8 compact prototype.** Its [credits](cad/solidcraft-m1/prototype-d28/CREDITS.txt) accompany both fit kits. The STEP files and seven print STLs describe project mechanical parts and samples. The board and heatsink in the GLB, native workbench, viewer and comparison reuse the D2.7 spatial reference derived from Quinn Nelson / SnazzyLabs (CC BY-NC, version unspecified as described below). The old illustrative plug and cable segment have been removed; the new wiring is not modeled. The Mac mini and A4 comparison assets retain the separate credits below.
 
 The D2.8 atlas embeds the released assembly and renders its own screenshots. Its optional antenna overlay reuses the three historical SnazzyLabs reference meshes, and its separate PCB v1 tab reuses the published display geometry credited to Yulii Maievskyi. Neither reference is part of the D2.8 print kit.

@@ -12,19 +12,21 @@ import {build} from 'esbuild';
 import {views, viewKeys, portViews} from '../atlas-runtime/catalog.js';
 import {printFace, antennaStudy} from './illustrations.mjs';
 import {trialPage} from './m25.mjs';
+import {compactAtlasPlugin} from '../../d29/atlas-plugin.mjs';
+import {compactStudy} from '../../d29/compact-study.mjs';
 
-const {values: args} = parseArgs({options:{output:{type:'string'},draft:{type:'boolean'},m25:{type:'boolean'},evidence:{type:'string'},posters:{type:'string'}}});
-assert(args.output,'Usage: node build.mjs --output NEW_DIR [--m25] [--draft] [--evidence EVIDENCE_DIR] [--posters POSTER_DIR]');
+const {values: args} = parseArgs({options:{output:{type:'string'},draft:{type:'boolean'},m25:{type:'boolean'},d29:{type:'boolean'},evidence:{type:'string'},posters:{type:'string'}}});
+assert(args.output&&!(args.m25&&args.d29),'Usage: node build.mjs --output NEW_DIR [--m25 | --d29] [--draft] [--evidence EVIDENCE_DIR] [--posters POSTER_DIR]');
 const here = dirname(fileURLToPath(import.meta.url)), viewer = resolve(here,'../..'), cad = dirname(viewer), root = resolve(cad,'../..');
-const trial=Boolean(args.m25), out = resolve(args.output), evidenceDir = resolve(args.evidence || join(here,trial?'../m25-evidence':'../atlas-evidence'));
+const compact=Boolean(args.d29),trial=Boolean(args.m25), out = resolve(args.output), evidenceDir = resolve(args.evidence || join(here,compact?'../../d29/evidence':trial?'../m25-evidence':'../atlas-evidence'));
 const json = async path => JSON.parse(await readFile(path,'utf8'));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const mm = n => new Intl.NumberFormat('uk-UA',{maximumFractionDigits:2}).format(n);
 const L = n => new Intl.NumberFormat('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
 const escapeScript = s => s.replace(/<\/script/gi,'<\\/script');
-const revision = 'D2.8', dir = 'downloads/d2.8/';
+const revision = compact?'D2.9':'D2.8', dir = 'downloads/'+revision.toLowerCase()+'/', kit=join(cad,'prototype-d29/published');
 const receipt = await json(join(root,'release/d2.8-manifest.json'));
-assert.equal(receipt.revision,revision);
+assert.equal(receipt.revision,'D2.8');
 async function verifiedBytes(route) {
   const record = receipt.files[route];
   assert(record,'Missing D2.8 release route '+route);
@@ -35,39 +37,43 @@ async function verifiedBytes(route) {
 const original = (await verifiedBytes('index.html')).toString('utf8');
 const originalModel = original.match(/<script id="model-bytes" type="application\/octet-stream">([A-Za-z0-9+/=]+)<\/script>/)?.[1];
 assert(originalModel,'Missing frozen D2.8 assembly');
+const releasedFile=name=>compact?readFile(join(kit,basename(name))):verifiedBytes(dir+name);
 const [originalPrimary,studies,refs,fit,service,stls,slices,panel,outline,oldDiagram,oldComparison,oldContent,rawTemplate,css,license,bundle] = await Promise.all([
-  verifiedBytes(dir+'geometry-check.json').then(JSON.parse),json(join(evidenceDir,'geometry.json')),readFile(join(trial?join(here,'../atlas-evidence'):evidenceDir,'references.glb')),
-  ...['fit-validation.json','service-checks.json','print/stl-checks.json','print/slice-checks.json'].map(p=>verifiedBytes(dir+p).then(JSON.parse)),
-  verifiedBytes(dir+'print/02-flat-rear-panel.stl'), readFile(join(cad,'prototype-d2/photo-study/antenna_shapes.svg'),'utf8'),
+  verifiedBytes('downloads/d2.8/geometry-check.json').then(JSON.parse),json(join(evidenceDir,'geometry.json')),readFile(join(trial?join(here,'../atlas-evidence'):evidenceDir,'references.glb')),
+  ...['fit-validation.json',compact?'cad-validation.json':'service-checks.json','print/stl-checks.json','print/slice-checks.json'].map(p=>releasedFile(p).then(JSON.parse)),
+  releasedFile('print/02-flat-rear-panel.stl'), readFile(join(cad,'prototype-d2/photo-study/antenna_shapes.svg'),'utf8'),
   readFile(join(cad,'prototype-d26/review/d26-connector-section.svg')),readFile(join(cad,'prototype-d26/review/d25-vs-d26-usb-audio-comparison.svg')),
   json(join(viewer,'content.json')),readFile(join(here,'page.html'),'utf8'),
   Promise.all(['d1/style.css','d26/style.css','d28/atlas-page/style.css'].map(p=>readFile(join(viewer,p),'utf8'))).then(p=>p.join('\n')),
   readFile(join(viewer,'node_modules/three/LICENSE'),'utf8'),
-  build({entryPoints:[join(here,'../atlas-runtime',trial?'m25-entry.js':'app.js')],define:{__FDM_REVISION__:JSON.stringify(revision)},bundle:true,write:false,format:'iife',target:['es2021'],minify:true,legalComments:'inline'}),
+  build({entryPoints:[join(here,'../atlas-runtime',trial?'m25-entry.js':'app.js')],plugins:compact?[compactAtlasPlugin]:[],define:{__FDM_REVISION__:JSON.stringify(revision)},bundle:true,write:false,format:'iife',target:['es2021'],minify:true,legalComments:'inline'}),
 ]);
-const template=rawTemplate.replace(/<!--trial-->([\s\S]*?)(?:<!--baseline-->([\s\S]*?))?<!--end-trial-->/g,(_,newContent,oldContent)=>trial?newContent:(oldContent||''));
-assert(!/<!--(?:trial|baseline|end-trial)-->/.test(template));
+const template=rawTemplate.replace(/<!--compact-only-->([\s\S]*?)<!--historical-->([\s\S]*?)<!--end-compact-->/g,(_,c,h)=>compact?c:h)
+  .replace(/(?:<!--compact-->([\s\S]*?))?<!--trial-->([\s\S]*?)(?:<!--baseline-->([\s\S]*?))?<!--end-trial-->/g,(_,c,t,b)=>compact?(c??b??''):trial?t:(b||''));
+assert(!/<!--(?:compact|compact-only|historical|end-compact|trial|baseline|end-trial)-->/.test(template));
 const originalGlb = gunzipSync(Buffer.from(originalModel,'base64'));
 assert.equal(sha(originalGlb),originalPrimary.model_sha256);
 const packGLB=bytes=>{const packed=Buffer.from(gzipSync(bytes,{level:9,mtime:0}));packed[9]=255;return packed.toString('base64');};
 let primary=originalPrimary,model=originalModel;
-if(trial){
+if(trial||compact){
   const bytes=await readFile(join(evidenceDir,'assembly.glb'));
   assert.equal(sha(bytes),studies.assembly_sha256);
   const doc=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)));
-  assert.equal(doc.meshes.length,96);assert(!doc.nodes.some(n=>n.name?.includes('__pcbscrews__')));
-  assert.equal(studies.edition,'M2.5');
+  if(trial){assert.equal(doc.meshes.length,96);assert.equal(studies.edition,'M2.5');}
+  if(compact) assert(!doc.nodes.some(n=>n.name?.includes('__feet__')));
+  assert(!doc.nodes.some(n=>n.name?.includes('__pcbscrews__')));
   primary={revision,edition:studies.edition,units:studies.units,size_xyz_mm:studies.size_xyz_mm,table_z_mm:studies.table_z_mm,
     meshes:doc.meshes.length,model_sha256:studies.assembly_sha256,baseline_model_sha256:originalPrimary.model_sha256,
     connector_to_wall_mm:studies.connector_to_wall_mm,mount_trial:studies.mount_trial};
   model=packGLB(bytes);
 }
-assert.deepEqual(fit.assembled_size_xyz_mm,[170,111.91,39]); assert.equal(primary.connector_to_wall_mm.distance,7.95);
+const dimensions=compact?fit.bare_shell_size_xyz_mm:fit.assembled_size_xyz_mm;
+assert.deepEqual(dimensions,compact?[167,109.91,35.4]:[170,111.91,39]); assert.equal(primary.connector_to_wall_mm.distance,compact?5.95:7.95);
 assert.equal(studies.revision,revision); assert.equal(studies.assembly_sha256,primary.model_sha256); assert.equal(studies.reference_sha256,sha(refs));
-for (const [key,file] of [['cad','cad-validation.json'],['fit','fit-validation.json'],['service','service-checks.json']])
-  assert.equal(studies.sources[key+'_report_sha256'],receipt.files[dir+file].sha256,file);
+for (const [key,file] of [['cad','cad-validation.json'],['fit','fit-validation.json'],...(compact?[]:[['service','service-checks.json']])])
+  assert.equal(studies.sources[key+'_report_sha256'],compact?sha(await releasedFile(file)):receipt.files[dir+file].sha256,file);
 const portData=studies.port_fit, motion=studies.service;
-assert.equal(portData.ports.length,8); assert.deepEqual(motion.board_install_xyz_mm,fit.board_install_xyz_offsets_mm);
+assert.equal(portData.ports.length,8); assert.deepEqual(motion.board_install_xyz_mm,compact?fit.continuous_motion['Mac installation with rear panel seated'].steps_xyz_mm:fit.board_install_xyz_offsets_mm);
 assert.equal(refs.toString('ascii',0,4),'glTF'); assert.equal(refs.readUInt32LE(8),refs.length);
 // Lock the encoder as well as the input: native zlib can produce different
 // valid DEFLATE bytes between Node distributions. mtime=0 removes wall time.
@@ -97,10 +103,11 @@ const tabs=viewKeys.map((key,i)=>'<a href="?view='+key+'#stage" data-view="'+key
 const gallery=[
   ['overview','overview','Корпус у зборі','Порти, кришка й боковина'],
   ['inside','inside','Що під кришкою','Плата Mac, радіатор і гніздо біля стінки'],
-  ['bottom','bottom','Нижня поверхня','Чотири ніжки по 3 мм і повітрозабір'],
-  ['base','base',trial?'Пробне дно M2,5':'Порожнє шасі',trial?'Дві стійки Ø7 мм з боку внутрішнього живлення':'Опори плати та суцільна ділянка замість кнопки'],
+  ['bottom','bottom','Нижня поверхня',compact?'Повітрозабір без накладних ніжок':'Чотири ніжки по 3 мм і повітрозабір'],
+  ['base','base',trial||compact?'Пробне дно M2,5':'Порожнє шасі',trial||compact?'Дві стійки Ø7 мм з боку внутрішнього живлення':'Опори плати та суцільна ділянка замість кнопки'],
   ['board-back','board&amp;side=back','Плата зі звороту','Кріплення й контур плати без корпуса'],
   ['panel-back','rear&amp;part=panel&amp;solo=1&amp;side=back','Кишені портів','Внутрішня поверхня задньої панелі'],
+  ...(compact?[['power','power&amp;mounts=1&amp;spread=40','Тримач USB-C','Плати в посадці біля стійки кришки']]:[]),
 ].map(([key,query,title,caption])=>'<a data-review-frame="'+key+'" href="?view='+query+'#stage"><img loading="lazy" src="'+poster[key]+'" alt=""><strong>'+title+' ↗</strong><small>'+caption+'</small></a>').join('');
 const buttons=Object.entries(portViews).map(([k,v])=>'<button type="button" data-port="'+k+'" aria-pressed="'+(k==='all')+'">'+v.label+'</button>').join('');
 const familyFrames=families.map(([k,v])=>'<figure><a href="?view=rear&amp;port='+k+'#stage"><img loading="lazy" src="'+poster['rear-'+k]+'" alt="'+v.label+' за вікном зібраного корпуса. Оглянути в 3D."></a><figcaption>'+v.label+'</figcaption></figure>').join('');
@@ -114,7 +121,7 @@ const pathFacts=points=>points.map(p=>'('+p.map(mm).join('; ')+')').join(' → '
 const offsets='<p><b>Плата Mac.</b> Зсуви від кінцевої посадки (X; Y; Z), мм: '+pathFacts(motion.board_install_xyz_mm)+'. Перед затягуванням виставте плату по портах. Ці положення перевірено в CAD для D2.8.</p><p><b>PD і Mini‑560.</b> Заведіть завантажений тримач з відкритою кришкою, посадіть на обидва штифти. Під час зняття спочатку звільніть гнізда, потім виймайте панель із пазів. <a href="'+dir+'FIT-FIRST.md">Порядок фізичної примірки</a></p>';
 const ports={A1:'USB‑A 1',A2:'USB‑A 2',HDMI:'HDMI',TB1:'TB / USB‑C 1',TB2:'TB / USB‑C 2',audio:'Аудіо',RJ:'Ethernet',PD:'PD IN'};
 const rows=portData.ports.map(p=>{
-  const w=fit.port_witnesses[p.id];
+  const w=compact?{mask_witness_thickness_mm:studies.rear_panel.wall_sections[p.id].thickness_mm}:fit.port_witnesses[p.id];
   assert(w && Object.hasOwn(ports,p.id)); assert.equal(w.mask_witness_thickness_mm,p.skin_mm,p.id);
   assert(p.axial_clearance_mm>0 && Math.abs(p.skin_mm+p.axial_clearance_mm-p.recess_mm)<0.008,p.id);
   const opening=p.id==='audio'?'Ø '+L(p.opening_xz_mm[0]):p.opening_xz_mm.map(L).join(' × ');
@@ -131,19 +138,30 @@ const names={
   stls:{'print/01-power-saddle.stl':'01 · Тримач PD і Mini‑560','print/02-flat-rear-panel.stl':'02 · Задня панель','print/03-monolithic-base.stl':'03 · Дно з боковинами','print/04-vented-lid.stl':'04 · Вентильована кришка','print/06-board-datum-strip.stl':'06 · Зразок опор плати','print/07-side-guide-sample.stl':'07 · Зразок бічної напрямної','print/08-lid-stop-sample.stl':'08 · Зразок упора кришки'},
 };
 async function link(url,label,id='',supplied){
-  const data=supplied ?? await verifiedBytes(url), name=basename(url);
+  const data=supplied ?? (compact&&url.startsWith(dir)?await releasedFile(url):await verifiedBytes(url)), name=basename(url);
+  if(compact&&url.startsWith(dir)){
+    const expected=stls.parts[name]?.sha256??service.files_sha256[name];
+    if(expected) assert.equal(sha(data),expected,name);
+  }
   const weight=data.length>=1e6?mm(data.length/1e6)+' МБ':mm(data.length/1e3)+' КБ';
   return '<a class="file-link" data-download data-sha256="'+sha(data)+'"'+(id?' id="'+id+'"':'')+' href="'+url+'" download="'+name+'"><span>'+label+'</span><small>'+name.split('.').pop().toUpperCase()+' · '+weight+'</small><svg aria-hidden="true"><use href="#i-download"/></svg></a>';
 }
+if(compact){
+  names.kits={'d29-compact-cold-fit.zip':'Комплект D2.9 · чотири деталі та два зразки M2,5'};
+  names.steps={'d29-printable.step':'Чотири друковані деталі','d29-assembly.step':'Збірка з кріпленням і модулями'};
+  names.native={'d29-workbench.sc':'Редагована збірка SolidCraft'};
+  names.stls=Object.fromEntries(Object.keys(stls.parts).map(f=>[f,names.stls['print/'+f]]));
+}
 const links=Object.fromEntries(await Promise.all(Object.entries(names).map(async ([type,group])=>[type,(await Promise.all(Object.entries(group).map(([f,l])=>link(dir+f,l)))).join('\n')])));
-const board=await link('reference/d2.8/mac-board-reference.glb','Референс плати Mac D2.8 без джгута','board-model-download');
+const board=await link('reference/'+revision.toLowerCase()+'/mac-board-reference.glb','Референс плати Mac '+revision+' без джгута','board-model-download',compact?await verifiedBytes('reference/d2.8/mac-board-reference.glb'):undefined);
 const svgBox=data=>{const box=data.toString().match(/\bviewBox="0 0 ([\d.]+) ([\d.]+)"/);assert(box);return box.slice(1);};
 const srcSVG=bytes=>'data:image/svg+xml;base64,'+bytes.toString('base64');
-const mountPage=trial?await trialPage(here,cad,link,sha):null;
+const mountPage=trial||compact?await trialPage(here,cad,link,sha):null;
+const compactInfo=compact?await compactStudy({kit,cad,fit,mountPage,link}):null;
 const slots={
-  REV:revision, CSS:css+(trial?'\n'+mountPage.style:''), MODEL:model, REFERENCES:refsPacked, EVIDENCE:JSON.stringify(primary), PORT_DATA:JSON.stringify(portData), SERVICE_DATA:JSON.stringify(motion),
+  REV:revision, CSS:css+(trial||compact?'\n'+mountPage.style:''), MODEL:model, REFERENCES:refsPacked, EVIDENCE:JSON.stringify(primary), PORT_DATA:JSON.stringify(portData), SERVICE_DATA:JSON.stringify(motion),
   POSTERS:JSON.stringify(poster), POSTER:poster.overview, GALLERY:gallery, TABS:tabs, BUNDLE:escapeScript(bundle.outputFiles[0].text), LEGACY_MODES:JSON.stringify(Object.keys(oldContent.modes)),
-  DIMENSIONS:fit.assembled_size_xyz_mm.map(mm).join(' <i>×</i> '), PANEL_TRAVEL:studies.rear_panel.mount.travel_mm, FIT_COUNT:mm(fit.comparisons), AIR_COUNT:mm(service.air_comparisons),
+  DIMENSIONS:dimensions.map(mm).join(' <i>×</i> '), PANEL_TRAVEL:studies.rear_panel.mount.travel_mm, FIT_COUNT:mm(fit.comparisons), AIR_COUNT:mm(service.air_comparisons),
   FACADE_FRAMES:familyFrames, FACADE_POSTER:poster.rear, PANEL_BACK:poster['panel-back'], PORT_BUTTONS:buttons, ASSEMBLY_STEPS:steps, ASSEMBLY_OFFSETS:offsets, PORT_TABLE:trial?table.replace('reference/d2.8/atlas/','reference/d2.8/m25/'):table,
   WALL_NOTE:'Товщина пластини — '+mm(record.size_xyz_mm[2])+' мм. На дні кишень перед гніздами залишається від 0,4 до 0,9 мм пластику.',
   PRINT_NOTE:printNote, PRINT_FACE:printFace(panel,record), ANTENNA_STUDY:antennaStudy(outline),
@@ -153,8 +171,14 @@ const slots={
   MOUNT_STUDY:mountPage?.sectionHtml||'', MOUNT_FILES:mountPage?.files||'',
   BOARD_DOWNLOAD:board, KITS:links.kits, STEPS:links.steps, NATIVE:links.native, STLS:links.stls,
 };
+if(compact)Object.assign(slots,{
+  SOCIAL_IMAGE:'d29-overview.webp',CAD_FOLDER:'prototype-d29',KIT_NOTE:'Клейкі ніжки підбирають окремо.',
+  COMPACT_STUDY:compactInfo.section,MOUNT_STUDY:compactInfo.mount,STLS:links.stls+compactInfo.sampleLinks,
+  ASSEMBLY_STEPS:steps.replaceAll('стан D2.8','стан D2.9'),ASSEMBLY_OFFSETS:offsets.replace('для D2.8','для D2.9'),
+  PORT_TABLE:table.replaceAll('D2.8','D2.9').replace('reference/d2.8/atlas/','reference/d2.9/'),
+});
 const html=template.replace(/__([A-Z_]+)__/g,(_,key)=>{assert(Object.hasOwn(slots,key) && slots[key]!=null,key);return slots[key];})
   .replace('</head>',()=>'<!-- Three.js MIT license\n'+license+'\n-->\n</head>').replaceAll('\r\n','\n');
 assert(!/(?:[a-z]:[\\/]Users[\\/]|file:\/\/\/)/i.test(html),'Local path in bundle');
 await mkdir(dirname(out),{recursive:true}); await mkdir(out); await writeFile(join(out,'index.html'),html);
-console.log((args.draft?'Draft':'Atlas')+' D2.8 · '+Buffer.byteLength(html)+' bytes · SHA-256 '+sha(html)+' · '+join(out,'index.html'));
+console.log((args.draft?'Draft':'Atlas')+' '+revision+' · '+Buffer.byteLength(html)+' bytes · SHA-256 '+sha(html)+' · '+join(out,'index.html'));

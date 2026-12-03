@@ -1,13 +1,15 @@
 # Rebuild the CAD and print kits
 
-D2.8 builds directly from the verified, public D2.7 inputs in this checkout. No original assembly STL or private measurement files are required for D2.8. Install the pinned tools below and the viewer dependencies with `npm ci --prefix cad/solidcraft-m1/viewer`. Use a fresh directory:
+The default build regenerates [D2.9 compact trial 02](../cad/solidcraft-m1/prototype-d29/README.md) from the public D2.8 inputs and M2.5 mounting trial. Install the pinned tools below and the viewer dependencies with `npm ci --prefix cad/solidcraft-m1/viewer`. Use a new directory:
 
 ```powershell
 ./project.ps1 doctor -Profile cad
-./project.ps1 build -OutputPath build/d28-first
+./project.ps1 build -OutputPath build/d29-first
 ```
 
-This writes the native workbench, both STEP files, seven production and sample STLs, fit and slicer reports, and both print kits under `cad/`; `packed/` and `viewer/` hold the candidate scene and standalone preview. Source coordinates retain D2.7 board registration in millimetres; in that frame the new table is at Z=3 and the lid top at Z=42. To re-create historical D2.6/D2.7 builds use the Python entry points below. No build publishes or sends a print job.
+The build writes the native workbench, both STEP files, four case STLs, fit and slice reports and the cold-fit kit under `cad/`. Open `review/index.html` for the plan, sections and optional 3D view. All D2.9 dimensions exclude adhesive feet; the shell underside is at Z=6 mm in the registered D2.8 board frame. No build publishes or sends a print job.
+
+The [D2.8 source](../cad/solidcraft-m1/prototype-d28/README.md) and its original evidence remain available. The external STL below is for historical D2.6/D2.7 rebuilds; D2.9 does not need it.
 
 ## Install the pinned tools
 

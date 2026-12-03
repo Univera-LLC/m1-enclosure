@@ -2,6 +2,7 @@ import {readFile} from 'node:fs/promises';
 import {gzipSync,gunzipSync} from 'node:zlib';
 import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
+import {compactAtlasPlugin} from '../d29/atlas-plugin.mjs';
 
 function pack(glb) {
   const compressed=gzipSync(glb,{level:9});
@@ -19,7 +20,8 @@ function enclosureGlb(atlas,revision) {
   const assembly=JSON.parse(glb.subarray(20,20+jsonBytes));
   const bin=glb.subarray(28+jsonBytes);
   const parts=new Set(['chassis','lid','panel','feet','lidscrews']);
-  if(revision!=='D2.8')parts.add('blank');
+  if(revision==='D2.9')parts.delete('feet');
+  else if(revision!=='D2.8')parts.add('blank');
   const chunks=[], accessors=[], bufferViews=[], nodes=[], meshes=[];
   let size=0;
   function copyAccessor(index) {
@@ -60,6 +62,7 @@ const [atlas,mac,bundle]=await Promise.all([
   readFile(process.argv[2],'utf8'),
   readFile(new URL('./assets/mac-mini-datsketch.glb',import.meta.url)),
   build({entryPoints:[fileURLToPath(new URL('./scene.js',import.meta.url))],bundle:true,write:false,
+    define:{__D29_COMPARE__:JSON.stringify(process.argv[3]==='D2.9')},plugins:process.argv[3]==='D2.9'?[compactAtlasPlugin]:[],
     format:'iife',target:['es2020'],minify:true,legalComments:'inline'}),
 ]);
 process.stdout.write(JSON.stringify({
