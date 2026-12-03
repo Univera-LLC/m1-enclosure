@@ -1,0 +1,114 @@
+// Exercise the public atlas itself, including the geometry actually drawn behind each port.
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+
+const read=async path=>JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'));
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const project=await read('../../../../project.json');
+const manifest=await read('../../../../'+project.published_manifest);
+const evidence=await read('./atlas-evidence/geometry.json');
+
+export async function checkAtlas(browser,base){
+  const page=await browser.newPage({viewport:{width:1440,height:960}}), errors=[];
+  page.on('pageerror',err=>errors.push(err.message));
+  const state=()=>page.evaluate(()=>window.m1Atlas.inspect());
+  const ready=()=>page.locator('html[data-render="3d"]').waitFor();
+  const painted=()=>page.evaluate(()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done))));
+  const tab=async key=>{
+    await page.locator('#tabs [data-view="'+key+'"]').click();
+    await painted();
+    assert.equal((await state()).view,key);
+  };
+  const shot=()=>page.locator('#poster').evaluate(el=>[el.complete,el.naturalWidth,el.src]);
+  try{
+    const home=await page.goto(base);
+    assert.equal(sha(await home.body()),manifest.files['index.html'].sha256,'the pinned atlas is served at the site root');
+    await ready();
+    assert.equal((await state()).revision,'D2.8');
+    assert.equal((await state()).view,'overview');
+    assert.deepEqual(new Set(await page.locator('#tabs [data-view]').evaluateAll(els=>els.map(e=>e.dataset.view))),
+      new Set(['overview','inside','rear','power','board','bottom','base','pcb']));
+    await tab('inside');
+    assert.equal((await state()).socketWitness.distance,7.95);
+    assert(!(await state()).visible.includes('lid'));
+    assert.deepEqual((await state()).sourceAntennas,[]);
+    await page.locator('#reference-antennas').click();
+    assert.equal((await state()).sourceAntennas.length,3);
+    await tab('board');
+    await page.locator('#side-back').click();
+    assert.equal((await state()).side,'back');
+    assert.deepEqual((await state()).sourceAntennas,[]);
+    await tab('power');
+    assert(!(await state()).visible.includes('lidDetail'));
+    await page.locator('#mounts').click();
+    for(const id of ['floorDetail','lidDetail'])assert((await state()).visible.includes(id));
+    await tab('pcb');
+    assert((await state()).visible.includes('v1'));
+    assert(!(await state()).visible.includes('chassis'));
+    await tab('base');
+    assert.deepEqual((await state()).visible,['chassis']);
+    await tab('bottom');
+    assert((await state()).visible.includes('feet'));
+    assert.equal((await state()).ground,false);
+    await tab('rear');
+    for(const part of ['v1','floorDetail','lidDetail','rf','blank','loom'])assert(!(await state()).visible.includes(part));
+    const probes=evidence.port_fit.ports.flatMap(p=>[p.probes.masked_bezel,p.probes.open_to_back]);
+    assert.equal(probes.length,16);
+    const hits=await page.evaluate(rows=>rows.map(p=>window.m1Atlas.frontProbe(...p.xz_mm).hit),probes);
+    for(const [i,p] of probes.entries()){
+      const hit=hits[i];
+      assert.equal([hit.layer,hit.group,hit.finish,hit.source].join('__'),p.first_mesh);
+      assert(Math.abs(hit.y_mm-p.y_mm)<.018,p.first_mesh);
+    }
+    await page.locator('#port-tools [data-port="tb"]').click();
+    assert.equal((await state()).port,'tb');
+    await page.locator('#service-tools [data-state="100"]').click();
+    assert.equal((await state()).spread,100);
+    assert((await state()).positions.panel[2]>20);
+    await page.locator('#to-panel-back').click();await ready();
+    assert.deepEqual((await state()).visible,['panel']);
+    assert.equal((await state()).side,'back');
+    await page.locator('#stage').press('ArrowLeft');
+    const pose=(await state()).pose;
+    assert(pose);
+    await page.locator('#share').click();
+    const shared=page.url();
+    await page.goto(shared);await ready();
+    assert.equal((await state()).pose,pose);
+    assert.deepEqual((await state()).visible,['panel']);
+    const downloads=await page.locator('#downloads a[download]').evaluateAll(els=>els.map(e=>e.getAttribute('href')));
+    const expected=Object.keys(manifest.files).filter(k=>/\.(stl|step|sc|zip|glb)$/.test(k));
+    assert.deepEqual([...new Set(downloads)].sort(),expected.sort());
+    for(const href of expected){
+      const res=await page.request.get(new URL(href,base).href);
+      try{assert.equal(res.status(),200);assert.equal(sha(await res.body()),manifest.files[href].sha256,href);}
+      finally{await res.dispose();}
+    }
+    await page.setViewportSize({width:390,height:844});
+    await page.locator('#gallery [data-review-frame="inside"]').click();await ready();
+    assert.equal((await state()).view,'inside');
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth),'mobile viewport overflows');
+    // The embedded screenshots must still provide the selected views when WebGL is unavailable.
+    await page.goto(new URL('?render=static&view=rear&port=tb#stage',base).href);
+    await page.locator('html[data-render="static"]').waitFor();
+    const poster=async key=>{
+      await page.locator('#poster').evaluate(el=>el.decode());
+      const [loaded,width,src]=await shot();
+      assert(loaded&&width>300);
+      assert.equal(src,await page.evaluate(key=>JSON.parse(document.querySelector('#posters').textContent)[key],key));
+    };
+    await poster('rear-tb');
+    await page.locator('#service-tools [data-state="100"]').click();await poster('rear-open');
+    await page.goto(new URL('d2.8/?view=open#stage',base).href);await ready();
+    assert.equal(new URL(page.url()).pathname,new URL(base).pathname);assert.equal((await state()).view,'inside');
+    await page.locator('#tabs a[href="compare/index.html"]').click();
+    await page.locator('#compare-stage[data-render="3d"]').waitFor();
+    const [enclosure,mac]=await page.evaluate(()=>window.m1Comparison.inspect().objects);
+    for(const [model,want] of [[enclosure,[170,111.91,39]],[mac,[197,197,36]]]){
+      assert(model.size.every((n,i)=>Math.abs(n-want[i])<.02),model.id);
+    }
+    assert.deepEqual(errors,[]);
+    console.log('D2.8 atlas: 8 views, 16 port probes, service motion, share link, 13 downloads, mobile, static screenshots, D2.8 alias and same-scale Mac comparison passed.');
+  }finally{await page.close();}
+}

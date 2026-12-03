@@ -241,6 +241,13 @@ def package(dest):
     manifest, routes = verify(ROOT)
     require(manifest["revision"] == "D2.8", "D2.8 publication receipt is required")
     require(not dest.exists(), f"destination already exists; choose a new directory: {dest}")
+    if "engineering_manifest" in manifest:
+        with TemporaryDirectory(prefix="enclosure-atlas-") as temp:
+            rebuilt = Path(temp) / "site"
+            builder = ROOT / "cad/solidcraft-m1/viewer/d28/atlas-page/build.mjs"
+            subprocess.run(["node", str(builder), "--output", str(rebuilt)], cwd=ROOT, check=True)
+            require((rebuilt / "index.html").read_bytes() == routes["index.html"].read_bytes(),
+                    "D2.8 atlas sources do not reproduce the published page")
     dest.mkdir(parents=True)
     archive = dest / "d2.7"
     package_legacy(archive, "release/d2.7-manifest.json")

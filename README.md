@@ -2,7 +2,7 @@
 
 **D2.8 · compact enclosure for Mac mini (M1, 2020) · Univera LLC**
 
-[Explore D2.8 in 3D](https://univera-llc.github.io/m1-enclosure/) · [Compare with Apple's enclosure](https://univera-llc.github.io/m1-enclosure/compare/) · [D2.7 archive](https://univera-llc.github.io/m1-enclosure/d2.7/)
+[Explore D2.8 in 3D](https://univera-llc.github.io/m1-enclosure/) · [Look under the lid](https://univera-llc.github.io/m1-enclosure/?view=inside#stage) · [Screenshots](https://univera-llc.github.io/m1-enclosure/#gallery) · [Compare with Apple's enclosure](https://univera-llc.github.io/m1-enclosure/compare/) · [D2.7 archive](https://univera-llc.github.io/m1-enclosure/d2.7/)
 
 D2.8 measures **170 × 111.91 × 39 mm** with its 3 mm feet. Compared with D2.7, the wall facing the board's internal power connection is 8 mm closer and the roof is 4 mm lower relative to the board. The resulting case is 7 mm lower overall, still 3 mm taller than Apple's 36 mm Mac mini. The front has low air intakes and no button opening, blank or fasteners. The original board and heatsink are retained.
 
@@ -14,7 +14,7 @@ The compact layout calls for a **rerouted internal power lead**. The old straigh
 | Try the interfaces first | [Five-piece first-fit kit](cad/solidcraft-m1/prototype-d28/d2.8-first-fit.zip) · [Fit instructions (Українська)](cad/solidcraft-m1/prototype-d28/FIT-FIRST.md) |
 | Print the case for a cold fit | [Four-part kit: carrier, rear panel, base and lid](cad/solidcraft-m1/prototype-d28/d2.8-cold-fit-kit.zip) · [Individual downloads on Pages](https://univera-llc.github.io/m1-enclosure/#downloads) |
 | Inspect or modify the design | [SolidCraft workbench](cad/solidcraft-m1/prototype-d28/d28-workbench.sc) · [Assembly STEP](cad/solidcraft-m1/prototype-d28/d28-assembly.step) · [Printable STEP](cad/solidcraft-m1/prototype-d28/d28-printable.step) |
-| See what was checked | [D2.8 fit report](cad/solidcraft-m1/prototype-d28/fit-validation.json) · [Release receipt](release/d2.8-manifest.json) · [Engineering source](cad/solidcraft-m1/prototype-d28/README.md) |
+| See what was checked | [D2.8 fit report](cad/solidcraft-m1/prototype-d28/fit-validation.json) · [Current atlas and download hashes](release/d2.8-atlas-manifest.json) · [Original D2.8 engineering receipt](release/d2.8-manifest.json) |
 
 Start with the cube and small fit kit. Keep the board unpowered. Check the rear panel on the bare board, including the metal shield between the Thunderbolt sockets. In the complete enclosure, try removing Ethernet with USB-C PD inserted and the case resting on its feet. Check the new wire route through the whole installation and removal motion before fitting the lid.
 

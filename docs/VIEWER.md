@@ -1,6 +1,8 @@
 # Inspect and verify the enclosure
 
-[Open D2.8](https://univera-llc.github.io/m1-enclosure/) to rotate the assembly and inspect the open case, underside and rear. The page embeds its model and four rendered fallback views. The [size comparison](https://univera-llc.github.io/m1-enclosure/compare/) uses the actual D2.8 geometry and Apple's published dimensions. The [D2.7 atlas](https://univera-llc.github.io/m1-enclosure/d2.7/) retains its own comparison, part layers, downloads and earlier archives.
+[Open the D2.8 atlas](https://univera-llc.github.io/m1-enclosure/) to rotate the case, isolate a part or step through rear-panel removal. [Under the lid](https://univera-llc.github.io/m1-enclosure/?view=inside#stage) shows the clearance for the rerouted power lead. The [rear view](https://univera-llc.github.io/m1-enclosure/?view=rear#stage) lets you zoom in on individual ports. The [screenshot gallery](https://univera-llc.github.io/m1-enclosure/#gallery) and static views work without WebGL. The optional antenna references and separate PCB v1 study are not installed in the D2.8 model.
+
+The [size comparison](https://univera-llc.github.io/m1-enclosure/compare/) places D2.8 beside Apple's enclosure at the same scale. The [D2.7 atlas](https://univera-llc.github.io/m1-enclosure/d2.7/) retains its own model, screenshots, downloads and comparison.
 
 ## Check or serve locally
 
@@ -22,4 +24,4 @@ python -m http.server 8000 --bind 127.0.0.1 --directory build/pages-artifact
 
 In a second terminal run `node cad/solidcraft-m1/viewer/d28/site.mjs check http://127.0.0.1:8000/m1-enclosure/`. Use a new output directory for each build. The [deployment workflow](../.github/workflows/check.yml) checks the staged site before deploying the organization's main branch. The D2.6, D2.5, Redline and previously published download URLs remain available.
 
-The [CAD build guide](CAD-BUILD.md) explains how to generate a fresh engineering preview. The native render, browser probes and slices check digital geometry; they do not establish physical fit, cooling, RF or the suitability of a new power lead.
+Pages rebuilds the [atlas page](../cad/solidcraft-m1/viewer/d28/atlas-page/build.mjs) from its tracked model references and screenshots, and compares it with the published page before serving. The [CAD build guide](CAD-BUILD.md) describes the separate four-view engineering preview generated from a new CAD build. The native render, browser probes and slices check digital geometry; they do not establish physical fit, cooling, RF or the suitability of a new power lead.

@@ -16,12 +16,14 @@ class PublicAuditTest(unittest.TestCase):
         payload=json.dumps({"asset":{"version":"2.0","extras":{"old_token":value}}}).encode()
         payload+=b" "*(-len(payload)%4)
         model=struct.pack("<4sIIII",b"glTF",2,20+len(payload),len(payload),0x4e4f534a)+payload
-        html=b'<script id="model-bytes">'+b64encode(gzip.compress(model))+b"</script>"
-        buf=BytesIO()
-        with ZipFile(buf,"w") as z:z.writestr("viewer.html",html)
-        audit=Audit();audit.blob("candidate.zip",buf.getvalue())
-        self.assertTrue(any(category=="credential-shaped value" for _,category in audit.findings))
-        self.assertNotIn(value,str(audit.findings))
+        for slot in (b"model-bytes", b"atlas-reference-bytes"):
+            with self.subTest(slot=slot):
+                html=b'<script id="'+slot+b'">'+b64encode(gzip.compress(model))+b"</script>"
+                buf=BytesIO()
+                with ZipFile(buf,"w") as z:z.writestr("viewer.html",html)
+                audit=Audit();audit.blob("candidate.zip",buf.getvalue())
+                self.assertTrue(any(category=="credential-shaped value" for _,category in audit.findings))
+                self.assertNotIn(value,str(audit.findings))
 
     def test_archive_is_not_silently_skipped(self):
         audit=Audit();audit.blob("art.sc",b"broken")

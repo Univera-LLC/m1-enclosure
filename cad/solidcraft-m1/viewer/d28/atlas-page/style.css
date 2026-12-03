@@ -1,0 +1,25 @@
+/* The original atlas uses two archive stylesheets; these rules cover the extra
+   underside view, scale comparison and model gallery in the D2.8 edition. */
+#tabs{grid-template-columns:repeat(8,minmax(0,1fr)) minmax(92px,1.09fr) minmax(88px,1.08fr)}
+#tabs a{line-height:1.16;text-align:center}
+#tabs>.compare-tab{color:#25543f;background:#dbeade}
+#tabs>.compare-tab:hover{background:#f2f8ef}
+.atlas-gallery .study-heading p{max-width:34em}
+.review-frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.review-frames a{display:block;background:#f4f6f1;color:#253b30;border:1px solid #bacabd;border-radius:8px;overflow:hidden;text-decoration:none}
+.review-frames a:hover,.review-frames a:focus-visible{background:#e5eee4;border-color:#698b72}
+.review-frames img{display:block;width:100%;height:auto}
+.review-frames strong,.review-frames small{display:block;padding-inline:12px}
+.review-frames strong{padding-top:9px;line-height:1.22}
+.review-frames small{padding-block:5px 11px;line-height:1.4;color:#44624f}
+.revision-delta{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(220px,1fr);align-items:center;gap:18px;margin-top:20px;border-left:3px solid #658977;padding:3px 14px}
+.revision-profile{margin:0}.revision-profile svg{display:block;width:100%;height:auto}
+.revision-profile figcaption{color:#44624f;text-align:center;font-size:12px}
+.revision-delta h3{font-size:20px;line-height:1.2;margin:0 0 .45em}
+.revision-delta p{margin:.4em 0}
+.assembly-steps .step-frame a,.facade-front>a{display:block}
+.assembly-steps a:focus-visible,.facade-front a:focus-visible,.facade-families a:focus-visible{outline:3px solid #216a4c;outline-offset:-3px}
+@media(max-width:1050px){#tabs{grid-template-columns:repeat(5,minmax(0,1fr))}#tabs a,#tabs a:nth-last-child(-n+3){grid-column:span 1}}
+@media(max-width:760px){.revision-delta{grid-template-columns:1fr;gap:12px}.revision-profile{width:min(100%,400px)}}
+@media(max-width:650px){#tabs{grid-template-columns:repeat(4,minmax(0,1fr))}#tabs>.accessory-tab,#tabs>.compare-tab{grid-column:span 2}.review-frames{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+@media(max-width:370px){.review-frames{grid-template-columns:1fr}}

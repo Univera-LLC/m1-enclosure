@@ -28,7 +28,7 @@ OWN_DOMAIN = {b"example.com", b"example.net", b"example.org", b"users.noreply.gi
 TEXT_EXT = {".json",".py",".md",".txt",".js",".mjs",".ps1",".html",".svg",".yml",".yaml",".toml",".css",".lock",".step",".stp",".xml",".ini"}
 TOP_PRIVATE = {".publish",".review",".archify",".local-tools","bin","build","dist","lib","pcb","share","tmp"}
 CACHES = {"node_modules","__pycache__",".work",".venv","vendor",".ssh",".aws"}
-EMBEDDED = re.compile(rb'<script\b[^>]*?\bid="(model-bytes|glbs)"[^>]*>([^<]*)</script>', re.I)
+EMBEDDED = re.compile(rb'<script\b[^>]*?\bid="(model-bytes|atlas-reference-bytes|glbs)"[^>]*>([^<]*)</script>', re.I)
 MEDIA = re.compile(rb'data:(image/(?:webp|jpeg|png|svg\+xml));base64,([a-zA-Z0-9+/=]+)', re.I)
 PRIVATE_NET = re.compile(rb"https?://(?:[^/\s]+\.(?:internal|local|corp)|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(?:1[6-9]|2\d|3[01])\.\d+\.\d+)(?=[:/\s'\x22]|$)", re.I)
 
@@ -132,13 +132,15 @@ class Audit:
             if ext in TEXT_EXT or not ext or PurePosixPath(path).name.startswith("."):
                 if ext==".html":
                     for block in EMBEDDED.finditer(raw):
-                        if block[2]==b"__MODEL__":continue  # Source HTML template.
-                        vals=json.loads(block[2]).values() if block[1].lower()==b"glbs" else [block[2]]
+                        slot=block[1].lower()
+                        placeholder=b"__REFERENCES__" if slot==b"atlas-reference-bytes" else b"__MODEL__"
+                        if path.endswith("/page.html") and block[2]==placeholder:continue
+                        vals=json.loads(block[2]).values() if slot==b"glbs" else [block[2]]
                         for i,value in enumerate(vals):
                             if budget[0]<=0:raise ValueError("embedded data budget")
                             compressed=base64.b64decode(value,validate=True)
                             with gzip.GzipFile(fileobj=BytesIO(compressed)) as g: plain=g.read(min(budget[0],MAX_MEMBER)+1)
-                            self.blob(f"{path}!model-{i}.glb",plain,depth+1,budget)
+                            self.blob(f"{path}!{slot.decode()}-{i}.glb",plain,depth+1,budget)
                     for i,m in enumerate(MEDIA.finditer(raw)):
                         kind=m[1].split(b"/")[1].split(b"+")[0].decode()
                         self.blob(f"{path}!inline-{i}.{kind}",base64.b64decode(m[2],validate=True),depth+1,budget)

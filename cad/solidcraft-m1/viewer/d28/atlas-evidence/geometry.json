@@ -1,0 +1,1991 @@
+{
+  "revision": "D2.8",
+  "assembly_sha256": "1b95921e40623b89c39a00f134bc340ed12d4c230cf0deb1bd7cdd98e7557067",
+  "reference_sha256": "c147fff4ef094e736106da6a07e6283801bf66329e8a76e27d37af621ea09942",
+  "units": "glTF metres, +Y up; CAD coordinates desk mm, old D2.7 table datum",
+  "size_xyz_mm": [
+    170.0,
+    111.91,
+    39.0
+  ],
+  "table_z_mm": 3.0,
+  "connector_to_wall_mm": {
+    "distance": 7.95,
+    "stations": [
+      -14.25,
+      -43.15,
+      -51.1,
+      20.1
+    ]
+  },
+  "rear_panel": {
+    "wall_sections": {
+      "A1": {
+        "probe_xz_mm": [
+          57.0,
+          22.0
+        ],
+        "material_y_span_mm": [
+          56.56,
+          57.36
+        ],
+        "thickness_mm": 0.8
+      },
+      "A2": {
+        "probe_xz_mm": [
+          39.8,
+          22.0
+        ],
+        "material_y_span_mm": [
+          56.56,
+          57.36
+        ],
+        "thickness_mm": 0.8
+      },
+      "audio": {
+        "probe_xz_mm": [
+          45.4,
+          32.1
+        ],
+        "material_y_span_mm": [
+          56.56,
+          57.36
+        ],
+        "thickness_mm": 0.8
+      },
+      "HDMI": {
+        "probe_xz_mm": [
+          6.375,
+          22.1
+        ],
+        "material_y_span_mm": [
+          56.56,
+          57.36
+        ],
+        "thickness_mm": 0.8
+      },
+      "TB1": {
+        "probe_xz_mm": [
+          -19.05,
+          24.25
+        ],
+        "material_y_span_mm": [
+          56.46,
+          57.36
+        ],
+        "thickness_mm": 0.9
+      },
+      "TB2": {
+        "probe_xz_mm": [
+          -33.7,
+          24.25
+        ],
+        "material_y_span_mm": [
+          56.46,
+          57.36
+        ],
+        "thickness_mm": 0.9
+      },
+      "RJ": {
+        "probe_xz_mm": [
+          -57.4,
+          23.0
+        ],
+        "material_y_span_mm": [
+          56.56,
+          57.36
+        ],
+        "thickness_mm": 0.8
+      },
+      "PD": {
+        "probe_xz_mm": [
+          -78.35,
+          22.2
+        ],
+        "material_y_span_mm": [
+          56.96,
+          57.36
+        ],
+        "thickness_mm": 0.4
+      }
+    },
+    "field": {
+      "probe_xz_mm": [
+        49.9,
+        29.0
+      ],
+      "material_y_span_mm": [
+        54.76,
+        57.36
+      ],
+      "thickness_mm": 2.6
+    },
+    "field_stations": {
+      "A1": {
+        "probe_xz_mm": [
+          49.9,
+          29.0
+        ],
+        "material_y_span_mm": [
+          54.76,
+          57.36
+        ],
+        "thickness_mm": 2.6
+      },
+      "A2": {
+        "probe_xz_mm": [
+          32.7,
+          29.0
+        ],
+        "material_y_span_mm": [
+          54.76,
+          57.36
+        ],
+        "thickness_mm": 2.6
+      },
+      "audio": {
+        "probe_xz_mm": [
+          49.5,
+          32.2
+        ],
+        "material_y_span_mm": [
+          54.76,
+          57.36
+        ],
+        "thickness_mm": 2.6
+      },
+      "HDMI": {
+        "probe_xz_mm": [
+          -1.525,
+          28.0
+        ],
+        "material_y_span_mm": [
+          54.76,
+          57.36
+        ],
+        "thickness_mm": 2.6
+      },
+      "TB1": {
+        "probe_xz_mm": [
+          -19.05,
+          27.5
+        ],
+        "material_y_span_mm": [
+          54.76,
+          57.36
+        ],
+        "thickness_mm": 2.6
+      },
+      "TB2": {
+        "probe_xz_mm": [
+          -33.7,
+          27.5
+        ],
+        "material_y_span_mm": [
+          54.76,
+          57.36
+        ],
+        "thickness_mm": 2.6
+      },
+      "RJ": {
+        "probe_xz_mm": [
+          -64.65,
+          30.5
+        ],
+        "material_y_span_mm": [
+          54.76,
+          57.36
+        ],
+        "thickness_mm": 2.6
+      },
+      "PD": {
+        "probe_xz_mm": [
+          -83.8,
+          22.2
+        ],
+        "material_y_span_mm": [
+          54.76,
+          57.36
+        ],
+        "thickness_mm": 2.6
+      }
+    },
+    "projection_bounds_xz_mm": [
+      [
+        -89.1,
+        8.7
+      ],
+      [
+        74.1,
+        37.2
+      ]
+    ],
+    "openings": [
+      {
+        "id": "usb-a-1",
+        "probe_xz_mm": [
+          49.9,
+          22.0
+        ],
+        "bounds_xz_mm": [
+          [
+            43.34,
+            19.12
+          ],
+          [
+            56.46,
+            24.88
+          ]
+        ],
+        "outline_xz_mm": [
+          [
+            43.66859,
+            24.84349
+          ],
+          [
+            43.49231,
+            24.72769
+          ],
+          [
+            43.37651,
+            24.55141
+          ],
+          [
+            43.34,
+            24.36
+          ],
+          [
+            43.34,
+            19.64
+          ],
+          [
+            43.37651,
+            19.44859
+          ],
+          [
+            43.49231,
+            19.27231
+          ],
+          [
+            43.66859,
+            19.15651
+          ],
+          [
+            43.86,
+            19.12
+          ],
+          [
+            55.94,
+            19.12
+          ],
+          [
+            56.13141,
+            19.15651
+          ],
+          [
+            56.3077,
+            19.27231
+          ],
+          [
+            56.42349,
+            19.44859
+          ],
+          [
+            56.46,
+            19.64
+          ],
+          [
+            56.46,
+            24.36
+          ],
+          [
+            56.42349,
+            24.55141
+          ],
+          [
+            56.3077,
+            24.72769
+          ],
+          [
+            56.13141,
+            24.84349
+          ],
+          [
+            55.94,
+            24.88
+          ],
+          [
+            43.86,
+            24.88
+          ]
+        ],
+        "through_area_mm2": 75.317
+      },
+      {
+        "id": "usb-a-2",
+        "probe_xz_mm": [
+          32.7,
+          22.0
+        ],
+        "bounds_xz_mm": [
+          [
+            26.14,
+            19.12
+          ],
+          [
+            39.26,
+            24.88
+          ]
+        ],
+        "outline_xz_mm": [
+          [
+            26.46859,
+            24.84349
+          ],
+          [
+            26.29231,
+            24.72769
+          ],
+          [
+            26.17651,
+            24.55141
+          ],
+          [
+            26.14,
+            24.36
+          ],
+          [
+            26.14,
+            19.64
+          ],
+          [
+            26.17651,
+            19.44859
+          ],
+          [
+            26.29231,
+            19.27231
+          ],
+          [
+            26.46859,
+            19.15651
+          ],
+          [
+            26.66,
+            19.12
+          ],
+          [
+            38.74,
+            19.12
+          ],
+          [
+            38.93141,
+            19.15651
+          ],
+          [
+            39.1077,
+            19.27231
+          ],
+          [
+            39.22349,
+            19.44859
+          ],
+          [
+            39.26,
+            19.64
+          ],
+          [
+            39.26,
+            24.36
+          ],
+          [
+            39.22349,
+            24.55141
+          ],
+          [
+            39.1077,
+            24.72769
+          ],
+          [
+            38.93141,
+            24.84349
+          ],
+          [
+            38.74,
+            24.88
+          ],
+          [
+            26.66,
+            24.88
+          ]
+        ],
+        "through_area_mm2": 75.317
+      },
+      {
+        "id": "audio",
+        "probe_xz_mm": [
+          41.3,
+          32.1
+        ],
+        "bounds_xz_mm": [
+          [
+            38.352,
+            29.152
+          ],
+          [
+            44.248,
+            35.048
+          ]
+        ],
+        "outline_xz_mm": [
+          [
+            40.79423,
+            35.00632
+          ],
+          [
+            40.20943,
+            34.84102
+          ],
+          [
+            39.68151,
+            34.56637
+          ],
+          [
+            39.23644,
+            34.20813
+          ],
+          [
+            38.88729,
+            33.79745
+          ],
+          [
+            38.61869,
+            33.33009
+          ],
+          [
+            38.43187,
+            32.79016
+          ],
+          [
+            38.35171,
+            32.2005
+          ],
+          [
+            38.39368,
+            31.59423
+          ],
+          [
+            38.55899,
+            31.00943
+          ],
+          [
+            38.83363,
+            30.48151
+          ],
+          [
+            39.19187,
+            30.03644
+          ],
+          [
+            39.60256,
+            29.68729
+          ],
+          [
+            40.06992,
+            29.4187
+          ],
+          [
+            40.60984,
+            29.23187
+          ],
+          [
+            41.19951,
+            29.15171
+          ],
+          [
+            41.80577,
+            29.19368
+          ],
+          [
+            42.39057,
+            29.35899
+          ],
+          [
+            42.91849,
+            29.63363
+          ],
+          [
+            43.36356,
+            29.99187
+          ],
+          [
+            43.71271,
+            30.40255
+          ],
+          [
+            43.9813,
+            30.86992
+          ],
+          [
+            44.16813,
+            31.40984
+          ],
+          [
+            44.24829,
+            31.9995
+          ],
+          [
+            44.20632,
+            32.60577
+          ],
+          [
+            44.04102,
+            33.19057
+          ],
+          [
+            43.76637,
+            33.71849
+          ],
+          [
+            43.40813,
+            34.16356
+          ],
+          [
+            42.99745,
+            34.51271
+          ],
+          [
+            42.53008,
+            34.7813
+          ],
+          [
+            41.99016,
+            34.96813
+          ],
+          [
+            41.4005,
+            35.04829
+          ]
+        ],
+        "through_area_mm2": 27.163
+      },
+      {
+        "id": "hdmi",
+        "probe_xz_mm": [
+          -1.525,
+          22.1
+        ],
+        "bounds_xz_mm": [
+          [
+            -9.045,
+            19.3
+          ],
+          [
+            5.995,
+            24.9
+          ]
+        ],
+        "outline_xz_mm": [
+          [
+            -9.045,
+            23.6
+          ],
+          [
+            -9.045,
+            19.3
+          ],
+          [
+            5.995,
+            19.3
+          ],
+          [
+            5.995,
+            23.6
+          ],
+          [
+            4.695,
+            24.9
+          ],
+          [
+            -7.745,
+            24.9
+          ]
+        ],
+        "through_area_mm2": 82.534
+      },
+      {
+        "id": "tb-1",
+        "probe_xz_mm": [
+          -19.05,
+          22.0
+        ],
+        "bounds_xz_mm": [
+          [
+            -23.595,
+            20.35
+          ],
+          [
+            -14.5,
+            23.65
+          ]
+        ],
+        "outline_xz_mm": [
+          [
+            -22.35793,
+            23.59878
+          ],
+          [
+            -22.73708,
+            23.45017
+          ],
+          [
+            -23.05659,
+            23.22391
+          ],
+          [
+            -23.29948,
+            22.94942
+          ],
+          [
+            -23.49739,
+            22.57279
+          ],
+          [
+            -23.59515,
+            22.12642
+          ],
+          [
+            -23.56338,
+            21.65431
+          ],
+          [
+            -23.40017,
+            21.21292
+          ],
+          [
+            -23.13375,
+            20.85055
+          ],
+          [
+            -22.8068,
+            20.5899
+          ],
+          [
+            -22.40843,
+            20.41497
+          ],
+          [
+            -21.95,
+            20.35
+          ],
+          [
+            -16.15,
+            20.35
+          ],
+          [
+            -15.81141,
+            20.38511
+          ],
+          [
+            -15.48833,
+            20.48848
+          ],
+          [
+            -14.95958,
+            20.85746
+          ],
+          [
+            -14.62936,
+            21.35957
+          ],
+          [
+            -14.5,
+            22.0
+          ],
+          [
+            -14.53511,
+            22.33859
+          ],
+          [
+            -14.63848,
+            22.66167
+          ],
+          [
+            -15.00745,
+            23.19042
+          ],
+          [
+            -15.50957,
+            23.52064
+          ],
+          [
+            -16.15,
+            23.65
+          ],
+          [
+            -21.95,
+            23.65
+          ]
+        ],
+        "through_area_mm2": 27.557
+      },
+      {
+        "id": "tb-2",
+        "probe_xz_mm": [
+          -33.7,
+          22.0
+        ],
+        "bounds_xz_mm": [
+          [
+            -38.245,
+            20.35
+          ],
+          [
+            -29.15,
+            23.65
+          ]
+        ],
+        "outline_xz_mm": [
+          [
+            -37.00793,
+            23.59878
+          ],
+          [
+            -37.38708,
+            23.45017
+          ],
+          [
+            -37.70658,
+            23.22391
+          ],
+          [
+            -37.94948,
+            22.94942
+          ],
+          [
+            -38.14739,
+            22.57279
+          ],
+          [
+            -38.24515,
+            22.12642
+          ],
+          [
+            -38.21338,
+            21.65431
+          ],
+          [
+            -38.05017,
+            21.21292
+          ],
+          [
+            -37.78375,
+            20.85055
+          ],
+          [
+            -37.4568,
+            20.5899
+          ],
+          [
+            -37.05844,
+            20.41497
+          ],
+          [
+            -36.6,
+            20.35
+          ],
+          [
+            -30.8,
+            20.35
+          ],
+          [
+            -30.46141,
+            20.38511
+          ],
+          [
+            -30.13833,
+            20.48848
+          ],
+          [
+            -29.60959,
+            20.85746
+          ],
+          [
+            -29.27936,
+            21.35957
+          ],
+          [
+            -29.15,
+            22.0
+          ],
+          [
+            -29.18511,
+            22.33859
+          ],
+          [
+            -29.28848,
+            22.66167
+          ],
+          [
+            -29.65746,
+            23.19042
+          ],
+          [
+            -30.15957,
+            23.52064
+          ],
+          [
+            -30.8,
+            23.65
+          ],
+          [
+            -36.6,
+            23.65
+          ]
+        ],
+        "through_area_mm2": 27.557
+      },
+      {
+        "id": "ethernet",
+        "probe_xz_mm": [
+          -64.65,
+          23.0
+        ],
+        "bounds_xz_mm": [
+          [
+            -71.25,
+            16.75
+          ],
+          [
+            -58.05,
+            27.12
+          ]
+        ],
+        "outline_xz_mm": [
+          [
+            -70.92141,
+            27.08349
+          ],
+          [
+            -71.09769,
+            26.96769
+          ],
+          [
+            -71.21349,
+            26.79141
+          ],
+          [
+            -71.25,
+            26.6
+          ],
+          [
+            -71.25,
+            18.48
+          ],
+          [
+            -71.21349,
+            18.28859
+          ],
+          [
+            -71.09769,
+            18.11231
+          ],
+          [
+            -70.92141,
+            17.99651
+          ],
+          [
+            -70.73,
+            17.96
+          ],
+          [
+            -68.275,
+            17.96
+          ],
+          [
+            -68.275,
+            17.07
+          ],
+          [
+            -68.18128,
+            16.84372
+          ],
+          [
+            -67.955,
+            16.75
+          ],
+          [
+            -61.345,
+            16.75
+          ],
+          [
+            -61.11873,
+            16.84372
+          ],
+          [
+            -61.025,
+            17.07
+          ],
+          [
+            -61.025,
+            17.96
+          ],
+          [
+            -58.57,
+            17.96
+          ],
+          [
+            -58.37859,
+            17.99651
+          ],
+          [
+            -58.2023,
+            18.11231
+          ],
+          [
+            -58.08651,
+            18.28859
+          ],
+          [
+            -58.05,
+            18.48
+          ],
+          [
+            -58.05,
+            26.6
+          ],
+          [
+            -58.08651,
+            26.79141
+          ],
+          [
+            -58.2023,
+            26.96769
+          ],
+          [
+            -58.37859,
+            27.08349
+          ],
+          [
+            -58.57,
+            27.12
+          ],
+          [
+            -70.73,
+            27.12
+          ]
+        ],
+        "through_area_mm2": 129.371
+      },
+      {
+        "id": "pd-in",
+        "probe_xz_mm": [
+          -79.925,
+          22.2
+        ],
+        "bounds_xz_mm": [
+          [
+            -81.45,
+            17.665
+          ],
+          [
+            -78.4,
+            26.535
+          ]
+        ],
+        "outline_xz_mm": [
+          [
+            -80.4276,
+            26.44979
+          ],
+          [
+            -80.85838,
+            26.21599
+          ],
+          [
+            -81.17225,
+            25.88749
+          ],
+          [
+            -81.37345,
+            25.48711
+          ],
+          [
+            -81.45,
+            25.01
+          ],
+          [
+            -81.45,
+            19.19
+          ],
+          [
+            -81.32201,
+            18.57845
+          ],
+          [
+            -80.98099,
+            18.08977
+          ],
+          [
+            -80.51691,
+            17.78456
+          ],
+          [
+            -79.925,
+            17.665
+          ],
+          [
+            -79.31346,
+            17.79299
+          ],
+          [
+            -78.82477,
+            18.13401
+          ],
+          [
+            -78.51956,
+            18.59809
+          ],
+          [
+            -78.4,
+            19.19
+          ],
+          [
+            -78.4,
+            25.01
+          ],
+          [
+            -78.48302,
+            25.50631
+          ],
+          [
+            -78.71514,
+            25.93837
+          ],
+          [
+            -79.04282,
+            26.25394
+          ],
+          [
+            -79.44789,
+            26.45844
+          ],
+          [
+            -79.93166,
+            26.53498
+          ]
+        ],
+        "through_area_mm2": 24.903
+      }
+    ],
+    "print_face": "exterior",
+    "print_rotation_xyz_deg": [
+      -90,
+      0,
+      0
+    ],
+    "mount": {
+      "travel_mm": 36,
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "installation_axis": [
+        0,
+        0,
+        -1
+      ],
+      "side_slots": 2,
+      "installation_xyz_mm": [
+        [
+          0,
+          -0.14,
+          36
+        ],
+        [
+          0,
+          -0.14,
+          0.8
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "roof_z_mm": 37.4,
+      "sill_z_mm": 8.7,
+      "closed_panel_lift_clearance_mm": 0.2,
+      "panel_sweep": {
+        "panel_outside_envelope_mm3": 0.0,
+        "fixed_slab_overlap_mm3": 0.0,
+        "cam_sweep_overlap_bounds_mm3": [
+          1.67e-06,
+          0.0,
+          2.11e-06,
+          0.0
+        ]
+      }
+    },
+    "scope": "Through profiles and solid front wall stations of the packed panel only. Vertical travel in an empty chassis after unplugging and removing both assemblies and the lid."
+  },
+  "port_fit": {
+    "face_y_mm": 57.360000000000014,
+    "ports": [
+      {
+        "id": "A1",
+        "lip_y_mm": 56.45,
+        "recess_mm": 0.91,
+        "axis_xz_mm": [
+          49.9,
+          22.0
+        ],
+        "skin_mm": 0.8,
+        "axial_clearance_mm": 0.11,
+        "front_overlap": {
+          "front_area_mm2": 61.089,
+          "bounds_xz_mm": [
+            [
+              42.1,
+              17.9
+            ],
+            [
+              57.7,
+              26.45
+            ]
+          ],
+          "visible_through_aperture_mm2": 3.3015,
+          "covered_mm2": 57.7875,
+          "fraction_covered": 0.94596
+        },
+        "outer_bezel_xz_span_mm": [
+          15.6,
+          8.55
+        ],
+        "masked_x_margin_mm": null,
+        "opening_center_xz_mm": [
+          49.9,
+          22.0
+        ],
+        "aperture_below_lip_mm": null,
+        "opening_xz_mm": [
+          13.12,
+          5.76
+        ],
+        "bounds_xz_mm": [
+          [
+            43.34,
+            19.12
+          ],
+          [
+            56.46,
+            24.88
+          ]
+        ],
+        "probes": {
+          "masked_bezel": {
+            "xz_mm": [
+              57.0,
+              22.0
+            ],
+            "first_mesh": "d2__panel__faceplate__D26_PROFILED_IO_PLATE",
+            "y_mm": 57.36,
+            "depth_from_lip_mm": -0.91,
+            "with_panel_removed": {
+              "first_mesh": "oem__ports__maccomponent__D26_A1_lip",
+              "y_mm": 56.45
+            }
+          },
+          "open_to_back": {
+            "xz_mm": [
+              49.9,
+              19.98
+            ],
+            "first_mesh": "oem__ports__macinsulator__D26_A1_back",
+            "y_mm": 54.19,
+            "depth_from_lip_mm": 2.26
+          },
+          "tongue": {
+            "xz_mm": [
+              49.9,
+              23.03
+            ],
+            "first_mesh": "oem__ports__maccomponent__D26_A1_tongue",
+            "y_mm": 55.79,
+            "depth_from_lip_mm": 0.66
+          }
+        }
+      },
+      {
+        "id": "A2",
+        "lip_y_mm": 56.45,
+        "recess_mm": 0.91,
+        "axis_xz_mm": [
+          32.7,
+          22.0
+        ],
+        "skin_mm": 0.8,
+        "axial_clearance_mm": 0.11,
+        "front_overlap": {
+          "front_area_mm2": 61.089,
+          "bounds_xz_mm": [
+            [
+              24.9,
+              17.9
+            ],
+            [
+              40.5,
+              26.45
+            ]
+          ],
+          "visible_through_aperture_mm2": 3.3015,
+          "covered_mm2": 57.7875,
+          "fraction_covered": 0.94596
+        },
+        "outer_bezel_xz_span_mm": [
+          15.6,
+          8.55
+        ],
+        "masked_x_margin_mm": null,
+        "opening_center_xz_mm": [
+          32.7,
+          22.0
+        ],
+        "aperture_below_lip_mm": null,
+        "opening_xz_mm": [
+          13.12,
+          5.76
+        ],
+        "bounds_xz_mm": [
+          [
+            26.14,
+            19.12
+          ],
+          [
+            39.26,
+            24.88
+          ]
+        ],
+        "probes": {
+          "masked_bezel": {
+            "xz_mm": [
+              39.8,
+              22.0
+            ],
+            "first_mesh": "d2__panel__faceplate__D26_PROFILED_IO_PLATE",
+            "y_mm": 57.36,
+            "depth_from_lip_mm": -0.91,
+            "with_panel_removed": {
+              "first_mesh": "oem__ports__maccomponent__D26_A2_lip",
+              "y_mm": 56.45
+            }
+          },
+          "open_to_back": {
+            "xz_mm": [
+              32.7,
+              19.98
+            ],
+            "first_mesh": "oem__ports__macinsulator__D26_A2_back",
+            "y_mm": 54.19,
+            "depth_from_lip_mm": 2.26
+          },
+          "tongue": {
+            "xz_mm": [
+              32.7,
+              23.03
+            ],
+            "first_mesh": "oem__ports__maccomponent__D26_A2_tongue",
+            "y_mm": 55.79,
+            "depth_from_lip_mm": 0.66
+          }
+        }
+      },
+      {
+        "id": "audio",
+        "lip_y_mm": 56.45,
+        "recess_mm": 0.91,
+        "axis_xz_mm": [
+          41.3,
+          32.1
+        ],
+        "skin_mm": 0.8,
+        "axial_clearance_mm": 0.11,
+        "front_overlap": {
+          "front_area_mm2": 42.2191,
+          "bounds_xz_mm": [
+            [
+              36.3,
+              29.0
+            ],
+            [
+              46.3,
+              35.2
+            ]
+          ],
+          "visible_through_aperture_mm2": 7.5424,
+          "covered_mm2": 34.6767,
+          "fraction_covered": 0.82135
+        },
+        "outer_bezel_xz_span_mm": [
+          10.0,
+          6.2
+        ],
+        "masked_x_margin_mm": null,
+        "opening_center_xz_mm": [
+          41.3,
+          32.1
+        ],
+        "aperture_below_lip_mm": null,
+        "opening_xz_mm": [
+          5.8966,
+          5.8966
+        ],
+        "bounds_xz_mm": [
+          [
+            38.352,
+            29.152
+          ],
+          [
+            44.248,
+            35.048
+          ]
+        ],
+        "probes": {
+          "masked_bezel": {
+            "xz_mm": [
+              45.4,
+              32.1
+            ],
+            "first_mesh": "d2__panel__faceplate__D26_PROFILED_IO_PLATE",
+            "y_mm": 57.36,
+            "depth_from_lip_mm": -0.91,
+            "with_panel_removed": {
+              "first_mesh": "oem__ports__maccomponent__D26_audio_lip",
+              "y_mm": 56.45
+            }
+          },
+          "open_to_back": {
+            "xz_mm": [
+              41.3,
+              32.1
+            ],
+            "first_mesh": "oem__ports__macinsulator__D26_audio_back",
+            "y_mm": 54.19,
+            "depth_from_lip_mm": 2.26
+          }
+        }
+      },
+      {
+        "id": "HDMI",
+        "lip_y_mm": 56.45,
+        "recess_mm": 0.91,
+        "axis_xz_mm": [
+          -1.525,
+          22.1
+        ],
+        "skin_mm": 0.8,
+        "axial_clearance_mm": 0.11,
+        "front_overlap": {
+          "front_area_mm2": 58.323,
+          "bounds_xz_mm": [
+            [
+              -9.825,
+              17.4
+            ],
+            [
+              6.775,
+              25.6
+            ]
+          ],
+          "visible_through_aperture_mm2": 5.0122,
+          "covered_mm2": 53.3108,
+          "fraction_covered": 0.91406
+        },
+        "outer_bezel_xz_span_mm": [
+          16.6,
+          8.2
+        ],
+        "masked_x_margin_mm": null,
+        "opening_center_xz_mm": [
+          -1.525,
+          22.1
+        ],
+        "aperture_below_lip_mm": null,
+        "opening_xz_mm": [
+          15.04,
+          5.6
+        ],
+        "bounds_xz_mm": [
+          [
+            -9.045,
+            19.3
+          ],
+          [
+            5.995,
+            24.9
+          ]
+        ],
+        "probes": {
+          "masked_bezel": {
+            "xz_mm": [
+              6.375,
+              22.1
+            ],
+            "first_mesh": "d2__panel__faceplate__D26_PROFILED_IO_PLATE",
+            "y_mm": 57.36,
+            "depth_from_lip_mm": -0.91,
+            "with_panel_removed": {
+              "first_mesh": "oem__ports__maccomponent__D26_HDMI_lip",
+              "y_mm": 56.45
+            }
+          },
+          "open_to_back": {
+            "xz_mm": [
+              -1.525,
+              20.165
+            ],
+            "first_mesh": "oem__ports__macinsulator__D26_HDMI_back",
+            "y_mm": 54.19,
+            "depth_from_lip_mm": 2.26
+          },
+          "tongue": {
+            "xz_mm": [
+              -1.525,
+              22.18
+            ],
+            "first_mesh": "oem__ports__maccomponent__D26_HDMI_tongue",
+            "y_mm": 55.73,
+            "depth_from_lip_mm": 0.72
+          }
+        }
+      },
+      {
+        "id": "TB1",
+        "lip_y_mm": 56.35,
+        "recess_mm": 1.01,
+        "axis_xz_mm": [
+          -19.05,
+          22.0
+        ],
+        "skin_mm": 0.9,
+        "axial_clearance_mm": 0.11,
+        "front_overlap": {
+          "front_area_mm2": 38.4139,
+          "bounds_xz_mm": [
+            [
+              -24.825,
+              19.3
+            ],
+            [
+              -13.275,
+              24.7
+            ]
+          ],
+          "visible_through_aperture_mm2": 3.929,
+          "covered_mm2": 34.485,
+          "fraction_covered": 0.89772
+        },
+        "outer_bezel_xz_span_mm": [
+          11.55,
+          5.4
+        ],
+        "masked_x_margin_mm": [
+          1.23,
+          1.225
+        ],
+        "opening_center_xz_mm": [
+          -19.0475,
+          22.0
+        ],
+        "aperture_below_lip_mm": null,
+        "opening_xz_mm": [
+          9.0952,
+          3.3
+        ],
+        "bounds_xz_mm": [
+          [
+            -23.595,
+            20.35
+          ],
+          [
+            -14.5,
+            23.65
+          ]
+        ],
+        "probes": {
+          "masked_bezel": {
+            "xz_mm": [
+              -19.05,
+              24.25
+            ],
+            "first_mesh": "d2__panel__faceplate__D26_PROFILED_IO_PLATE",
+            "y_mm": 57.36,
+            "depth_from_lip_mm": -1.01,
+            "with_panel_removed": {
+              "first_mesh": "oem__ports__maccomponent__D26_TB1_lip",
+              "y_mm": 56.35
+            }
+          },
+          "open_to_back": {
+            "xz_mm": [
+              -19.05,
+              21.24
+            ],
+            "first_mesh": "oem__ports__macmetal__D26_tb_shared_shield",
+            "y_mm": 55.11,
+            "depth_from_lip_mm": 1.24
+          },
+          "tongue": {
+            "xz_mm": [
+              -19.05,
+              22.0
+            ],
+            "first_mesh": "oem__ports__maccomponent__D26_TB1_tongue",
+            "y_mm": 55.69,
+            "depth_from_lip_mm": 0.66
+          }
+        }
+      },
+      {
+        "id": "TB2",
+        "lip_y_mm": 56.35,
+        "recess_mm": 1.01,
+        "axis_xz_mm": [
+          -33.7,
+          22.0
+        ],
+        "skin_mm": 0.9,
+        "axial_clearance_mm": 0.11,
+        "front_overlap": {
+          "front_area_mm2": 38.4139,
+          "bounds_xz_mm": [
+            [
+              -39.475,
+              19.3
+            ],
+            [
+              -27.925,
+              24.7
+            ]
+          ],
+          "visible_through_aperture_mm2": 3.929,
+          "covered_mm2": 34.485,
+          "fraction_covered": 0.89772
+        },
+        "outer_bezel_xz_span_mm": [
+          11.55,
+          5.4
+        ],
+        "masked_x_margin_mm": [
+          1.23,
+          1.225
+        ],
+        "opening_center_xz_mm": [
+          -33.6975,
+          22.0
+        ],
+        "aperture_below_lip_mm": null,
+        "opening_xz_mm": [
+          9.0952,
+          3.3
+        ],
+        "bounds_xz_mm": [
+          [
+            -38.245,
+            20.35
+          ],
+          [
+            -29.15,
+            23.65
+          ]
+        ],
+        "probes": {
+          "masked_bezel": {
+            "xz_mm": [
+              -33.7,
+              24.25
+            ],
+            "first_mesh": "d2__panel__faceplate__D26_PROFILED_IO_PLATE",
+            "y_mm": 57.36,
+            "depth_from_lip_mm": -1.01,
+            "with_panel_removed": {
+              "first_mesh": "oem__ports__maccomponent__D26_TB2_lip",
+              "y_mm": 56.35
+            }
+          },
+          "open_to_back": {
+            "xz_mm": [
+              -33.7,
+              21.24
+            ],
+            "first_mesh": "oem__ports__macmetal__D26_tb_shared_shield",
+            "y_mm": 55.11,
+            "depth_from_lip_mm": 1.24
+          },
+          "tongue": {
+            "xz_mm": [
+              -33.7,
+              22.0
+            ],
+            "first_mesh": "oem__ports__maccomponent__D26_TB2_tongue",
+            "y_mm": 55.69,
+            "depth_from_lip_mm": 0.66
+          }
+        }
+      },
+      {
+        "id": "RJ",
+        "lip_y_mm": 56.45,
+        "recess_mm": 0.91,
+        "axis_xz_mm": [
+          -64.65,
+          23.0
+        ],
+        "skin_mm": 0.8,
+        "axial_clearance_mm": 0.11,
+        "front_overlap": {
+          "front_area_mm2": 71.6221,
+          "bounds_xz_mm": [
+            [
+              -72.57,
+              16.4
+            ],
+            [
+              -56.73,
+              28.0
+            ]
+          ],
+          "visible_through_aperture_mm2": 17.5239,
+          "covered_mm2": 54.0982,
+          "fraction_covered": 0.75533
+        },
+        "outer_bezel_xz_span_mm": [
+          15.84,
+          11.6
+        ],
+        "masked_x_margin_mm": null,
+        "opening_center_xz_mm": [
+          -64.65,
+          21.935
+        ],
+        "aperture_below_lip_mm": null,
+        "opening_xz_mm": [
+          13.2,
+          10.37
+        ],
+        "bounds_xz_mm": [
+          [
+            -71.25,
+            16.75
+          ],
+          [
+            -58.05,
+            27.12
+          ]
+        ],
+        "probes": {
+          "masked_bezel": {
+            "xz_mm": [
+              -57.4,
+              23.0
+            ],
+            "first_mesh": "d2__panel__faceplate__D26_PROFILED_IO_PLATE",
+            "y_mm": 57.36,
+            "depth_from_lip_mm": -0.91,
+            "with_panel_removed": {
+              "first_mesh": "oem__ports__maccomponent__D26_RJ_lip",
+              "y_mm": 56.45
+            }
+          },
+          "open_to_back": {
+            "xz_mm": [
+              -64.65,
+              17.72
+            ],
+            "first_mesh": "oem__ports__macinsulator__D26_RJ_back",
+            "y_mm": 54.19,
+            "depth_from_lip_mm": 2.26
+          }
+        }
+      },
+      {
+        "id": "PD",
+        "lip_y_mm": 56.8,
+        "recess_mm": 0.56,
+        "axis_xz_mm": [
+          -79.925,
+          22.2
+        ],
+        "skin_mm": 0.4,
+        "axial_clearance_mm": 0.16,
+        "front_overlap": {
+          "front_area_mm2": 6.1447,
+          "bounds_xz_mm": [
+            [
+              -81.55,
+              17.73
+            ],
+            [
+              -78.3,
+              26.67
+            ]
+          ],
+          "visible_through_aperture_mm2": 4.1947,
+          "covered_mm2": 1.9499,
+          "fraction_covered": 0.31734
+        },
+        "outer_bezel_xz_span_mm": [
+          3.25,
+          8.94
+        ],
+        "masked_x_margin_mm": null,
+        "opening_center_xz_mm": [
+          -79.925,
+          22.1
+        ],
+        "aperture_below_lip_mm": 0.065,
+        "opening_xz_mm": [
+          3.05,
+          8.87
+        ],
+        "bounds_xz_mm": [
+          [
+            -81.45,
+            17.665
+          ],
+          [
+            -78.4,
+            26.535
+          ]
+        ],
+        "probes": {
+          "masked_bezel": {
+            "xz_mm": [
+              -78.35,
+              22.2
+            ],
+            "first_mesh": "d2__panel__faceplate__D26_PROFILED_IO_PLATE",
+            "y_mm": 57.36,
+            "depth_from_lip_mm": -0.56,
+            "with_panel_removed": {
+              "first_mesh": "d2__socket__macmetal__D2_USB_C_SHELL_GAUGE",
+              "y_mm": 56.8
+            }
+          },
+          "open_to_back": {
+            "xz_mm": [
+              -78.905,
+              22.2
+            ],
+            "first_mesh": "d2__socket__macmetal__D2_USB_C_SHELL_GAUGE",
+            "y_mm": 54.44,
+            "depth_from_lip_mm": 2.36
+          },
+          "tongue": {
+            "xz_mm": [
+              -79.925,
+              22.2
+            ],
+            "first_mesh": "d2__socket__macinsulator__D24_PD_DIELECTRIC_TONGUE",
+            "y_mm": 56.2,
+            "depth_from_lip_mm": 0.6
+          }
+        }
+      }
+    ],
+    "minimum_web_mm": 4.08,
+    "webs_face_mm": {
+      "RJ/PD": 7.15,
+      "RJ/A2": 84.19,
+      "RJ/A1": 101.39,
+      "RJ/HDMI": 49.005,
+      "RJ/TB2": 19.8048,
+      "RJ/TB1": 34.4548,
+      "RJ/audio": 96.5643,
+      "PD/A2": 104.54,
+      "PD/A1": 121.74,
+      "PD/HDMI": 69.355,
+      "PD/TB2": 40.1548,
+      "PD/TB1": 54.8048,
+      "PD/audio": 116.9729,
+      "A2/A1": 4.08,
+      "A2/HDMI": 20.145,
+      "A2/TB2": 55.29,
+      "A2/TB1": 40.64,
+      "A2/audio": 4.696,
+      "A1/HDMI": 37.345,
+      "A1/TB2": 72.49,
+      "A1/TB1": 57.84,
+      "A1/audio": 4.6929,
+      "HDMI/TB2": 20.105,
+      "HDMI/TB1": 5.455,
+      "HDMI/audio": 33.3704,
+      "TB2/TB1": 5.5563,
+      "TB2/audio": 68.2097,
+      "TB1/audio": 53.732
+    },
+    "scope": "Each positive recess consists of solid front mask plus air gap to the wider lip. Digital model only."
+  },
+  "service": {
+    "lid_remove_xyz_mm": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        49
+      ]
+    ],
+    "panel_remove_xyz_mm": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        -0.14,
+        0.8
+      ],
+      [
+        0,
+        -0.14,
+        36
+      ]
+    ],
+    "board_install_xyz_mm": [
+      [
+        0,
+        -2.1,
+        38
+      ],
+      [
+        0,
+        -2.1,
+        0.27
+      ],
+      [
+        0,
+        0,
+        0.27
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "pd_remove_xyz_mm": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0.27
+      ],
+      [
+        0,
+        -2.1,
+        0.27
+      ],
+      [
+        0,
+        -2.1,
+        49
+      ]
+    ],
+    "board_remove_stops_pct": [
+      54,
+      60,
+      65,
+      74
+    ],
+    "panel_remove_stops_pct": [
+      74.0,
+      74.57778,
+      100.0
+    ],
+    "pd_detail_stops_pct": [
+      40,
+      60,
+      76,
+      100
+    ],
+    "power_datum_offsets_xyz_mm": {
+      "trigger": [
+        0.0,
+        -0.29,
+        0.0
+      ],
+      "buck": [
+        0.0,
+        -0.29,
+        0.0
+      ],
+      "socket": [
+        0.0,
+        -0.29,
+        0.0
+      ],
+      "saddle": [
+        0.0,
+        -0.29,
+        0.0
+      ]
+    },
+    "scope": "Nominal rigid D2.8 CAD only. Unplug and remove lid, loaded carrier and Mac before moving the panel. Physical fit, motion under guide play and the replacement power wiring have not been tested."
+  },
+  "power_view_sections": {
+    "cutaway__floorDetail__carrier__section_of_D2_MONO_BASE": {
+      "source_mesh": "d2__chassis__shell__D2_MONO_BASE",
+      "box_xyz_mm": [
+        [
+          -88.7,
+          -30,
+          5.95
+        ],
+        [
+          -72,
+          58.41,
+          16
+        ]
+      ],
+      "volume_mm3": 3018.5066
+    },
+    "cutaway__lidDetail__carrier__section_of_D2_TOP_COVER": {
+      "source_mesh": "d2__lid__shell__D2_TOP_COVER",
+      "box_xyz_mm": [
+        [
+          -89,
+          -30,
+          8
+        ],
+        [
+          -72.5,
+          58.41,
+          42.05
+        ]
+      ],
+      "volume_mm3": 3505.6247
+    }
+  },
+  "optional_meshes": {
+    "historical_antenna": 3,
+    "historical_alternative_pcb": 31,
+    "current_cutaways": 2
+  },
+  "sources": {
+    "historical_reference_assembly_sha256": "51ada32a0474d4913b9ef21d84acf99f38faa97db18aaf178912b2889152106b",
+    "cad_report_sha256": "2d0b18f07c7b187815ab1488cbbc0229a771a742168d1fdc38583222bdfff813",
+    "fit_report_sha256": "14d7c39ab1215dc44e534c01dd4b186bbf19e3bdb4936dd4dd424e88f70c9726",
+    "service_report_sha256": "75f5a2d6df5469072b2854eb6d56818e298d6feef3d3b15bbbf786d6d4f065f6",
+    "note": "Optional SnazzyLabs antenna shapes and Yulii's historical alternative PCB are from the released D2.7 atlas. Cutaways, panel projection and front ray hits are from the released D2.8 assembly. All dimensions are digital; see CREDITS.txt and THIRD_PARTY.md."
+  }
+}

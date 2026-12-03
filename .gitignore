@@ -149,6 +149,25 @@
 !/cad/solidcraft-m1/viewer/d28/style.css
 !/cad/solidcraft-m1/viewer/d28/pack_model.py
 !/cad/solidcraft-m1/viewer/d28/geometry-check.json
+!/cad/solidcraft-m1/viewer/d28/atlas-runtime/
+/cad/solidcraft-m1/viewer/d28/atlas-runtime/*
+!/cad/solidcraft-m1/viewer/d28/atlas-runtime/*.js
+!/cad/solidcraft-m1/viewer/d28/atlas-runtime/package.json
+!/cad/solidcraft-m1/viewer/d28/atlas-page/
+/cad/solidcraft-m1/viewer/d28/atlas-page/*
+!/cad/solidcraft-m1/viewer/d28/atlas-page/*.mjs
+!/cad/solidcraft-m1/viewer/d28/atlas-page/*.html
+!/cad/solidcraft-m1/viewer/d28/atlas-page/*.css
+!/cad/solidcraft-m1/viewer/d28/atlas-evidence/
+/cad/solidcraft-m1/viewer/d28/atlas-evidence/*
+!/cad/solidcraft-m1/viewer/d28/atlas-evidence/*.py
+!/cad/solidcraft-m1/viewer/d28/atlas-evidence/*.mjs
+!/cad/solidcraft-m1/viewer/d28/atlas-evidence/references.glb
+!/cad/solidcraft-m1/viewer/d28/atlas-evidence/geometry.json
+!/cad/solidcraft-m1/viewer/d28/atlas-evidence/posters.json
+!/cad/solidcraft-m1/viewer/d28/atlas-evidence/posters/
+/cad/solidcraft-m1/viewer/d28/atlas-evidence/posters/*
+!/cad/solidcraft-m1/viewer/d28/atlas-evidence/posters/*.webp
 # One-off preparation scripts for the historical Pages checkout.
 /cad/solidcraft-m1/viewer/d26/stage.py
 /cad/solidcraft-m1/viewer/d26/make_graphic.py

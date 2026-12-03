@@ -32,6 +32,37 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def verify_atlas(root, manifest, paths, scene):
+    # Publishing the richer interface must not silently replace a CAD file, report or kit.
+    baseline = load(inside(root, manifest["engineering_manifest"]))
+    def hardware(receipt):
+        return {k: v for k, v in receipt["files"].items() if k != "index.html"}
+
+    require(baseline["revision"] == manifest["revision"] and hardware(baseline) == hardware(manifest),
+            "atlas engineering files differ from the frozen release")
+    prefix = "reference/d2.8/atlas/"
+    geometry, posters = (load(paths[prefix + name]) for name in ("geometry.json", "posters.json"))
+    page = paths["index.html"].read_bytes()
+    def slot(name, kind):
+        pattern = rb'<script id="' + name + rb'" type="' + kind + rb'">([^<]*)</script>'
+        matches = re.findall(pattern, page)
+        require(len(matches) == 1, f"missing or duplicate atlas element: {name.decode()}")
+        return matches[0]
+    refs = gzip.decompress(base64.b64decode(slot(b"atlas-reference-bytes", b"application/octet-stream"), validate=True))
+    require(all(r["revision"] == manifest["revision"] and r["assembly_sha256"] == scene["model_sha256"]
+                and r["reference_sha256"] == hashlib.sha256(refs).hexdigest() for r in (geometry, posters)),
+            "atlas evidence references different geometry")
+    embedded = json.loads(slot(b"posters", b"application/json"))
+    require(embedded.keys() == posters["posters"].keys(), "atlas screenshot set differs")
+    for key, uri in embedded.items():
+        media, _, payload = uri.partition(",")
+        require(media == "data:image/webp;base64" and
+                hashlib.sha256(base64.b64decode(payload, validate=True)).hexdigest() == posters["posters"][key],
+                f"atlas screenshot differs: {key}")
+    require(manifest["companion_files"]["d28-overview.webp"]["sha256"] == posters["posters"]["overview"],
+            "shared preview differs from the atlas overview")
+
+
 def verify(root, manifest_path=None):
     project = load(root / "project.json")
     manifest = load(inside(root, manifest_path or project["published_manifest"]))
@@ -99,6 +130,8 @@ def verify(root, manifest_path=None):
                            paths["index.html"].read_bytes())
         require(packed and hashlib.sha256(gzip.decompress(base64.b64decode(packed[1]))).hexdigest()
                 == scene["model_sha256"], "viewer embeds a different assembly from the geometry check")
+        if "engineering_manifest" in manifest:
+            verify_atlas(root, manifest, paths, scene)
     for kind, ids in (("first-fit", first_ids), ("cold-fit-kit", full_ids)):
         name = f"{rev.lower()}-{kind}.zip"
         members = {part: prefix + "print/" + part for part in printed if part[:2] in ids}

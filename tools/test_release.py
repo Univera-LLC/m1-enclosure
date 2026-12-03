@@ -21,7 +21,10 @@ class FrozenRelease(unittest.TestCase):
             manifest = json.loads((ROOT / manifest_path).read_text(encoding="utf-8"))
             paths = [item["source"] for group in ("files", "companion_files")
                      for item in manifest.get(group, {}).values()]
-            for name in ("project.json", manifest_path, *paths):
+            receipts = [manifest_path]
+            if "engineering_manifest" in manifest:
+                receipts.append(manifest["engineering_manifest"])
+            for name in ("project.json", *receipts, *paths):
                 (dest / name).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT / name, dest / name)
             part = next(p for p in paths if p.endswith(".stl"))
