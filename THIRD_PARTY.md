@@ -1,5 +1,7 @@
 # Sources and rights
 
+**D2.8 compact prototype.** Its [credits](cad/solidcraft-m1/prototype-d28/CREDITS.txt) accompany both fit kits. The STEP files and seven print STLs describe project mechanical parts and samples. The board and heatsink in the GLB, native workbench, viewer and comparison reuse the D2.7 spatial reference derived from Quinn Nelson / SnazzyLabs (CC BY-NC, version unspecified as described below). The old illustrative plug and cable segment have been removed; the new wiring is not modeled. The Mac mini and A4 comparison assets retain the separate credits below.
+
 The [Univera Noncommercial Project License](LICENSE) covers the original enclosure designs, code and documentation to the extent Univera can license them. You may print, modify, fork and share that material without charge for noncommercial purposes. The license does not authorize sales, at-cost sales, paid printing or commercial distribution. It does not replace a third party’s license or restrict rights you have directly from the original author. The origin of each part of a mixed file matters.
 
 | Material | Origin and use |

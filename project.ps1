@@ -58,6 +58,29 @@ try {
         Write-Output 'For browser or native CAD prerequisites: ./project.ps1 doctor -Profile viewer or -Profile cad.'
     } elseif ($Task -eq 'build' -or ($Task -eq 'doctor' -and $ToolProfile -eq 'cad')) {
         $uv = Find-Tool @('uv') 'Install uv and follow docs/CAD-BUILD.md for the native build.'
+        if ($project.revision -eq 'D2.8') {
+            if ($InputsPath -or $Assembly) { throw 'D2.8 uses the pinned public D2.7 reference. Do not pass -InputsPath or -Assembly.' }
+            if ($Task -eq 'doctor') {
+                & $uv run --locked python -c "import sys; sys.path.insert(0,'tools'); import cad_build; print(cad_build.toolchain()[2])"
+            } else {
+                $node = Get-ViewerNode
+                $generated = Join-Path $runPath 'cad'
+                $packed = Join-Path $runPath 'packed'
+                $site = Join-Path $runPath 'viewer'
+                & $uv run --locked python "$($project.cad)/build_d28.py" --output $generated
+                if ($LASTEXITCODE) { exit $LASTEXITCODE }
+                & $uv run --locked python "$($project.cad)/service_checks.py" $generated
+                if ($LASTEXITCODE) { exit $LASTEXITCODE }
+                & $uv run --locked python "$($project.cad)/verify_d28.py" $generated
+                if ($LASTEXITCODE) { exit $LASTEXITCODE }
+                & $uv run --locked python "$($project.viewer)/pack_model.py" --cad-dir $generated --output $packed
+                if ($LASTEXITCODE) { exit $LASTEXITCODE }
+                & $node "$($project.viewer)/build.mjs" --packed $packed --cad-dir $generated --output $site
+                if ($LASTEXITCODE) { exit $LASTEXITCODE }
+                & $node "$($project.viewer)/browser.mjs" $site
+            }
+            exit $LASTEXITCODE
+        }
         if ($Task -eq 'doctor') {
             if (!(Test-Path -LiteralPath '.venv/pyvenv.cfg')) { throw 'Run uv sync --locked first; see docs/CAD-BUILD.md.' }
             & $uv run --no-sync --locked python tools/cad_build.py --doctor @cadArgs
@@ -95,7 +118,12 @@ try {
             Write-Output 'Run ./project.ps1 check to exercise the installed browser.'
         } else {
             $command = if ($Task -eq 'check') { 'check' } else { 'preview' }
-            & $npm --prefix $project.viewer run $command
+            if ($project.revision -eq 'D2.8') {
+                $node = Get-ViewerNode
+                & $node "$($project.viewer)/site.mjs" $command
+            } else {
+                & $npm --prefix $project.viewer run $command
+            }
             exit $LASTEXITCODE
         }
     }

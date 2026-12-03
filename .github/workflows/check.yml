@@ -38,7 +38,7 @@ jobs:
           trap 'kill "$server_pid"' EXIT
           url=http://127.0.0.1:8765/m1-enclosure/
           curl --fail --silent --retry 8 --retry-connrefused --retry-delay 1 "$url" -o /dev/null
-          node cad/solidcraft-m1/viewer/d26/browser.mjs "$url"
+          node cad/solidcraft-m1/viewer/d28/site.mjs check "$url"
       - name: Upload the checked Pages site
         if: github.repository == 'Univera-LLC/m1-enclosure' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0

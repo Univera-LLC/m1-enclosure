@@ -11,14 +11,15 @@ function pack(glb) {
 
 // Keep the shell and the hardware visible through it from the verified atlas GLB.
 // The subset retains original coordinates, normals and triangle indices.
-function enclosureGlb(atlas) {
+function enclosureGlb(atlas,revision) {
   const packed=atlas.match(/<script id="model-bytes" type="application\/octet-stream">([A-Za-z0-9+/=]+)<\/script>/);
   if(!packed)throw Error('No assembly in the released atlas');
   const glb=gunzipSync(Buffer.from(packed[1],'base64'));
   const jsonBytes=glb.readUInt32LE(12);
   const assembly=JSON.parse(glb.subarray(20,20+jsonBytes));
   const bin=glb.subarray(28+jsonBytes);
-  const parts=new Set(['chassis','lid','blank','panel','feet','lidscrews']);
+  const parts=new Set(['chassis','lid','panel','feet','lidscrews']);
+  if(revision!=='D2.8')parts.add('blank');
   const chunks=[], accessors=[], bufferViews=[], nodes=[], meshes=[];
   let size=0;
   function copyAccessor(index) {
@@ -62,6 +63,6 @@ const [atlas,mac,bundle]=await Promise.all([
     format:'iife',target:['es2020'],minify:true,legalComments:'inline'}),
 ]);
 process.stdout.write(JSON.stringify({
-  models:{enclosure:enclosureGlb(atlas),mac:pack(mac)},
+  models:{enclosure:enclosureGlb(atlas,process.argv[3]),mac:pack(mac)},
   script:bundle.outputFiles[0].text.replace(/<\/script/gi,'<\\/script'),
 }));

@@ -88,7 +88,7 @@ def uk_number(value, places=2):
     return f"{value:.{places}f}".rstrip("0").rstrip(".").replace(".", ",")
 
 
-def stage_comparison(dest, viewer, revision, routes):
+def stage_comparison(dest, viewer, revision, routes, add_tab=True):
     """Add a comparison using the released shell, without editing the frozen atlas."""
     source = viewer.parent / "compare"
     catalog = load(source / "catalog.json")
@@ -115,7 +115,7 @@ def stage_comparison(dest, viewer, revision, routes):
         name = f'<a href="{escape(item["url"])}">{title}</a>' if "url" in item else title
         size = ("≈ " if item.get("approx") else "") + ' × '.join(map(uk_number, item["size"]))
         sources.append(f'<li>{name} · {size} мм. {escape(item["basis"])}.</li>')
-    bundle = json.loads(subprocess.check_output(["node", str(source / "build.mjs"), str(routes["index.html"])],
+    bundle = json.loads(subprocess.check_output(["node", str(source / "build.mjs"), str(routes["index.html"]), revision],
                                                 cwd=ROOT, encoding="utf-8"))
     page = Template((source / "page.html").read_text(encoding="utf-8")).substitute(
         revision=revision, canonical=PAGES + "compare/", rows=''.join(rows), choices=choices,
@@ -131,6 +131,8 @@ def stage_comparison(dest, viewer, revision, routes):
     (dest / "compare").mkdir()
     (dest / "compare/index.html").write_text(page, encoding="utf-8", newline="\n")
 
+    if not add_tab:
+        return
     home_path = dest / "index.html"
     home = home_path.read_text(encoding="utf-8")
     home, slots = COMPARE_NAV.subn(lambda match: match[1] + COMPARE_TAB + match[2], home)
@@ -139,9 +141,9 @@ def stage_comparison(dest, viewer, revision, routes):
                          encoding="utf-8", newline="\n")
 
 
-def package(dest):
+def package_legacy(dest, manifest_path=None):
     require(not dest.exists(), f"destination already exists; choose a new directory: {dest}")
-    manifest, routes = verify(ROOT)
+    manifest, routes = verify(ROOT, manifest_path)
     rev = manifest["revision"]
     require(rev in {"D2.6", "D2.7"}, "No viewer for the selected release")
     newer = rev == "D2.7"
@@ -150,7 +152,8 @@ def package(dest):
     expected = download_routes(routes, rev)
     with TemporaryDirectory(prefix="enclosure-viewer-") as temp:
         built = Path(temp) / "viewer"
-        subprocess.run(["node", str(viewer / "build.mjs"), "--output", str(built)], cwd=ROOT, check=True)
+        subprocess.run(["node", str(viewer / "build.mjs"), "--output", str(built),
+                        *(["--archive-d27"] if manifest_path else [])], cwd=ROOT, check=True)
         if newer:
             require((built / "index.html").read_bytes() == routes["index.html"].read_bytes(),
                     "D2.7 viewer differs from the frozen release page")
@@ -229,6 +232,53 @@ def download_routes(routes, revision):
     tag = revision.lower()
     return {r for r in routes if r.startswith(f"downloads/{tag}/") and
             Path(r).suffix in {".stl", ".step", ".sc", ".zip"}} | {f"reference/{tag}/mac-board-reference.glb"}
+
+
+def package(dest):
+    project = load(ROOT / "project.json")
+    if project["revision"] != "D2.8":
+        return package_legacy(dest)
+    manifest, routes = verify(ROOT)
+    require(manifest["revision"] == "D2.8", "D2.8 publication receipt is required")
+    require(not dest.exists(), f"destination already exists; choose a new directory: {dest}")
+    dest.mkdir(parents=True)
+    archive = dest / "d2.7"
+    package_legacy(archive, "release/d2.7-manifest.json")
+    # Preserve the full historical atlas at its own base URL and all previously published deep links.
+    for child in archive.iterdir():
+        if child.name in {"index.html", "compare"}:
+            continue
+        if child.is_dir():
+            shutil.copytree(child, dest / child.name)
+        else:
+            shutil.copyfile(child, dest / child.name)
+    old = archive / "index.html"
+    old.write_text(old.read_text(encoding="utf-8").replace(
+        "<body>", '<body><aside class="wrap"><a href="../">← Поточна ревізія D2.8</a> · Архів D2.7</aside>', 1),
+        encoding="utf-8", newline="\n")
+    for route, source in routes.items():
+        target = inside(dest, route)
+        require(not target.exists(), f"new release collides with an archived route: {route}")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+    stage_comparison(dest, ROOT / "cad/solidcraft-m1/viewer/d28", "D2.8", routes, add_tab=False)
+    # Shareable permanent revision URL; keep query parameters and view anchors.
+    alias = dest / "d2.8"
+    alias.mkdir()
+    (alias / "index.html").write_text(
+        '<!doctype html><html lang="uk"><meta charset="utf-8"><title>D2.8 · Enclosure Lab</title>'
+        '<script>location.replace("../"+location.search+location.hash)</script>'
+        '<meta http-equiv="refresh" content="0; url=../"><a href="../">D2.8 · Перегляд корпусу</a></html>',
+        encoding="utf-8")
+    # A published D2.6 archive link to its then-current D2.7 now resolves to the correct archive.
+    a26 = dest / "d2.6/index.html"
+    a26.write_text(a26.read_text(encoding="utf-8").replace('href="../">Поточна ревізія D2.7',
+                                                            'href="../d2.7/">Архів D2.7'), encoding="utf-8", newline="\n")
+    homepage = check_html(dest, "index.html")
+    require(download_routes(routes, "D2.8") <= homepage.downloads, "missing active downloads on D2.8 homepage")
+    for page in ("compare/index.html", "d2.8/index.html", "d2.7/index.html", "d2.6/index.html"):
+        check_html(dest, page)
+    print(f"Organization Pages ready: {dest}; active D2.8 and D2.7 archive verified.")
 
 
 if __name__ == "__main__":

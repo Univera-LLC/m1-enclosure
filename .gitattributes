@@ -9,6 +9,7 @@ cad/solidcraft-m1/prototype-d27/connector-section.svg whitespace=trailing-space,
 cad/solidcraft-m1/prototype-d27/d25-vs-d26-usb-audio-comparison.svg whitespace=trailing-space,space-before-tab,cr-at-eol
 # The bundled viewer is generated; review the UI source and its release hash.
 cad/solidcraft-m1/prototype-d27/review/index.html -diff
+cad/solidcraft-m1/prototype-d28/review/index.html -diff
 release/** -text
 *.stl binary
 *.glb binary

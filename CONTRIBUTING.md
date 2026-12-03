@@ -1,6 +1,6 @@
 # Contributing
 
-There are two useful ways to contribute: make an engineering change that can be checked against the published D2.7 release, or report what a printed part does on a real board. Keep those kinds of evidence separate and name the revision you used.
+Use the published D2.8 as the baseline for new engineering changes. For a physical fit report, name the exact revision, part, material and measurement setup. For older parts, the D2.7 release and its fit instructions remain available.
 
 ## Work from a checkout
 
@@ -48,10 +48,10 @@ This is permission to use your work, not an assignment of ownership or a patent 
 
 ## Report a fit result
 
-Start with the [D2.7 first-fit kit](cad/solidcraft-m1/prototype-d27/d2.7-first-fit.zip) on an unpowered board. A useful report can be short:
+Start with the [D2.8 first-fit kit](cad/solidcraft-m1/prototype-d28/d2.8-first-fit.zip) on an unpowered board. A useful report can be short:
 
 - **Setup:** revision, part numbers, printer, material, nozzle size, first and subsequent layer heights, orientation, and whether supports were enabled.
 - **Observation:** exact location, whether the part sat freely, and any difference with and without the panel. Identify the plug or cable where relevant.
 - **Evidence:** measured value, units and measuring method, or a description if no measurement was taken. A detail photo with a scale is useful if you own it and intend to publish it.
 
-For D2.7, report how the board sits on both flat supports and how the modules fit the carrier. The shared Thunderbolt shield and USB-A/audio area still deserve a check. The [fit sheet](cad/solidcraft-m1/prototype-d27/FIT-FIRST.md) lists the rest. Do not include private owner photographs or republish supplier files; cite the source instead.
+For D2.8, report how the board seats, the clearance over the heatsink and adjacent metal parts, how the rerouted internal lead clears the wall during insertion and removal, and whether the RJ-45 latch is accessible with the case on its feet and PD connected. Follow the [current fit sheet](cad/solidcraft-m1/prototype-d28/FIT-FIRST.md). Keep private photos and supplier files out of the public repository.

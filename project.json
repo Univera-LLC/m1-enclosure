@@ -1,7 +1,7 @@
 {
-  "revision": "D2.7",
-  "cad": "cad/solidcraft-m1/prototype-d27",
-  "viewer": "cad/solidcraft-m1/viewer/d26",
-  "first_fit": "cad/solidcraft-m1/prototype-d27/d2.7-first-fit.zip",
-  "published_manifest": "release/d2.7-manifest.json"
+  "revision": "D2.8",
+  "cad": "cad/solidcraft-m1/prototype-d28",
+  "viewer": "cad/solidcraft-m1/viewer/d28",
+  "first_fit": "cad/solidcraft-m1/prototype-d28/d2.8-first-fit.zip",
+  "published_manifest": "release/d2.8-manifest.json"
 }

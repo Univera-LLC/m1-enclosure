@@ -1,0 +1,136 @@
+{
+  "revision": "D2.8",
+  "status": "passed",
+  "failures": [],
+  "physical_status": "NOT TESTED",
+  "basis": "D2.7 assembly registration in mm; +Y rear, +Z up. D2.8 desktop Z=3.",
+  "assembled_size_xyz_mm": [
+    170.0,
+    111.91,
+    39.0
+  ],
+  "checks": {
+    "native solids vs CAD ledger": 22,
+    "23 fin crests vs actual roof crossbar": 23,
+    "envelope and four separate feet": 5,
+    "native pairwise": 231,
+    "registered board static": 22,
+    "historical antenna envelopes vs installed parts": 66,
+    "former button wall": 9,
+    "35 wall rays at board power socket": 35,
+    "front through-intakes": 5,
+    "board ring seats": 8,
+    "actual rear face openings and mask witnesses": 16,
+    "panel movement hits designed stops": 6,
+    "continuous board installation, nominal panel": 6,
+    "continuous lid removal": 18,
+    "continuous loaded carrier installation": 243,
+    "module support and lid retention": 4,
+    "carrier and metal positive stops": 4,
+    "FR4 and solder free at first vertical retention": 6,
+    "RJ release gauge above raised desk": 1,
+    "floor and roof through-openings": 30
+  },
+  "comparisons": 760,
+  "board_install_xyz_offsets_mm": [
+    [
+      0,
+      -2.1,
+      38
+    ],
+    [
+      0,
+      -2.1,
+      0.27
+    ],
+    [
+      0,
+      0,
+      0.27
+    ],
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "port_witnesses": {
+    "A1": {
+      "axis_xz_mm": [
+        49.9,
+        22.0
+      ],
+      "mask_witness_thickness_mm": 0.8
+    },
+    "A2": {
+      "axis_xz_mm": [
+        32.7,
+        22.0
+      ],
+      "mask_witness_thickness_mm": 0.8
+    },
+    "HDMI": {
+      "axis_xz_mm": [
+        -1.525,
+        22.1
+      ],
+      "mask_witness_thickness_mm": 0.8
+    },
+    "TB1": {
+      "axis_xz_mm": [
+        -19.05,
+        22.0
+      ],
+      "mask_witness_thickness_mm": 0.9
+    },
+    "TB2": {
+      "axis_xz_mm": [
+        -33.7,
+        22.0
+      ],
+      "mask_witness_thickness_mm": 0.9
+    },
+    "RJ": {
+      "axis_xz_mm": [
+        -64.65,
+        23.0
+      ],
+      "mask_witness_thickness_mm": 0.8
+    },
+    "audio": {
+      "axis_xz_mm": [
+        41.3,
+        32.1
+      ],
+      "mask_witness_thickness_mm": 0.8
+    },
+    "PD": {
+      "axis_xz_mm": [
+        -79.925,
+        22.2
+      ],
+      "mask_witness_thickness_mm": 0.4
+    }
+  },
+  "panel_stop_challenges_mm3": {
+    "up": 37.321,
+    "down": 37.4808,
+    "forward": 2.202,
+    "rearward": 11.354,
+    "left": 0.1449,
+    "right": 0.1449
+  },
+  "fin_clearance_mm": [
+    2.7,
+    2.7
+  ],
+  "floor_and_roof_main_open_area_mm2": [
+    1003.36,
+    2075.41
+  ],
+  "rj45_finger_gauge_to_desk_mm": 0.4,
+  "board_socket_lip_to_inner_wall_mm": 7.95,
+  "scope": "Nominal CAD and continuous rigid travel; not measured hardware. Shortened guides: motion/play under hand load not qualified. Actual board sleeve heights unknown. Old straight loom is superseded; owner plans to resolder and reroute power. No replacement wires, bend or electrical/thermal test modeled. Three antenna positions are optional historical envelope checks, not RF or installation proof.",
+  "cad_report_sha256": "2d0b18f07c7b187815ab1488cbbc0229a771a742168d1fdc38583222bdfff813",
+  "owner_board_sha256": "489d22c92a27049087070525864da23cdae05c28305007ce0eed05d3c0c9e6e1"
+}

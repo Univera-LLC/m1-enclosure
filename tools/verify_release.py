@@ -1,8 +1,11 @@
 """Verify the published kit without Git, network, CAD applications or a private checkout."""
 import argparse
+import base64
+import gzip
 import hashlib
 import json
 from pathlib import Path, PurePosixPath
+import re
 import sys
 from zipfile import BadZipFile, ZipFile
 
@@ -65,7 +68,11 @@ def verify(root, manifest_path=None):
         require(r["fit_report_sha256"] == records[prefix + "fit-validation.json"]["sha256"],
                 "fit report has changed since validation")
     printed = {route.rsplit("/", 1)[1] for route in paths if route.startswith(prefix) and route.endswith(".stl")}
-    require(len(printed) == 8 and printed == stls["parts"].keys() == slices["parts"].keys(),
+    first_ids = {"01", "02", "06", "07", "08"}
+    full_ids = {"01", "02", "03", "04"} if rev == "D2.8" else {"01", "02", "03", "04", "05"}
+    expected_ids = first_ids | full_ids
+    require(len(printed) == len(expected_ids) and {p[:2] for p in printed} == expected_ids
+            and printed == stls["parts"].keys() == slices["parts"].keys(),
             "STL set differs between release and reports")
     for part in printed:
         sha = records[prefix + "print/" + part]["sha256"]
@@ -79,8 +86,20 @@ def verify(root, manifest_path=None):
                     f"CAD readback differs: {name}")
     board = records[f"reference/{rev.lower()}/mac-board-reference.glb"]["sha256"]
     require(board == cad["owner_board_sha256"] == fit["owner_board_sha256"], "board reference differs")
-    for kind, ids in (("first-fit", {"01", "02", "06", "07", "08"}),
-                      ("cold-fit-kit", {"01", "02", "03", "04", "05"})):
+    if rev == "D2.8":
+        scene = report("geometry-check.json")
+        service = report("service-checks.json")
+        require(service["revision"] == rev and service["cad_report_sha256"] == fit["cad_report_sha256"] and
+                len(service["air_paths"]) == 21 and len(service["lid_fixings"]) == 4, "service checks differ")
+        require(scene["revision"] == rev and scene["cad_sha256"] == fit["cad_report_sha256"] and
+                scene["registered_board_d28_sha256"] == board, "viewer references different CAD or board")
+        require(scene["size_xyz_mm"] == cad["assembled_size_xyz_mm"] == fit["assembled_size_xyz_mm"]
+                == [170, 111.91, 39], "compact assembly dimensions differ")
+        packed = re.search(rb'<script id="model-bytes" type="application/octet-stream">([A-Za-z0-9+/=]+)</script>',
+                           paths["index.html"].read_bytes())
+        require(packed and hashlib.sha256(gzip.decompress(base64.b64decode(packed[1]))).hexdigest()
+                == scene["model_sha256"], "viewer embeds a different assembly from the geometry check")
+    for kind, ids in (("first-fit", first_ids), ("cold-fit-kit", full_ids)):
         name = f"{rev.lower()}-{kind}.zip"
         members = {part: prefix + "print/" + part for part in printed if part[:2] in ids}
         require({part[:2] for part in members} == ids and len(members) == len(ids), f"wrong part IDs: {name}")
@@ -113,7 +132,8 @@ def main():
                 target.write_bytes(path.read_bytes())
         receipt = "Pages " + manifest["pages_commit"][:12] if "pages_commit" in manifest else "pinned release receipt"
         print(f"Verified {manifest['revision']}: {len(manifest['files'])} release files, "
-              f"{len(manifest.get('companion_files', {}))} companion assets, 8 sliced STL files and both kits; "
+              f"{len(manifest.get('companion_files', {}))} companion assets, "
+              f"{sum(route.endswith('.stl') for route in manifest['files'])} sliced STL files and both kits; "
               f"{receipt}; physical fit: {manifest['physical_status']}.")
     except (OSError, ValueError, KeyError, BadZipFile) as err:
         print(f"Release verification failed: {err}", file=sys.stderr)

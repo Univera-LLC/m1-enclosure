@@ -1,0 +1,491 @@
+{
+  "revision": "D2.8",
+  "basis": "D2.7 board registration mm; +Y rear, +Z up, D2.8 desk Z=3",
+  "physical_status": "NOT TESTED",
+  "assembled_size_xyz_mm": [
+    170.0,
+    111.91,
+    39.0
+  ],
+  "features": 301,
+  "baseline_cad_report_sha256": "b0ef5a778919c972527981ed4183497bc9091e45e2f13ebc525abd388ce50c4d",
+  "owner_board_sha256": "489d22c92a27049087070525864da23cdae05c28305007ce0eed05d3c0c9e6e1",
+  "baseline_board_sha256": "a5fb5ee5f7ab036a89470831b93f688aa2cac6a396a4a2de36990a7d12f12607",
+  "omitted_reference_nodes": [
+    "photo__loom__macinsulator__local-plug-outline",
+    "photo__loom__macwire__clipped-lead-exit"
+  ],
+  "groups": {
+    "base": [
+      "D2_MONO_BASE"
+    ],
+    "lid": [
+      "D2_TOP_COVER"
+    ],
+    "feet": [
+      "D2_ADHESIVE_FOOT_1",
+      "D2_ADHESIVE_FOOT_2",
+      "D2_ADHESIVE_FOOT_3",
+      "D2_ADHESIVE_FOOT_4"
+    ],
+    "lid_screws": [
+      "D2_LID_FIXING_1",
+      "D2_LID_FIXING_2",
+      "D2_LID_FIXING_3",
+      "D2_LID_FIXING_4"
+    ],
+    "pcb_screws": [
+      "D2_BOARD_FIXING_1",
+      "D2_BOARD_FIXING_2"
+    ],
+    "panel": [
+      "D26_PROFILED_IO_PLATE"
+    ],
+    "saddle": [
+      "D2_POWER_SADDLE"
+    ],
+    "boards": [
+      "D2_CMTPD_FR4_GAUGE",
+      "D2_MINI560_FR4_GAUGE"
+    ],
+    "population": [
+      "D2_CMTPD_POPULATION_GAUGE",
+      "D2_MINI560_POPULATION_GAUGE",
+      "D2_CMTPD_SOLDER_GAUGE",
+      "D2_MINI560_SOLDER_GAUGE"
+    ],
+    "socket": [
+      "D2_USB_C_SHELL_GAUGE"
+    ],
+    "socket_insert": [
+      "D24_PD_DIELECTRIC_TONGUE"
+    ]
+  },
+  "print_bodies": [
+    "D2_MONO_BASE",
+    "D2_TOP_COVER",
+    "D26_PROFILED_IO_PLATE",
+    "D2_POWER_SADDLE"
+  ],
+  "readback": {
+    "d28-printable.step": 4,
+    "d28-assembly.step": 22,
+    "d28-workbench.sc": 81
+  },
+  "bodies": {
+    "D2_MONO_BASE": {
+      "bbox": {
+        "max": [
+          77.5,
+          58.41,
+          39.60000000000001
+        ],
+        "min": [
+          -92.5,
+          -53.5,
+          5.999999999999999
+        ]
+      },
+      "closed": true,
+      "faces": 244,
+      "name": "D2_MONO_BASE",
+      "volume_mm3": 77666.48585326663
+    },
+    "D2_TOP_COVER": {
+      "bbox": {
+        "max": [
+          77.5,
+          58.41,
+          42.00000000000004
+        ],
+        "min": [
+          -92.5,
+          -53.50000000000001,
+          25.55
+        ]
+      },
+      "closed": true,
+      "faces": 224,
+      "name": "D2_TOP_COVER",
+      "volume_mm3": 41734.09809373184
+    },
+    "D2_ADHESIVE_FOOT_1": {
+      "bbox": {
+        "max": [
+          68.0,
+          -38.99999999999999,
+          6.000000000000001
+        ],
+        "min": [
+          55.99999999999999,
+          -51.000000000000014,
+          2.999999999999999
+        ]
+      },
+      "closed": true,
+      "faces": 4,
+      "name": "D2_ADHESIVE_FOOT_1",
+      "volume_mm3": 337.3070801221754
+    },
+    "D2_ADHESIVE_FOOT_2": {
+      "bbox": {
+        "max": [
+          -68.99999999999999,
+          -37.99999999999999,
+          6.000000000000001
+        ],
+        "min": [
+          -81.00000000000001,
+          -50.00000000000001,
+          2.999999999999999
+        ]
+      },
+      "closed": true,
+      "faces": 4,
+      "name": "D2_ADHESIVE_FOOT_2",
+      "volume_mm3": 337.3070801221753
+    },
+    "D2_ADHESIVE_FOOT_3": {
+      "bbox": {
+        "max": [
+          58.00000000000001,
+          53.00000000000001,
+          6.000000000000001
+        ],
+        "min": [
+          45.99999999999999,
+          40.99999999999999,
+          2.9999999999999996
+        ]
+      },
+      "closed": true,
+      "faces": 4,
+      "name": "D2_ADHESIVE_FOOT_3",
+      "volume_mm3": 337.3070801221753
+    },
+    "D2_ADHESIVE_FOOT_4": {
+      "bbox": {
+        "max": [
+          -65.99999999999999,
+          52.00000000000001,
+          6.000000000000001
+        ],
+        "min": [
+          -78.00000000000001,
+          40.0,
+          2.999999999999999
+        ]
+      },
+      "closed": true,
+      "faces": 4,
+      "name": "D2_ADHESIVE_FOOT_4",
+      "volume_mm3": 337.3070801221753
+    },
+    "D2_BOARD_FIXING_1": {
+      "bbox": {
+        "max": [
+          -48.99999999999999,
+          -31.349999999999994,
+          19.200000000000003
+        ],
+        "min": [
+          -55.00000000000001,
+          -37.35,
+          9.399999999999999
+        ]
+      },
+      "closed": true,
+      "faces": 9,
+      "name": "D2_BOARD_FIXING_1",
+      "volume_mm3": 91.07637952300678
+    },
+    "D2_BOARD_FIXING_2": {
+      "bbox": {
+        "max": [
+          50.95000000000001,
+          -31.349999999999998,
+          19.200000000000003
+        ],
+        "min": [
+          44.95,
+          -37.35,
+          9.399999999999999
+        ]
+      },
+      "closed": true,
+      "faces": 9,
+      "name": "D2_BOARD_FIXING_2",
+      "volume_mm3": 91.07637952300671
+    },
+    "D2_LID_FIXING_1": {
+      "bbox": {
+        "max": [
+          -59.24999999999998,
+          -44.24999999999999,
+          41.99500000000001
+        ],
+        "min": [
+          -64.75000000000003,
+          -49.75000000000005,
+          33.99499999999999
+        ]
+      },
+      "closed": true,
+      "faces": 9,
+      "name": "D2_LID_FIXING_1",
+      "volume_mm3": 53.526330491755715
+    },
+    "D2_LID_FIXING_2": {
+      "bbox": {
+        "max": [
+          72.75000000000001,
+          -44.24999999999999,
+          41.99500000000001
+        ],
+        "min": [
+          67.25,
+          -49.75,
+          33.99499999999999
+        ]
+      },
+      "closed": true,
+      "faces": 9,
+      "name": "D2_LID_FIXING_2",
+      "volume_mm3": 53.52633049175531
+    },
+    "D2_LID_FIXING_3": {
+      "bbox": {
+        "max": [
+          -84.89999999999999,
+          54.650000000000006,
+          41.99500000000001
+        ],
+        "min": [
+          -90.40000000000002,
+          49.15,
+          33.99499999999999
+        ]
+      },
+      "closed": true,
+      "faces": 9,
+      "name": "D2_LID_FIXING_3",
+      "volume_mm3": 53.52633049175565
+    },
+    "D2_LID_FIXING_4": {
+      "bbox": {
+        "max": [
+          75.25000000000001,
+          54.650000000000006,
+          41.99500000000001
+        ],
+        "min": [
+          69.75,
+          49.14999999999999,
+          33.99499999999999
+        ]
+      },
+      "closed": true,
+      "faces": 9,
+      "name": "D2_LID_FIXING_4",
+      "volume_mm3": 53.52633049175561
+    },
+    "D2_POWER_SADDLE": {
+      "bbox": {
+        "max": [
+          -74.45,
+          55.900000000000006,
+          27.1
+        ],
+        "min": [
+          -85.65,
+          -33.89,
+          8.399999999999991
+        ]
+      },
+      "closed": true,
+      "faces": 120,
+      "name": "D2_POWER_SADDLE",
+      "volume_mm3": 2066.9579427281983
+    },
+    "D2_CMTPD_FR4_GAUGE": {
+      "bbox": {
+        "max": [
+          -76.7,
+          56.06,
+          30.7
+        ],
+        "min": [
+          -78.3,
+          13.060000000000002,
+          13.7
+        ]
+      },
+      "closed": true,
+      "faces": 6,
+      "name": "D2_CMTPD_FR4_GAUGE",
+      "volume_mm3": 1169.5999999999954
+    },
+    "D2_MINI560_FR4_GAUGE": {
+      "bbox": {
+        "max": [
+          -76.7,
+          7.060000000000002,
+          31.2
+        ],
+        "min": [
+          -78.3,
+          -21.939999999999998,
+          13.2
+        ]
+      },
+      "closed": true,
+      "faces": 6,
+      "name": "D2_MINI560_FR4_GAUGE",
+      "volume_mm3": 835.1999999999969
+    },
+    "D2_USB_C_SHELL_GAUGE": {
+      "bbox": {
+        "max": [
+          -78.29999999999998,
+          56.80000000000001,
+          27.22
+        ],
+        "min": [
+          -81.55000000000001,
+          49.45,
+          17.18
+        ]
+      },
+      "closed": true,
+      "faces": 29,
+      "name": "D2_USB_C_SHELL_GAUGE",
+      "volume_mm3": 160.13394465759905
+    },
+    "D2_CMTPD_POPULATION_GAUGE": {
+      "bbox": {
+        "max": [
+          -78.3,
+          47.25,
+          30.7
+        ],
+        "min": [
+          -82.3,
+          13.71,
+          13.7
+        ]
+      },
+      "closed": true,
+      "faces": 14,
+      "name": "D2_CMTPD_POPULATION_GAUGE",
+      "volume_mm3": 2179.632
+    },
+    "D2_MINI560_POPULATION_GAUGE": {
+      "bbox": {
+        "max": [
+          -78.3,
+          7.060000000000002,
+          31.9
+        ],
+        "min": [
+          -82.1,
+          -21.939999999999998,
+          14.1
+        ]
+      },
+      "closed": true,
+      "faces": 10,
+      "name": "D2_MINI560_POPULATION_GAUGE",
+      "volume_mm3": 1939.6719999999991
+    },
+    "D2_CMTPD_SOLDER_GAUGE": {
+      "bbox": {
+        "max": [
+          -75.7,
+          56.06,
+          29.8
+        ],
+        "min": [
+          -76.7,
+          13.060000000000002,
+          14.6
+        ]
+      },
+      "closed": true,
+      "faces": 6,
+      "name": "D2_CMTPD_SOLDER_GAUGE",
+      "volume_mm3": 653.6000000000004
+    },
+    "D2_MINI560_SOLDER_GAUGE": {
+      "bbox": {
+        "max": [
+          -75.7,
+          7.060000000000002,
+          30.300000000000004
+        ],
+        "min": [
+          -76.7,
+          -21.939999999999998,
+          14.1
+        ]
+      },
+      "closed": true,
+      "faces": 6,
+      "name": "D2_MINI560_SOLDER_GAUGE",
+      "volume_mm3": 469.8000000000003
+    },
+    "D26_PROFILED_IO_PLATE": {
+      "bbox": {
+        "max": [
+          74.1,
+          57.360000000000014,
+          37.2
+        ],
+        "min": [
+          -89.1,
+          54.759999999999984,
+          8.7
+        ]
+      },
+      "closed": true,
+      "faces": 178,
+      "name": "D26_PROFILED_IO_PLATE",
+      "volume_mm3": 9368.295600729036
+    },
+    "D24_PD_DIELECTRIC_TONGUE": {
+      "bbox": {
+        "max": [
+          -79.59499999999998,
+          56.2,
+          25.474999999999998
+        ],
+        "min": [
+          -80.25500000000001,
+          54.43999999999999,
+          18.925
+        ]
+      },
+      "closed": true,
+      "faces": 6,
+      "name": "D24_PD_DIELECTRIC_TONGUE",
+      "volume_mm3": 7.443954214357571
+    }
+  },
+  "files_sha256": {
+    "d28-printable.step": "d080ed8303890fb271adde1763047bd3ec04f17879c70a0fc2aebebea2cc09ae",
+    "d28-assembly.step": "1f5620a70a225f6303e034f3229b645999d14ce83c8f3061411f4c26d42da042",
+    "d28-workbench.sc": "0a3caf9bf341f1e79f28abebb4cac67d74c5268e06464de31c2ed0f034c7bb12"
+  },
+  "geometry_sha256": {
+    "base.glb": "1c996e4a35db3b784c39c79b3cd2400d15d3884760ba4228312558e993db9d98",
+    "boards.glb": "faf09c7d7db78f1643eeaa602aabd09105dc1814a681bd49e83f66d5b615f7bf",
+    "feet.glb": "c1d6ebb5bfdad9f7acf7ef781c09e54b252a5fea0af56e3a91b7394a2c262e05",
+    "lid.glb": "fc4ada113512d90c756da43a40f48f8e5e63bbd17eacf1004b20810b0f3bbc03",
+    "lid_screws.glb": "78a831649073934b37e92699817179ce03de0e8cf2d925b75188bcb90332e9e4",
+    "panel.glb": "f0fd94d09421eb621390a23646f82b1e6cae5d0f2954942ee945e0035a2a997b",
+    "pcb_screws.glb": "d804e93599ede611c2b3a418aad3f832e3bc6f58a324347090595f5aecd75e35",
+    "population.glb": "e7c70120cea65e603f0e863bbcc05217e492f00b109a75f0f635521dd68fc4ad",
+    "saddle.glb": "cfc907758d5a409f687424c5561a7b4ac2fa5f17132de217004e4e0580c941cc",
+    "socket.glb": "964ac0cf9270aba5ceada92c95557cb34d6c6d5cb3565e054be8a613264ada04",
+    "socket_insert.glb": "6f5ba4377cdd37fdaad22fd120c6f5994aeedbb0f9b9ed278902038aba6c5431"
+  }
+}

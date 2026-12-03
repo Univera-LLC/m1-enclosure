@@ -1,6 +1,13 @@
 # Rebuild the CAD and print kits
 
-The build reads the [pinned source list](../tools/cad-inputs.txt) and writes into a **new directory**. It first rebuilds the D2.6 reference, then builds D2.7 with flat board supports and a revised carrier. It neither publishes nor sends G-code to a printer. A digital pass does not establish physical fit, electrical safety, cooling or RF performance.
+D2.8 builds directly from the verified, public D2.7 inputs in this checkout. No original assembly STL or private measurement files are required for D2.8. Install the pinned tools below and the viewer dependencies with `npm ci --prefix cad/solidcraft-m1/viewer`. Use a fresh directory:
+
+```powershell
+./project.ps1 doctor -Profile cad
+./project.ps1 build -OutputPath build/d28-first
+```
+
+This writes the native workbench, both STEP files, seven production and sample STLs, fit and slicer reports, and both print kits under `cad/`; `packed/` and `viewer/` hold the candidate scene and standalone preview. Source coordinates retain D2.7 board registration in millimetres; in that frame the new table is at Z=3 and the lid top at Z=42. To re-create historical D2.6/D2.7 builds use the Python entry points below. No build publishes or sends a print job.
 
 ## Install the pinned tools
 
@@ -27,7 +34,7 @@ uv run --locked python tools/cad_build.py --verify --output build/d26-first
 uv run --locked python cad/solidcraft-m1/prototype-d27/build_d27.py --baseline build/d26-first --output build/d27-first
 ```
 
-For the full D2.7 build, install the [viewer dependencies](VIEWER.md) and run `./project.ps1 build -Assembly $assembly -OutputPath build/d27-complete`. It writes the D2.6 reference under `baseline/`, the D2.7 model, reports and print kits under `cad/`, and a browser preview under `viewer/`. It writes `candidate.json` after the native and browser checks pass. The Python commands above can reuse a verified baseline without repeating that stage. D2.7 build directories must be under `build/`.
+The Python commands above can rebuild D2.7 independently of the active revision and reuse a verified baseline without repeating that stage. D2.7 build directories must be under `build/`. The PowerShell `build` command follows the [current selector](../project.json).
 
 The tool welds exact float32 source vertices and labels faces connected by shared edges. It checks all three resulting array hashes before building. To reuse the arrays from that run, use `--inputs build/d26-first/workspace/cad/solidcraft-m1/source-analysis` in place of `--assembly` and choose a new `--output`. An existing engineering workspace can use its original `cad/solidcraft-m1/source-analysis` directory; this is the default if neither argument is given. The public source checkout needs the author's STL or these verified arrays to perform a full rebuild.
 

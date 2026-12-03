@@ -1,0 +1,383 @@
+{
+  "revision": "D2.8",
+  "units": "glTF metres, +Y up; CAD coordinates desk mm, old D2.7 table datum",
+  "size_xyz_mm": [
+    170.0,
+    111.91,
+    39.0
+  ],
+  "table_z_mm": 3.0,
+  "native": {
+    "D2_MONO_BASE": {
+      "group": "base",
+      "bbox_mm": [
+        [
+          -92.5,
+          -53.5,
+          5.999999999999999
+        ],
+        [
+          77.5,
+          58.41,
+          39.60000000000001
+        ]
+      ],
+      "max_bbox_delta_mm": 2e-06
+    },
+    "D2_TOP_COVER": {
+      "group": "lid",
+      "bbox_mm": [
+        [
+          -92.5,
+          -53.50000000000001,
+          25.55
+        ],
+        [
+          77.5,
+          58.41,
+          42.00000000000004
+        ]
+      ],
+      "max_bbox_delta_mm": 1e-06
+    },
+    "D2_ADHESIVE_FOOT_1": {
+      "group": "feet",
+      "bbox_mm": [
+        [
+          55.99999999999999,
+          -51.000000000000014,
+          2.999999999999999
+        ],
+        [
+          68.0,
+          -38.99999999999999,
+          6.000000000000001
+        ]
+      ],
+      "max_bbox_delta_mm": 0.000214
+    },
+    "D2_ADHESIVE_FOOT_2": {
+      "group": "feet",
+      "bbox_mm": [
+        [
+          -81.00000000000001,
+          -50.00000000000001,
+          2.999999999999999
+        ],
+        [
+          -68.99999999999999,
+          -37.99999999999999,
+          6.000000000000001
+        ]
+      ],
+      "max_bbox_delta_mm": 0.000214
+    },
+    "D2_ADHESIVE_FOOT_3": {
+      "group": "feet",
+      "bbox_mm": [
+        [
+          45.99999999999999,
+          40.99999999999999,
+          2.9999999999999996
+        ],
+        [
+          58.00000000000001,
+          53.00000000000001,
+          6.000000000000001
+        ]
+      ],
+      "max_bbox_delta_mm": 0.000214
+    },
+    "D2_ADHESIVE_FOOT_4": {
+      "group": "feet",
+      "bbox_mm": [
+        [
+          -78.00000000000001,
+          40.0,
+          2.999999999999999
+        ],
+        [
+          -65.99999999999999,
+          52.00000000000001,
+          6.000000000000001
+        ]
+      ],
+      "max_bbox_delta_mm": 0.000214
+    },
+    "D2_LID_FIXING_1": {
+      "group": "lid_screws",
+      "bbox_mm": [
+        [
+          -64.75000000000003,
+          -49.75000000000005,
+          33.99499999999999
+        ],
+        [
+          -59.24999999999998,
+          -44.24999999999999,
+          41.99500000000001
+        ]
+      ],
+      "max_bbox_delta_mm": 0.000412
+    },
+    "D2_LID_FIXING_2": {
+      "group": "lid_screws",
+      "bbox_mm": [
+        [
+          67.25,
+          -49.75,
+          33.99499999999999
+        ],
+        [
+          72.75000000000001,
+          -44.24999999999999,
+          41.99500000000001
+        ]
+      ],
+      "max_bbox_delta_mm": 0.000412
+    },
+    "D2_LID_FIXING_3": {
+      "group": "lid_screws",
+      "bbox_mm": [
+        [
+          -90.40000000000002,
+          49.15,
+          33.99499999999999
+        ],
+        [
+          -84.89999999999999,
+          54.650000000000006,
+          41.99500000000001
+        ]
+      ],
+      "max_bbox_delta_mm": 0.000414
+    },
+    "D2_LID_FIXING_4": {
+      "group": "lid_screws",
+      "bbox_mm": [
+        [
+          69.75,
+          49.14999999999999,
+          33.99499999999999
+        ],
+        [
+          75.25000000000001,
+          54.650000000000006,
+          41.99500000000001
+        ]
+      ],
+      "max_bbox_delta_mm": 0.000412
+    },
+    "D2_BOARD_FIXING_1": {
+      "group": "pcb_screws",
+      "bbox_mm": [
+        [
+          -55.00000000000001,
+          -37.35,
+          9.399999999999999
+        ],
+        [
+          -48.99999999999999,
+          -31.349999999999994,
+          19.200000000000003
+        ]
+      ],
+      "max_bbox_delta_mm": 0.000449
+    },
+    "D2_BOARD_FIXING_2": {
+      "group": "pcb_screws",
+      "bbox_mm": [
+        [
+          44.95,
+          -37.35,
+          9.399999999999999
+        ],
+        [
+          50.95000000000001,
+          -31.349999999999998,
+          19.200000000000003
+        ]
+      ],
+      "max_bbox_delta_mm": 0.000449
+    },
+    "D26_PROFILED_IO_PLATE": {
+      "group": "panel",
+      "bbox_mm": [
+        [
+          -89.1,
+          54.759999999999984,
+          8.7
+        ],
+        [
+          74.1,
+          57.360000000000014,
+          37.2
+        ]
+      ],
+      "max_bbox_delta_mm": 2e-06
+    },
+    "D2_POWER_SADDLE": {
+      "group": "saddle",
+      "bbox_mm": [
+        [
+          -85.65,
+          -33.89,
+          8.399999999999991
+        ],
+        [
+          -74.45,
+          55.900000000000006,
+          27.1
+        ]
+      ],
+      "max_bbox_delta_mm": 3e-06
+    },
+    "D2_CMTPD_FR4_GAUGE": {
+      "group": "boards",
+      "bbox_mm": [
+        [
+          -78.3,
+          13.060000000000002,
+          13.7
+        ],
+        [
+          -76.7,
+          56.06,
+          30.7
+        ]
+      ],
+      "max_bbox_delta_mm": 3e-06
+    },
+    "D2_MINI560_FR4_GAUGE": {
+      "group": "boards",
+      "bbox_mm": [
+        [
+          -78.3,
+          -21.939999999999998,
+          13.2
+        ],
+        [
+          -76.7,
+          7.060000000000002,
+          31.2
+        ]
+      ],
+      "max_bbox_delta_mm": 3e-06
+    },
+    "D2_CMTPD_POPULATION_GAUGE": {
+      "group": "population",
+      "bbox_mm": [
+        [
+          -82.3,
+          13.71,
+          13.7
+        ],
+        [
+          -78.3,
+          47.25,
+          30.7
+        ]
+      ],
+      "max_bbox_delta_mm": 3e-06
+    },
+    "D2_CMTPD_SOLDER_GAUGE": {
+      "group": "population",
+      "bbox_mm": [
+        [
+          -76.7,
+          13.060000000000002,
+          14.6
+        ],
+        [
+          -75.7,
+          56.06,
+          29.8
+        ]
+      ],
+      "max_bbox_delta_mm": 3e-06
+    },
+    "D2_MINI560_POPULATION_GAUGE": {
+      "group": "population",
+      "bbox_mm": [
+        [
+          -82.1,
+          -21.939999999999998,
+          14.1
+        ],
+        [
+          -78.3,
+          7.060000000000002,
+          31.9
+        ]
+      ],
+      "max_bbox_delta_mm": 3e-06
+    },
+    "D2_MINI560_SOLDER_GAUGE": {
+      "group": "population",
+      "bbox_mm": [
+        [
+          -76.7,
+          -21.939999999999998,
+          14.1
+        ],
+        [
+          -75.7,
+          7.060000000000002,
+          30.300000000000004
+        ]
+      ],
+      "max_bbox_delta_mm": 3e-06
+    },
+    "D2_USB_C_SHELL_GAUGE": {
+      "group": "socket",
+      "bbox_mm": [
+        [
+          -81.55000000000001,
+          49.45,
+          17.18
+        ],
+        [
+          -78.29999999999998,
+          56.80000000000001,
+          27.22
+        ]
+      ],
+      "max_bbox_delta_mm": 3e-06
+    },
+    "D24_PD_DIELECTRIC_TONGUE": {
+      "group": "socket_insert",
+      "bbox_mm": [
+        [
+          -80.25500000000001,
+          54.43999999999999,
+          18.925
+        ],
+        [
+          -79.59499999999998,
+          56.2,
+          25.474999999999998
+        ]
+      ],
+      "max_bbox_delta_mm": 3e-06
+    }
+  },
+  "meshes": 98,
+  "cad_sha256": "2d0b18f07c7b187815ab1488cbbc0229a771a742168d1fdc38583222bdfff813",
+  "model_sha256": "1b95921e40623b89c39a00f134bc340ed12d4c230cf0deb1bd7cdd98e7557067",
+  "connector_to_wall_mm": {
+    "distance": 7.95,
+    "stations": [
+      -14.25,
+      -43.15,
+      -51.1,
+      20.1
+    ]
+  },
+  "registered_board_d27_sha256": "a5fb5ee5f7ab036a89470831b93f688aa2cac6a396a4a2de36990a7d12f12607",
+  "registered_board_d28_sha256": "489d22c92a27049087070525864da23cdae05c28305007ce0eed05d3c0c9e6e1",
+  "omitted_illustrative_loom": [
+    "photo__loom__macinsulator__local-plug-outline",
+    "photo__loom__macwire__clipped-lead-exit"
+  ],
+  "source": "Quinn Nelson / SnazzyLabs, Printables #139893, CC BY-NC (version unspecified); see CREDITS.txt."
+}
