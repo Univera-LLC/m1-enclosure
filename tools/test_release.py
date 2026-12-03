@@ -24,19 +24,26 @@ class FrozenRelease(unittest.TestCase):
             receipts = [manifest_path]
             if "engineering_manifest" in manifest:
                 receipts.append(manifest["engineering_manifest"])
+            if "previous_atlas_manifest" in manifest:
+                receipts.append(manifest["previous_atlas_manifest"])
             for name in ("project.json", *receipts, *paths):
                 (dest / name).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT / name, dest / name)
-            part = next(p for p in paths if p.endswith(".stl"))
-            with (dest / part).open("r+b") as damaged:
-                byte = damaged.read(1)[0]
-                damaged.seek(0)
-                damaged.write(bytes([byte ^ 1]))
-            failed = subprocess.run([sys.executable, "-O", VERIFY, "--root", dest],
-                                    text=True, capture_output=True)
-            self.assertNotEqual(failed.returncode, 0)
-            self.assertIn(part, failed.stderr)
-            self.assertIn("published bytes differ", failed.stderr)
+            parts = [next(p for p in paths if p.endswith(".stl") and "/m25-trial/" not in p)]
+            if manifest.get("atlas_variant") == "M2.5":
+                parts.append(next(p for p in paths if p.endswith("/03-base-M25-trial.stl")))
+            for part in parts:
+                with self.subTest(part=part):
+                    with (dest / part).open("r+b") as damaged:
+                        byte = damaged.read(1)[0]
+                        damaged.seek(0)
+                        damaged.write(bytes([byte ^ 1]))
+                    failed = subprocess.run([sys.executable, "-O", VERIFY, "--root", dest],
+                                            text=True, capture_output=True)
+                    self.assertNotEqual(failed.returncode, 0)
+                    self.assertIn(part, failed.stderr)
+                    self.assertIn("published bytes differ", failed.stderr)
+                    shutil.copyfile(ROOT / part, dest / part)
 
 
 if __name__ == "__main__":

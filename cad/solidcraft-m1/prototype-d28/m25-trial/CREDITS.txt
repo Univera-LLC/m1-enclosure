@@ -1,0 +1,22 @@
+Enclosure Lab / Univera LLC — D2.8 M2.5 board-mount trial, 3 December 2026
+
+This trial changes the two board-mount bosses in the original D2.8 base. The gauge,
+trial STLs and section drawing are project work. The axes drawing uses an outline
+of the released board reference (source credit below); it compares mounting datums,
+not a supplier drawing. The two additional supports near the ports are unthreaded.
+This upload contains no board, heatsink, hardware or original third-party STL.
+Insert envelope dimensions: 3DParts M2.5 brass insert listings, linked in FIT-FIRST.md.
+The seller lists the insert sizes, not the printed pilot diameters. No physical test
+of either insertion or OEM screw fit has been recorded.
+
+Original D2.8 release credits follow.
+
+Mac mini M1 · Enclosure Lab · FDM D2.8 · Univera LLC
+
+D2.8 is a compact modification of D2.7: 3 mm feet, a lower roof, a shorter button-free front, revised lid fixings, floor ventilation and a matching rear panel. The owner intends to resolder and route the internal power leads; the new route is not represented as a fitted part. The models and kits are for unpowered fitting. The STLs are the only parts intended for printing. Physical fit, electrical performance, cooling and wireless performance remain unverified.
+
+Logic board, heatsink and antenna source: Quinn Nelson / SnazzyLabs, “Shrink the M1 Mac mini!”, Printables 139893, https://www.printables.com/model/139893-shrink-the-m1-mac-mini . Creative Commons Attribution–NonCommercial (CC BY-NC; version not specified in the source metadata). D2.8 retains the D2.6/D2.7 reference derived from component 20, with photo-informed port geometry. It omits the two illustrative old power-loom pieces. The 23-rib representation and port envelopes are reference geometry, not measured Apple production drawings. The historic detached accessory studies use components 11, 12, 13 and 14. Preserve upstream credit and noncommercial terms; owner photos and Apple images are not distributed with the kits.
+
+Connector dimensions and plug examples: USB Implementers Forum, HDMI Licensing, IEC/FCC, and drawings from Same Sky, Lumberg, PIC Wire & Cable and VPI. Power modules: Radio Construct / Rozetka, CMTPD 483069554 and Mini-560 398197737. The carrier works with modeled boards and solder envelopes; verify on the actual modules. The separate PCB v1 comparison is credited to Yulii Maievskyi. Three.js is used under the MIT license.
+
+See LICENSE and THIRD_PARTY.md for the project license and independent third-party terms.

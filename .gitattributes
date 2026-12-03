@@ -11,6 +11,7 @@ cad/solidcraft-m1/prototype-d27/d25-vs-d26-usb-audio-comparison.svg whitespace=t
 cad/solidcraft-m1/prototype-d27/review/index.html -diff
 cad/solidcraft-m1/prototype-d28/review/index.html -diff
 release/d2.8-atlas-site/index.html -diff
+release/d2.8-m25-atlas-site/index.html -diff
 release/** -text
 *.stl binary
 *.glb binary

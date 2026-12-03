@@ -7,7 +7,8 @@ const read=async path=>JSON.parse(await readFile(new URL(path,import.meta.url),'
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const project=await read('../../../../project.json');
 const manifest=await read('../../../../'+project.published_manifest);
-const evidence=await read('./atlas-evidence/geometry.json');
+const trial=manifest.atlas_variant==='M2.5', records={...manifest.files,...manifest.companion_files};
+const evidence=await read((trial?'./m25-evidence/':'./atlas-evidence/')+'geometry.json');
 
 export async function checkAtlas(browser,base){
   const page=await browser.newPage({viewport:{width:1440,height:960}}), errors=[];
@@ -32,6 +33,7 @@ export async function checkAtlas(browser,base){
     await tab('inside');
     assert.equal((await state()).socketWitness.distance,7.95);
     assert(!(await state()).visible.includes('lid'));
+    if(trial)assert(!(await state()).visible.includes('pcbscrews'),'unmeasured screws must not appear installed');
     assert.deepEqual((await state()).sourceAntennas,[]);
     await page.locator('#reference-antennas').click();
     assert.equal((await state()).sourceAntennas.length,3);
@@ -78,17 +80,29 @@ export async function checkAtlas(browser,base){
     assert.equal((await state()).pose,pose);
     assert.deepEqual((await state()).visible,['panel']);
     const downloads=await page.locator('#downloads a[download]').evaluateAll(els=>els.map(e=>e.getAttribute('href')));
-    const expected=Object.keys(manifest.files).filter(k=>/\.(stl|step|sc|zip|glb)$/.test(k));
-    assert.deepEqual([...new Set(downloads)].sort(),expected.sort());
+    const expected=Object.keys(records).filter(k=>/\.(stl|step|sc|zip|glb)$/.test(k) && /^(downloads|reference)\//.test(k));
+    assert.deepEqual([...new Set(downloads.filter(k=>/\.(stl|step|sc|zip|glb)$/.test(k)))].sort(),expected.sort());
     for(const href of expected){
       const res=await page.request.get(new URL(href,base).href);
-      try{assert.equal(res.status(),200);assert.equal(sha(await res.body()),manifest.files[href].sha256,href);}
+      try{assert.equal(res.status(),200);assert.equal(sha(await res.body()),records[href].sha256,href);}
       finally{await res.dispose();}
     }
     await page.setViewportSize({width:390,height:844});
     await page.locator('#gallery [data-review-frame="inside"]').click();await ready();
     assert.equal((await state()).view,'inside');
     assert(await page.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth),'mobile viewport overflows');
+    if(trial){
+      const details=page.locator('#mount-trial');
+      await details.scrollIntoViewIfNeeded();
+      const focus=details.locator('a[href*="view=base"][href*="cam="]');
+      assert(await focus.count()>=2,'both mounting axes must be reachable');
+      await focus.first().click();await ready();await painted();
+      const mount=await state();assert.equal(mount.view,'base');assert.deepEqual(mount.visible,['chassis']);
+      assert(mount.pose && mount.pose.split(',').at(-1)>2,'show the chosen mount up close');
+      const old=await page.goto(new URL('d2.8-original.html?view=inside',base).href);await ready();
+      assert.equal(sha(await old.body()),records['d2.8-original.html'].sha256);
+      assert((await state()).visible.includes('pcbscrews'),'old atlas still shows its original CAD');
+    }
     // The embedded screenshots must still provide the selected views when WebGL is unavailable.
     await page.goto(new URL('?render=static&view=rear&port=tb#stage',base).href);
     await page.locator('html[data-render="static"]').waitFor();
@@ -104,11 +118,12 @@ export async function checkAtlas(browser,base){
     assert.equal(new URL(page.url()).pathname,new URL(base).pathname);assert.equal((await state()).view,'inside');
     await page.locator('#tabs a[href="compare/index.html"]').click();
     await page.locator('#compare-stage[data-render="3d"]').waitFor();
+    if(trial)assert.match(await page.locator('#compare-stage').evaluate(()=>JSON.parse(document.querySelector('#compare-data').textContent).enclosure.name),/M2,5/);
     const [enclosure,mac]=await page.evaluate(()=>window.m1Comparison.inspect().objects);
     for(const [model,want] of [[enclosure,[170,111.91,39]],[mac,[197,197,36]]]){
       assert(model.size.every((n,i)=>Math.abs(n-want[i])<.02),model.id);
     }
     assert.deepEqual(errors,[]);
-    console.log('D2.8 atlas: 8 views, 16 port probes, service motion, share link, 13 downloads, mobile, static screenshots, D2.8 alias and same-scale Mac comparison passed.');
+    console.log('D2.8 atlas: 8 views, 16 port probes, service motion, share link, '+expected.length+' downloads, mobile, static screenshots, D2.8 alias and same-scale Mac comparison passed.');
   }finally{await page.close();}
 }

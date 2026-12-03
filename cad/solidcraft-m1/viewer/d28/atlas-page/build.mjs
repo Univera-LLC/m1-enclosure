@@ -11,11 +11,12 @@ import {gzipSync} from 'three/examples/jsm/libs/fflate.module.js';
 import {build} from 'esbuild';
 import {views, viewKeys, portViews} from '../atlas-runtime/catalog.js';
 import {printFace, antennaStudy} from './illustrations.mjs';
+import {trialPage} from './m25.mjs';
 
-const {values: args} = parseArgs({options:{output:{type:'string'},draft:{type:'boolean'},evidence:{type:'string'},posters:{type:'string'}}});
-assert(args.output,'Usage: node build.mjs --output NEW_DIR [--draft] [--evidence EVIDENCE_DIR] [--posters POSTER_DIR]');
+const {values: args} = parseArgs({options:{output:{type:'string'},draft:{type:'boolean'},m25:{type:'boolean'},evidence:{type:'string'},posters:{type:'string'}}});
+assert(args.output,'Usage: node build.mjs --output NEW_DIR [--m25] [--draft] [--evidence EVIDENCE_DIR] [--posters POSTER_DIR]');
 const here = dirname(fileURLToPath(import.meta.url)), viewer = resolve(here,'../..'), cad = dirname(viewer), root = resolve(cad,'../..');
-const out = resolve(args.output), evidenceDir = resolve(args.evidence || join(here,'../atlas-evidence'));
+const trial=Boolean(args.m25), out = resolve(args.output), evidenceDir = resolve(args.evidence || join(here,trial?'../m25-evidence':'../atlas-evidence'));
 const json = async path => JSON.parse(await readFile(path,'utf8'));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const mm = n => new Intl.NumberFormat('uk-UA',{maximumFractionDigits:2}).format(n);
@@ -32,20 +33,35 @@ async function verifiedBytes(route) {
   return bytes;
 }
 const original = (await verifiedBytes('index.html')).toString('utf8');
-const model = original.match(/<script id="model-bytes" type="application\/octet-stream">([A-Za-z0-9+/=]+)<\/script>/)?.[1];
-assert(model,'Missing frozen D2.8 assembly');
-const [primary,studies,refs,fit,service,stls,slices,panel,outline,oldDiagram,oldComparison,oldContent,template,css,license,bundle] = await Promise.all([
-  verifiedBytes(dir+'geometry-check.json').then(JSON.parse),json(join(evidenceDir,'geometry.json')),readFile(join(evidenceDir,'references.glb')),
+const originalModel = original.match(/<script id="model-bytes" type="application\/octet-stream">([A-Za-z0-9+/=]+)<\/script>/)?.[1];
+assert(originalModel,'Missing frozen D2.8 assembly');
+const [originalPrimary,studies,refs,fit,service,stls,slices,panel,outline,oldDiagram,oldComparison,oldContent,rawTemplate,css,license,bundle] = await Promise.all([
+  verifiedBytes(dir+'geometry-check.json').then(JSON.parse),json(join(evidenceDir,'geometry.json')),readFile(join(trial?join(here,'../atlas-evidence'):evidenceDir,'references.glb')),
   ...['fit-validation.json','service-checks.json','print/stl-checks.json','print/slice-checks.json'].map(p=>verifiedBytes(dir+p).then(JSON.parse)),
   verifiedBytes(dir+'print/02-flat-rear-panel.stl'), readFile(join(cad,'prototype-d2/photo-study/antenna_shapes.svg'),'utf8'),
   readFile(join(cad,'prototype-d26/review/d26-connector-section.svg')),readFile(join(cad,'prototype-d26/review/d25-vs-d26-usb-audio-comparison.svg')),
   json(join(viewer,'content.json')),readFile(join(here,'page.html'),'utf8'),
   Promise.all(['d1/style.css','d26/style.css','d28/atlas-page/style.css'].map(p=>readFile(join(viewer,p),'utf8'))).then(p=>p.join('\n')),
   readFile(join(viewer,'node_modules/three/LICENSE'),'utf8'),
-  build({entryPoints:[join(here,'../atlas-runtime/app.js')],define:{__FDM_REVISION__:JSON.stringify(revision)},bundle:true,write:false,format:'iife',target:['es2021'],minify:true,legalComments:'inline'}),
+  build({entryPoints:[join(here,'../atlas-runtime',trial?'m25-entry.js':'app.js')],define:{__FDM_REVISION__:JSON.stringify(revision)},bundle:true,write:false,format:'iife',target:['es2021'],minify:true,legalComments:'inline'}),
 ]);
-const originalGlb = gunzipSync(Buffer.from(model,'base64'));
-assert.equal(sha(originalGlb),primary.model_sha256);
+const template=rawTemplate.replace(/<!--trial-->([\s\S]*?)(?:<!--baseline-->([\s\S]*?))?<!--end-trial-->/g,(_,newContent,oldContent)=>trial?newContent:(oldContent||''));
+assert(!/<!--(?:trial|baseline|end-trial)-->/.test(template));
+const originalGlb = gunzipSync(Buffer.from(originalModel,'base64'));
+assert.equal(sha(originalGlb),originalPrimary.model_sha256);
+const packGLB=bytes=>{const packed=Buffer.from(gzipSync(bytes,{level:9,mtime:0}));packed[9]=255;return packed.toString('base64');};
+let primary=originalPrimary,model=originalModel;
+if(trial){
+  const bytes=await readFile(join(evidenceDir,'assembly.glb'));
+  assert.equal(sha(bytes),studies.assembly_sha256);
+  const doc=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)));
+  assert.equal(doc.meshes.length,96);assert(!doc.nodes.some(n=>n.name?.includes('__pcbscrews__')));
+  assert.equal(studies.edition,'M2.5');
+  primary={revision,edition:studies.edition,units:studies.units,size_xyz_mm:studies.size_xyz_mm,table_z_mm:studies.table_z_mm,
+    meshes:doc.meshes.length,model_sha256:studies.assembly_sha256,baseline_model_sha256:originalPrimary.model_sha256,
+    connector_to_wall_mm:studies.connector_to_wall_mm,mount_trial:studies.mount_trial};
+  model=packGLB(bytes);
+}
 assert.deepEqual(fit.assembled_size_xyz_mm,[170,111.91,39]); assert.equal(primary.connector_to_wall_mm.distance,7.95);
 assert.equal(studies.revision,revision); assert.equal(studies.assembly_sha256,primary.model_sha256); assert.equal(studies.reference_sha256,sha(refs));
 for (const [key,file] of [['cad','cad-validation.json'],['fit','fit-validation.json'],['service','service-checks.json']])
@@ -55,7 +71,7 @@ assert.equal(portData.ports.length,8); assert.deepEqual(motion.board_install_xyz
 assert.equal(refs.toString('ascii',0,4),'glTF'); assert.equal(refs.readUInt32LE(8),refs.length);
 // Lock the encoder as well as the input: native zlib can produce different
 // valid DEFLATE bytes between Node distributions. mtime=0 removes wall time.
-const refsPacked = Buffer.from(gzipSync(refs,{level:9,mtime:0})); refsPacked[9]=255;
+const refsPacked = packGLB(refs);
 
 const poster = {}, families = Object.entries(portViews).filter(([k])=>k!=='all');
 const keys = [...viewKeys,'board-back','panel-back','rear-lid','rear-feed','rear-clear','rear-open',...families.map(([k])=>'rear-'+k)];
@@ -82,7 +98,7 @@ const gallery=[
   ['overview','overview','Корпус у зборі','Порти, кришка й боковина'],
   ['inside','inside','Що під кришкою','Плата Mac, радіатор і гніздо біля стінки'],
   ['bottom','bottom','Нижня поверхня','Чотири ніжки по 3 мм і повітрозабір'],
-  ['base','base','Порожнє шасі','Опори плати та суцільна ділянка замість кнопки'],
+  ['base','base',trial?'Пробне дно M2,5':'Порожнє шасі',trial?'Дві стійки Ø7 мм з боку внутрішнього живлення':'Опори плати та суцільна ділянка замість кнопки'],
   ['board-back','board&amp;side=back','Плата зі звороту','Кріплення й контур плати без корпуса'],
   ['panel-back','rear&amp;part=panel&amp;solo=1&amp;side=back','Кишені портів','Внутрішня поверхня задньої панелі'],
 ].map(([key,query,title,caption])=>'<a data-review-frame="'+key+'" href="?view='+query+'#stage"><img loading="lazy" src="'+poster[key]+'" alt=""><strong>'+title+' ↗</strong><small>'+caption+'</small></a>').join('');
@@ -114,8 +130,8 @@ const names={
   native:{'d28-workbench.sc':'Редагована збірка SolidCraft'},
   stls:{'print/01-power-saddle.stl':'01 · Тримач PD і Mini‑560','print/02-flat-rear-panel.stl':'02 · Задня панель','print/03-monolithic-base.stl':'03 · Дно з боковинами','print/04-vented-lid.stl':'04 · Вентильована кришка','print/06-board-datum-strip.stl':'06 · Зразок опор плати','print/07-side-guide-sample.stl':'07 · Зразок бічної напрямної','print/08-lid-stop-sample.stl':'08 · Зразок упора кришки'},
 };
-async function link(url,label,id=''){
-  const data=await verifiedBytes(url), name=basename(url);
+async function link(url,label,id='',supplied){
+  const data=supplied ?? await verifiedBytes(url), name=basename(url);
   const weight=data.length>=1e6?mm(data.length/1e6)+' МБ':mm(data.length/1e3)+' КБ';
   return '<a class="file-link" data-download data-sha256="'+sha(data)+'"'+(id?' id="'+id+'"':'')+' href="'+url+'" download="'+name+'"><span>'+label+'</span><small>'+name.split('.').pop().toUpperCase()+' · '+weight+'</small><svg aria-hidden="true"><use href="#i-download"/></svg></a>';
 }
@@ -123,16 +139,18 @@ const links=Object.fromEntries(await Promise.all(Object.entries(names).map(async
 const board=await link('reference/d2.8/mac-board-reference.glb','Референс плати Mac D2.8 без джгута','board-model-download');
 const svgBox=data=>{const box=data.toString().match(/\bviewBox="0 0 ([\d.]+) ([\d.]+)"/);assert(box);return box.slice(1);};
 const srcSVG=bytes=>'data:image/svg+xml;base64,'+bytes.toString('base64');
+const mountPage=trial?await trialPage(here,cad,link,sha):null;
 const slots={
-  REV:revision, CSS:css, MODEL:model, REFERENCES:refsPacked.toString('base64'), EVIDENCE:JSON.stringify(primary), PORT_DATA:JSON.stringify(portData), SERVICE_DATA:JSON.stringify(motion),
+  REV:revision, CSS:css+(trial?'\n'+mountPage.style:''), MODEL:model, REFERENCES:refsPacked, EVIDENCE:JSON.stringify(primary), PORT_DATA:JSON.stringify(portData), SERVICE_DATA:JSON.stringify(motion),
   POSTERS:JSON.stringify(poster), POSTER:poster.overview, GALLERY:gallery, TABS:tabs, BUNDLE:escapeScript(bundle.outputFiles[0].text), LEGACY_MODES:JSON.stringify(Object.keys(oldContent.modes)),
   DIMENSIONS:fit.assembled_size_xyz_mm.map(mm).join(' <i>×</i> '), PANEL_TRAVEL:studies.rear_panel.mount.travel_mm, FIT_COUNT:mm(fit.comparisons), AIR_COUNT:mm(service.air_comparisons),
-  FACADE_FRAMES:familyFrames, FACADE_POSTER:poster.rear, PANEL_BACK:poster['panel-back'], PORT_BUTTONS:buttons, ASSEMBLY_STEPS:steps, ASSEMBLY_OFFSETS:offsets, PORT_TABLE:table,
+  FACADE_FRAMES:familyFrames, FACADE_POSTER:poster.rear, PANEL_BACK:poster['panel-back'], PORT_BUTTONS:buttons, ASSEMBLY_STEPS:steps, ASSEMBLY_OFFSETS:offsets, PORT_TABLE:trial?table.replace('reference/d2.8/atlas/','reference/d2.8/m25/'):table,
   WALL_NOTE:'Товщина пластини — '+mm(record.size_xyz_mm[2])+' мм. На дні кишень перед гніздами залишається від 0,4 до 0,9 мм пластику.',
   PRINT_NOTE:printNote, PRINT_FACE:printFace(panel,record), ANTENNA_STUDY:antennaStudy(outline),
   SECTION_WIDTH:svgBox(oldDiagram)[0], SECTION_HEIGHT:svgBox(oldDiagram)[1], PORT_SECTION:srcSVG(oldDiagram),
   COMP_WIDTH:svgBox(oldComparison)[0], COMP_HEIGHT:svgBox(oldComparison)[1], TB_COMPARISON:srcSVG(oldComparison),
-  SOCIAL_IMAGE:'d28-overview.webp', DOWNLOAD_DIR:dir.slice(0,-1), CAD_FOLDER:'prototype-d28', KIT_NOTE:'У D2.8 чотири друковані деталі корпуса та три зразки. Ніжки 3 мм встановлюються окремо.',
+  SOCIAL_IMAGE:trial?'d28-m25-overview.webp':'d28-overview.webp', DOWNLOAD_DIR:dir.slice(0,-1), CAD_FOLDER:'prototype-d28', KIT_NOTE:'У D2.8 чотири друковані деталі корпуса та три зразки. Ніжки 3 мм встановлюються окремо.',
+  MOUNT_STUDY:mountPage?.sectionHtml||'', MOUNT_FILES:mountPage?.files||'',
   BOARD_DOWNLOAD:board, KITS:links.kits, STEPS:links.steps, NATIVE:links.native, STLS:links.stls,
 };
 const html=template.replace(/__([A-Z_]+)__/g,(_,key)=>{assert(Object.hasOwn(slots,key) && slots[key]!=null,key);return slots[key];})

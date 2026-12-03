@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="710" viewBox="0 0 1120 710" role="img" aria-labelledby="t d"><title id="t">Опори плати A/B: D2.8 та зразок під M2,5</title><desc id="d">Осьові перерізи двох варіантів в однаковому масштабі. Габарити двох втулок та карта шести місць пробного купона.</desc>
+<defs><pattern id="hatch" patternUnits="userSpaceOnUse" width="11" height="11"><rect width="11" height="11" fill="#dfece3"/><path d="M-2 2l4-4m-2 13 11-11m-2 13 4-4" fill="none" stroke="#bed3c3" stroke-width="1"/></pattern><pattern id="removed" patternUnits="userSpaceOnUse" width="5" height="5"><path d="M0 0l5 5" stroke="#dba282"/></pattern></defs>
+<style>text{font:15px 'Segoe UI',Arial,sans-serif;fill:#183d34}.title{font-size:27px;font-weight:700}.h{font-size:20px;font-weight:700}.h2{font-size:17px;font-weight:700}.dim{font-size:14px;font-weight:600}.caption{font-size:13px;fill:#50635b}.note{font-size:14px}.tag{font-weight:700;fill:#116b56}.amber{fill:#885507;font-weight:600}.foot{font-size:12px;fill:#50635b}</style>
+<rect x="0" y="0" width="1120" height="710" rx="0" fill="#f5f7f2" stroke="none"/>
+<text x="28" y="40" class="title" text-anchor="start">Дві опори плати Mac: що змінилося під M2,5</text>
+<text x="28" y="67" class="note" text-anchor="start">Осьовий переріз A або B • обидва креслення в одному масштабі • розміри у мм CAD, без гвинта</text>
+<rect x="22" y="83" width="531" height="385" rx="12" fill="white" stroke="#c2d3c9"/>
+<text x="41" y="117" class="h" text-anchor="start">D2.8: опора до зміни</text>
+<text x="41" y="142" class="caption" text-anchor="start">Широкий корінь під верхньою площадкою.</text>
+<path d="M98 366.6 H173.7 V327.12 H190.5 V249 H236.7 V356.73 H291.3 V249 H337.5 V327.12 H354.3 V366.6 H418 V417 H98 Z" fill="url(#hatch)" stroke="#116b56" stroke-width="2" stroke-linejoin="round"/>
+<line x1="264" y1="159" x2="264" y2="424" stroke="#779288" stroke-width="1" stroke-dasharray="6 4"/>
+<line x1="190.5" y1="177" x2="190.5" y2="243" stroke="#45635a" stroke-width="1"/>
+<line x1="337.5" y1="177" x2="337.5" y2="243" stroke="#45635a" stroke-width="1"/>
+<line x1="190.5" y1="181" x2="337.5" y2="181" stroke="#45635a" stroke-width="1"/>
+<line x1="187.5" y1="184" x2="193.5" y2="178" stroke="#45635a" stroke-width="1.5"/>
+<line x1="334.5" y1="184" x2="340.5" y2="178" stroke="#45635a" stroke-width="1.5"/>
+<text x="264" y="175" class="dim" text-anchor="middle">Ø7,00</text>
+<line x1="236.7" y1="213" x2="236.7" y2="246" stroke="#45635a" stroke-width="1"/>
+<line x1="291.3" y1="213" x2="291.3" y2="246" stroke="#45635a" stroke-width="1"/>
+<line x1="236.7" y1="217" x2="291.3" y2="217" stroke="#45635a" stroke-width="1"/>
+<line x1="233.7" y1="220" x2="239.7" y2="214" stroke="#45635a" stroke-width="1.5"/>
+<line x1="288.3" y1="220" x2="294.3" y2="214" stroke="#45635a" stroke-width="1.5"/>
+<text x="264" y="211" class="dim" text-anchor="middle">Ø2,60</text>
+<line x1="217.8" y1="248" x2="190.5" y2="248" stroke="#433d80" stroke-width="4"/>
+<line x1="310.2" y1="248" x2="337.5" y2="248" stroke="#433d80" stroke-width="4"/>
+<text x="39" y="243" class="dim" text-anchor="start">Z=14,00</text>
+<line x1="107" y1="239" x2="185.5" y2="248" stroke="#635c86" stroke-width="1.2"/>
+<text x="39" y="263" class="caption" text-anchor="start">Посадка кільця</text>
+<text x="39" y="281" class="caption" text-anchor="start">плати</text>
+<line x1="169.7" y1="327.12" x2="146" y2="327.12" stroke="#45635a" stroke-width="1"/>
+<line x1="169.7" y1="366.6" x2="146" y2="366.6" stroke="#45635a" stroke-width="1"/>
+<line x1="151" y1="327.12" x2="151" y2="366.6" stroke="#45635a" stroke-width="1"/>
+<line x1="147" y1="330.12" x2="155" y2="324.12" stroke="#45635a" stroke-width="1.5"/>
+<line x1="147" y1="369.6" x2="155" y2="363.6" stroke="#45635a" stroke-width="1.5"/>
+<text x="144" y="350.86" class="dim" text-anchor="end">1,88</text>
+<line x1="173.7" y1="389" x2="173.7" y2="370.6" stroke="#45635a" stroke-width="1"/>
+<line x1="354.3" y1="389" x2="354.3" y2="370.6" stroke="#45635a" stroke-width="1"/>
+<line x1="173.7" y1="393" x2="354.3" y2="393" stroke="#45635a" stroke-width="1"/>
+<line x1="170.7" y1="396" x2="176.7" y2="390" stroke="#45635a" stroke-width="1.5"/>
+<line x1="351.3" y1="396" x2="357.3" y2="390" stroke="#45635a" stroke-width="1.5"/>
+<text x="264" y="387" class="dim" text-anchor="middle">Ø8,60</text>
+<text x="114" y="449" class="note" text-anchor="start">Корінь на 1,60 ширший за верх опори.</text>
+<rect x="567" y="83" width="531" height="385" rx="12" fill="white" stroke="#c2d3c9"/>
+<text x="586" y="117" class="h" text-anchor="start">Пробне дно: дві опори під M2,5</text>
+<text x="586" y="142" class="caption" text-anchor="start">Номінал отвору Ø3,20 — для першої проби.</text>
+<path d="M644 366.6 H736.5 V249 H776.4 V356.73 H843.6 V249 H883.5 V366.6 H964 V417 H644 Z" fill="url(#hatch)" stroke="#116b56" stroke-width="2" stroke-linejoin="round"/>
+<rect x="719.7" y="327.12" width="16.8" height="39.48" rx="0" fill="url(#removed)" stroke="none"/>
+<path d="M719.7 366.6V327.12h16.8V366.6" fill="none" stroke="#aa4e24" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="883.5" y="327.12" width="16.8" height="39.48" rx="0" fill="url(#removed)" stroke="none"/>
+<path d="M883.5 366.6V327.12h16.8V366.6" fill="none" stroke="#aa4e24" stroke-width="1.2" stroke-dasharray="4 3"/>
+<line x1="810" y1="159" x2="810" y2="424" stroke="#779288" stroke-width="1" stroke-dasharray="6 4"/>
+<line x1="736.5" y1="177" x2="736.5" y2="243" stroke="#45635a" stroke-width="1"/>
+<line x1="883.5" y1="177" x2="883.5" y2="243" stroke="#45635a" stroke-width="1"/>
+<line x1="736.5" y1="181" x2="883.5" y2="181" stroke="#45635a" stroke-width="1"/>
+<line x1="733.5" y1="184" x2="739.5" y2="178" stroke="#45635a" stroke-width="1.5"/>
+<line x1="880.5" y1="184" x2="886.5" y2="178" stroke="#45635a" stroke-width="1.5"/>
+<text x="810" y="175" class="dim" text-anchor="middle">Ø7,00</text>
+<line x1="776.4" y1="213" x2="776.4" y2="246" stroke="#45635a" stroke-width="1"/>
+<line x1="843.6" y1="213" x2="843.6" y2="246" stroke="#45635a" stroke-width="1"/>
+<line x1="776.4" y1="217" x2="843.6" y2="217" stroke="#45635a" stroke-width="1"/>
+<line x1="773.4" y1="220" x2="779.4" y2="214" stroke="#45635a" stroke-width="1.5"/>
+<line x1="840.6" y1="220" x2="846.6" y2="214" stroke="#45635a" stroke-width="1.5"/>
+<text x="810" y="211" class="dim" text-anchor="middle">Ø3,20</text>
+<line x1="763.8" y1="248" x2="736.5" y2="248" stroke="#433d80" stroke-width="4"/>
+<line x1="856.2" y1="248" x2="883.5" y2="248" stroke="#433d80" stroke-width="4"/>
+<text x="584" y="243" class="dim" text-anchor="start">Z=14,00</text>
+<line x1="652" y1="239" x2="731.5" y2="248" stroke="#635c86" stroke-width="1.2"/>
+<text x="584" y="263" class="caption" text-anchor="start">Посадка кільця</text>
+<text x="584" y="281" class="caption" text-anchor="start">плати</text>
+<line x1="848.6" y1="249" x2="944" y2="249" stroke="#45635a" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="848.6" y1="356.73" x2="944" y2="356.73" stroke="#45635a" stroke-width="0.8" stroke-dasharray="3 3"/>
+<line x1="945" y1="417" x2="961" y2="417" stroke="#45635a" stroke-width="0.8"/>
+<line x1="937" y1="249" x2="937" y2="356.73" stroke="#45635a" stroke-width="1"/>
+<line x1="933" y1="252" x2="941" y2="246" stroke="#45635a" stroke-width="1.5"/>
+<line x1="933" y1="359.73" x2="941" y2="353.73" stroke="#45635a" stroke-width="1.5"/>
+<text x="944" y="306.87" class="dim" text-anchor="start">5,13</text>
+<line x1="937" y1="356.73" x2="937" y2="417" stroke="#45635a" stroke-width="1"/>
+<line x1="933" y1="359.73" x2="941" y2="353.73" stroke="#45635a" stroke-width="1.5"/>
+<line x1="933" y1="420" x2="941" y2="414" stroke="#45635a" stroke-width="1.5"/>
+<text x="973" y="390.87" class="dim" text-anchor="start">2,87</text>
+<text x="585" y="449" class="note" text-anchor="start">З кожної сторони кореня знято 0,80.</text>
+<rect x="22" y="482" width="604" height="193" rx="12" fill="white" stroke="#c2d3c9"/>
+<text x="40" y="514" class="h2" text-anchor="start">Втулки BN1052: габарити для проби</text>
+<text x="40" y="537" class="caption" text-anchor="start">Обидві M2,5 • накатка Ø3,50 • габарити металу до примірки</text>
+<line x1="53" y1="563" x2="127" y2="563" stroke="#45635a" stroke-width="0.9" stroke-dasharray="4 3"/>
+<rect x="63.75" y="566.75" width="52.5" height="37.5" rx="0" fill="#fcf3d9" stroke="#9e751f"/>
+<line x1="90" y1="559" x2="90" y2="610.5" stroke="#9e751f" stroke-width="0.9" stroke-dasharray="4 3"/>
+<text x="90" y="624.5" class="amber" text-anchor="middle">L = 2,5</text>
+<line x1="162" y1="563" x2="236" y2="563" stroke="#45635a" stroke-width="0.9" stroke-dasharray="4 3"/>
+<rect x="172.75" y="566.75" width="52.5" height="52.5" rx="0" fill="#fcf3d9" stroke="#9e751f"/>
+<line x1="199" y1="559" x2="199" y2="625.5" stroke="#9e751f" stroke-width="0.9" stroke-dasharray="4 3"/>
+<text x="199" y="639.5" class="amber" text-anchor="middle">L = 3,5</text>
+<text x="263" y="570" class="note" text-anchor="start">Планова посадка верхівки: 0,25 нижче кільця.</text>
+<text x="263" y="595" class="caption" text-anchor="start">Від нижнього торця до дна кишені:</text>
+<text x="263" y="616" class="dim" text-anchor="start">2,38 (коротка) або 1,38 (довга).</text>
+<text x="42" y="656" class="caption" text-anchor="start">Це габарит металу й осьова різниця; зачеплення штатної різьби ще невідоме.</text>
+<rect x="640" y="482" width="458" height="193" rx="12" fill="white" stroke="#c2d3c9"/>
+<text x="657" y="514" class="h2" text-anchor="start">Як читати пробний купон</text>
+<path d="M669 538h135.24v93.38000000000001 H788.6229999999999 a2.737,2.737 0 0 0 -5.474,0 H781.217 a2.737,2.737 0 0 0 -5.474,0 H773.8109999999999 a2.737,2.737 0 0 0 -5.474,0 H743.06 a2.737,2.737 0 0 0 -5.474,0 H735.654 a2.737,2.737 0 0 0 -5.474,0 H697.497 a2.737,2.737 0 0 0 -5.474,0 H669Z" fill="#e0eae0" stroke="#116b56" stroke-width="1.3"/>
+<circle cx="694.76" cy="605.62" r="11.270000000000001" fill="#c5d9ca" stroke="#116b56" stroke-width="1"/>
+<circle cx="694.76" cy="605.62" r="4.9910000000000005" fill="white" stroke="#116b56" stroke-width="1"/>
+<circle cx="694.76" cy="563.76" r="11.270000000000001" fill="#c5d9ca" stroke="#116b56" stroke-width="1"/>
+<circle cx="694.76" cy="563.76" r="4.9910000000000005" fill="white" stroke="#116b56" stroke-width="1"/>
+<circle cx="736.62" cy="605.62" r="11.270000000000001" fill="#c5d9ca" stroke="#116b56" stroke-width="1"/>
+<circle cx="736.62" cy="605.62" r="5.152000000000001" fill="white" stroke="#116b56" stroke-width="1"/>
+<circle cx="736.62" cy="563.76" r="11.270000000000001" fill="#c5d9ca" stroke="#116b56" stroke-width="1"/>
+<circle cx="736.62" cy="563.76" r="5.152000000000001" fill="white" stroke="#116b56" stroke-width="1"/>
+<circle cx="778.48" cy="605.62" r="11.270000000000001" fill="#c5d9ca" stroke="#116b56" stroke-width="1"/>
+<circle cx="778.48" cy="605.62" r="5.313000000000001" fill="white" stroke="#116b56" stroke-width="1"/>
+<circle cx="778.48" cy="563.76" r="11.270000000000001" fill="#c5d9ca" stroke="#116b56" stroke-width="1"/>
+<circle cx="778.48" cy="563.76" r="5.313000000000001" fill="white" stroke="#116b56" stroke-width="1"/>
+<text x="840" y="546" class="caption" text-anchor="start">Насічки на краю → Ø пілота</text>
+<text x="840" y="571" class="dim" text-anchor="start">1 → 3,10  ·  2 → 3,20</text>
+<text x="840" y="594" class="dim" text-anchor="start">3 → 3,30</text>
+<text x="840" y="618" class="caption" text-anchor="start">У кожному стовпці 2 отвори:</text>
+<text x="840" y="638" class="caption" text-anchor="start">по одному на кожну довжину.</text>
+<text x="657" y="655" class="caption" text-anchor="start">Пластина 42 × 29; тестуйте тим самим пластиком, що й дно.</text>
+<text x="28" y="695" class="foot" text-anchor="start">D2.8 • локальна проба опор A/B. Фіолетовий — площина опори кільця; руде штрихування — видалений пластик. Фізична примірка не виконана.</text>
+</svg>

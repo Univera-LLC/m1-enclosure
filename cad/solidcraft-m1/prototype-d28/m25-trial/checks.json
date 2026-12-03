@@ -1,0 +1,132 @@
+{
+  "study": "D2.8 / M2.5 two-board-mount trial 01",
+  "physical_status": "NOT TESTED",
+  "units": "mm",
+  "assembly_datum": "D2.8 registered desk frame; +Y rear I/O; current table Z=3",
+  "source_STEP_sha256": "d080ed8303890fb271adde1763047bd3ec04f17879c70a0fc2aebebea2cc09ae",
+  "source_STL_sha256": "c4dbcd2ec9edf9b2e6bcc71f9f625e772269652f03c93fafcaa2302c5d0504cb",
+  "axes": [
+    [
+      -52.0,
+      -34.35
+    ],
+    [
+      47.95,
+      -34.35
+    ]
+  ],
+  "bearing_z": 14.0,
+  "internal_floor_z": 8.4,
+  "outer_diameter_mm": 7.0,
+  "pocket_bottom_z": 8.87,
+  "blind_depth_mm": 5.13,
+  "floor_under_pocket_mm": 2.87,
+  "pilot_diameter_trial_mm": 3.2,
+  "coupon_pilots_assumed_mm": [
+    3.1,
+    3.2,
+    3.3
+  ],
+  "nominal_insert_setback_assumed_mm": 0.25,
+  "native": {
+    "closed_STEP_and_SC_read_back": true,
+    "baseline_volume_mm3": 77666.48585326668,
+    "trial_volume_mm3": 77564.7340654466,
+    "volume_removed_mm3": 101.7517878200888
+  },
+  "new_plastic_vs_old_mm3": 8.448026690525829e-05,
+  "outside_axis_zones_symmetric_difference_mm3": 4.817635158029225e-07,
+  "native_display_outside_zones_symmetric_difference_mm3": 0.13915946147740146,
+  "printed_mesh_volume_removed_mm3": 102.05386227967392,
+  "slices": {
+    "00-M25-insert-gauge.stl": {
+      "layers": 40,
+      "first_last_z_mm": [
+        0.2,
+        8.0
+      ],
+      "types": [
+        "Bridge infill",
+        "Custom",
+        "External perimeter",
+        "Internal infill",
+        "Perimeter",
+        "Solid infill",
+        "Top solid infill"
+      ],
+      "seam_position": "nearest",
+      "perimeter_generator": "arachne",
+      "bridge_regions": 3,
+      "warnings": [],
+      "toolpath_sha256": "fbbe06cdd8b61a9e8ee67a9a99748f95fff2c49fb65e35a887794c5cf3626e89",
+      "input_sha256": "752f8d6b09d70521c2dcd0ddde8e1ea54e1831f57a80e07c70abf45510a7bf35"
+    },
+    "06-board-M25-trial.stl": {
+      "layers": 40,
+      "first_last_z_mm": [
+        0.2,
+        8.0
+      ],
+      "types": [
+        "Bridge infill",
+        "Custom",
+        "External perimeter",
+        "Internal infill",
+        "Perimeter",
+        "Solid infill",
+        "Top solid infill"
+      ],
+      "seam_position": "nearest",
+      "perimeter_generator": "arachne",
+      "bridge_regions": 4,
+      "warnings": [],
+      "toolpath_sha256": "d274bf9403c761ba1cdd746bedd4acbe89aa18fc7190aed74a092e189d97250f",
+      "input_sha256": "6224641876aab0b825638dfc94d519ddb2dfcfb1c78a8eac4279021c5d8038d3"
+    },
+    "03-base-M25-trial.stl": {
+      "layers": 168,
+      "first_last_z_mm": [
+        0.2,
+        33.6
+      ],
+      "types": [
+        "Bridge infill",
+        "Custom",
+        "External perimeter",
+        "Internal infill",
+        "Perimeter",
+        "Solid infill",
+        "Top solid infill"
+      ],
+      "seam_position": "nearest",
+      "perimeter_generator": "arachne",
+      "bridge_regions": 11,
+      "warnings": [],
+      "toolpath_sha256": "54b3d4da36061c04a5bbb6e716f603d4dbe776fc3f8be913fc880deb9e465429",
+      "input_sha256": "22cb7aa56e071f9b5615a7ffa880dc96563c200fe921dca81b3a7cbdfb576178"
+    }
+  },
+  "presets": {
+    "printer": "Creality Ender-3 Pro (0.4 mm nozzle)",
+    "print": "0.20 mm NORMAL (0.4 mm nozzle) @CREALITY",
+    "filament": "Generic PETG @CREALITY"
+  },
+  "tools": {
+    "python": "3.13.14",
+    "numpy": "2.5.4",
+    "trimesh": "5.2.1",
+    "scipy": "1.18.1",
+    "manifold3d": "3.5.5",
+    "solidcraft": "solidcraft-cli 0.44.1",
+    "slicer": "PrusaSlicer-2.9.7 based on Slic3r (with GUI support)"
+  },
+  "slice_profile_sha256": "79992570253bcde938819785e9c5fa7226b88f74188b3efa11c6e2d556a74040",
+  "sha256": {
+    "03-base-M25-trial.stl": "22cb7aa56e071f9b5615a7ffa880dc96563c200fe921dca81b3a7cbdfb576178",
+    "06-board-M25-trial.stl": "6224641876aab0b825638dfc94d519ddb2dfcfb1c78a8eac4279021c5d8038d3",
+    "00-M25-insert-gauge.stl": "752f8d6b09d70521c2dcd0ddde8e1ea54e1831f57a80e07c70abf45510a7bf35",
+    "base-M25-trial.step": "ea014a6e5f29dc07da651ebd923f2e5ae8a92d69a841ad81a7e7bb0506bf5f03",
+    "base-M25-trial.sc": "f7709b8ab6efc57f3ad6339b29fab12d114c5714418f7f8768f3711ee8774fe4"
+  },
+  "scope": "Plastic only. No holes added at heatsink clamp or lid; no fit or strength claim for screws, inserts or board."
+}

@@ -6,6 +6,7 @@ import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import re
+import struct
 import sys
 from zipfile import BadZipFile, ZipFile
 
@@ -32,7 +33,66 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def verify_atlas(root, manifest, paths, scene):
+def verify_mount_trial(paths, geometry, engineering_scene, assembly):
+    """Bind the downloadable trial, its three slices and the visible chassis to each other."""
+    prefix = "downloads/d2.8/m25-trial/"
+    report = load(paths[prefix + "checks.json"])
+    stls = {"00-M25-insert-gauge.stl", "06-board-M25-trial.stl", "03-base-M25-trial.stl"}
+    cad = {"base-M25-trial.step", "base-M25-trial.sc"}
+    require(report["source_STL_sha256"] == hashlib.sha256(paths["downloads/d2.8/print/03-monolithic-base.stl"].read_bytes()).hexdigest()
+            and report["source_STEP_sha256"] == hashlib.sha256(paths["downloads/d2.8/d28-printable.step"].read_bytes()).hexdigest(),
+            "trial based on a different engineering release")
+    require(report["physical_status"] == "NOT TESTED" and report["native"]["closed_STEP_and_SC_read_back"]
+            and set(report["sha256"]) == stls | cad and set(report["slices"]) == stls, "wrong trial evidence")
+    for name, digest in report["sha256"].items():
+        require(hashlib.sha256(paths[prefix + name].read_bytes()).hexdigest() == digest, f"trial CAD differs: {name}")
+        if name in stls:
+            require(report["slices"][name]["input_sha256"] == digest and not report["slices"][name]["warnings"],
+                    f"wrong trial slice: {name}")
+    require(report["axes"] == [[-52, -34.35], [47.95, -34.35]] and report["pilot_diameter_trial_mm"] == 3.2
+            and report["outer_diameter_mm"] == 7 and report["blind_depth_mm"] == 5.13, "wrong board mount trial")
+    require(geometry["mount_trial"]["checks_sha256"] == hashlib.sha256(paths[prefix + "checks.json"].read_bytes()).hexdigest() and
+            geometry["baseline_assembly_sha256"] == engineering_scene["model_sha256"] and
+            geometry["base_sha256"] == report["sha256"]["03-base-M25-trial.stl"], "trial atlas references different parts")
+    members = stls | {"axes.svg", "mount-section.svg", "FIT-FIRST.md", "CREDITS.txt", "LICENSE", "THIRD_PARTY.md", "checks.json"}
+    with ZipFile(paths[prefix + "board-M25-trial.zip"]) as archive:
+        require(sorted(archive.namelist()) == sorted(members), "trial ZIP has missing or extra files")
+        for name in members:
+            require(archive.read(name) == paths[prefix + name].read_bytes(), f"trial ZIP member differs: {name}")
+
+    # Check every vertex used by the actual assembly against part 03 as printed.
+    # The packed mesh keeps STL facet order; the flat glTF stores metres and +Y up.
+    json_length = struct.unpack_from("<I", assembly, 12)[0]
+    doc = json.loads(assembly[20:20+json_length])
+    binary = memoryview(assembly)[28+json_length:]
+    nodes = doc["nodes"]
+    names = [n["name"] for n in nodes]
+    require(len(names) == len(set(names)) == 96 and all("__pcbscrews__" not in n for n in names),
+            "trial atlas contains an unexpected part or old board screws")
+    chassis = names.index("d2__chassis__shell__D2_MONO_BASE")
+    require(chassis in doc["scenes"][doc["scene"]]["nodes"] and nodes[chassis].keys() == {"name", "mesh"},
+            "unexpected chassis transform")
+    prim, = doc["meshes"][nodes[chassis]["mesh"]]["primitives"]
+    def array(index, kind, size, fmt):
+        accessor = doc["accessors"][index]
+        view = doc["bufferViews"][accessor["bufferView"]]
+        require(accessor["componentType"] == kind and view["buffer"] == 0 and view.get("byteStride", size) == size,
+                "unexpected trial geometry encoding")
+        start = view.get("byteOffset", 0) + accessor.get("byteOffset", 0)
+        return list(struct.iter_unpack(fmt, binary[start:start+accessor["count"]*size]))
+    points = array(prim["attributes"]["POSITION"], 5126, 12, "<3f")
+    indices = array(prim["indices"], 5125, 4, "<I")
+    mesh = paths[prefix + "03-base-M25-trial.stl"].read_bytes()
+    facets = struct.unpack_from("<I", mesh, 80)[0]
+    require(len(indices) == 3*facets and len(mesh) == 84+50*facets, "visible chassis differs from trial STL topology")
+    for i, tri in enumerate(struct.iter_unpack("<12x9f2x", mesh[84:])):
+        for j in range(3):
+            x, y, z = points[indices[3*i+j][0]]
+            bed = (1000*x+92.5, -1000*z+53.5, 1000*y-6)
+            require(all(abs(a-b) < .0001 for a,b in zip(bed, tri[3*j:3*j+3])), "visible chassis differs from trial STL")
+
+
+def verify_atlas(root, manifest, paths, scene, assembly):
     # Publishing the richer interface must not silently replace a CAD file, report or kit.
     baseline = load(inside(root, manifest["engineering_manifest"]))
     def hardware(receipt):
@@ -40,7 +100,8 @@ def verify_atlas(root, manifest, paths, scene):
 
     require(baseline["revision"] == manifest["revision"] and hardware(baseline) == hardware(manifest),
             "atlas engineering files differ from the frozen release")
-    prefix = "reference/d2.8/atlas/"
+    trial = manifest.get("atlas_variant") == "M2.5"
+    prefix = "reference/d2.8/m25/" if trial else "reference/d2.8/atlas/"
     geometry, posters = (load(paths[prefix + name]) for name in ("geometry.json", "posters.json"))
     page = paths["index.html"].read_bytes()
     def slot(name, kind):
@@ -49,7 +110,7 @@ def verify_atlas(root, manifest, paths, scene):
         require(len(matches) == 1, f"missing or duplicate atlas element: {name.decode()}")
         return matches[0]
     refs = gzip.decompress(base64.b64decode(slot(b"atlas-reference-bytes", b"application/octet-stream"), validate=True))
-    require(all(r["revision"] == manifest["revision"] and r["assembly_sha256"] == scene["model_sha256"]
+    require(all(r["revision"] == manifest["revision"] and r["assembly_sha256"] == hashlib.sha256(assembly).hexdigest()
                 and r["reference_sha256"] == hashlib.sha256(refs).hexdigest() for r in (geometry, posters)),
             "atlas evidence references different geometry")
     embedded = json.loads(slot(b"posters", b"application/json"))
@@ -59,8 +120,15 @@ def verify_atlas(root, manifest, paths, scene):
         require(media == "data:image/webp;base64" and
                 hashlib.sha256(base64.b64decode(payload, validate=True)).hexdigest() == posters["posters"][key],
                 f"atlas screenshot differs: {key}")
-    require(manifest["companion_files"]["d28-overview.webp"]["sha256"] == posters["posters"]["overview"],
+    preview = "d28-m25-overview.webp" if trial else "d28-overview.webp"
+    require(manifest["companion_files"][preview]["sha256"] == posters["posters"]["overview"],
             "shared preview differs from the atlas overview")
+    if trial:
+        previous = load(inside(root, manifest["previous_atlas_manifest"]))
+        require(manifest["companion_files"]["d2.8-original.html"] == previous["files"]["index.html"] and
+                previous["companion_files"].items() <= manifest["companion_files"].items(),
+                "original D2.8 atlas routes changed")
+        verify_mount_trial(paths, geometry, scene, assembly)
 
 
 def verify(root, manifest_path=None):
@@ -83,6 +151,9 @@ def verify(root, manifest_path=None):
     if project["revision"] == rev:
         require(inside(root, project["first_fit"]) == paths[first_fit],
                 "active first_fit does not match this release")
+        if manifest.get("atlas_variant") == "M2.5":
+            require(inside(root, project["mount_trial_kit"]) == paths[prefix + "m25-trial/board-M25-trial.zip"],
+                    "active mount trial kit does not match the publication")
 
     def report(name):
         return load(paths[prefix + name])
@@ -98,7 +169,7 @@ def verify(root, manifest_path=None):
     for r in (stls, slices):
         require(r["fit_report_sha256"] == records[prefix + "fit-validation.json"]["sha256"],
                 "fit report has changed since validation")
-    printed = {route.rsplit("/", 1)[1] for route in paths if route.startswith(prefix) and route.endswith(".stl")}
+    printed = {route.rsplit("/", 1)[1] for route in receipts if route.startswith(prefix) and route.endswith(".stl")}
     first_ids = {"01", "02", "06", "07", "08"}
     full_ids = {"01", "02", "03", "04"} if rev == "D2.8" else {"01", "02", "03", "04", "05"}
     expected_ids = first_ids | full_ids
@@ -110,7 +181,7 @@ def verify(root, manifest_path=None):
         sliced = slices["parts"][part]
         require(stls["parts"][part]["sha256"] == sha == sliced["input_sha256"] and sliced["warnings"] == [],
                 f"slice and STL records differ: {part}")
-    for route in paths:
+    for route in receipts:
         if route.startswith(prefix) and route.endswith((".step", ".sc")):
             name = route[len(prefix):]
             require(cad["files_sha256"][name] == records[route]["sha256"] and cad["readback"][name],
@@ -128,10 +199,13 @@ def verify(root, manifest_path=None):
                 == [170, 111.91, 39], "compact assembly dimensions differ")
         packed = re.search(rb'<script id="model-bytes" type="application/octet-stream">([A-Za-z0-9+/=]+)</script>',
                            paths["index.html"].read_bytes())
-        require(packed and hashlib.sha256(gzip.decompress(base64.b64decode(packed[1]))).hexdigest()
-                == scene["model_sha256"], "viewer embeds a different assembly from the geometry check")
+        require(packed, "missing D2.8 assembly")
+        assembly = gzip.decompress(base64.b64decode(packed[1], validate=True))
+        if manifest.get("atlas_variant") != "M2.5":
+            require(hashlib.sha256(assembly).hexdigest() == scene["model_sha256"],
+                    "viewer embeds a different assembly from the geometry check")
         if "engineering_manifest" in manifest:
-            verify_atlas(root, manifest, paths, scene)
+            verify_atlas(root, manifest, paths, scene, assembly)
     for kind, ids in (("first-fit", first_ids), ("cold-fit-kit", full_ids)):
         name = f"{rev.lower()}-{kind}.zip"
         members = {part: prefix + "print/" + part for part in printed if part[:2] in ids}
@@ -164,11 +238,12 @@ def main():
                 target.parent.mkdir(parents=True, exist_ok=True)
                 target.write_bytes(path.read_bytes())
         receipt = "Pages " + manifest["pages_commit"][:12] if "pages_commit" in manifest else "pinned release receipt"
+        trial = " plus the three M2.5 trial STLs, visible base and trial kit" if manifest.get("atlas_variant") == "M2.5" else ""
         print(f"Verified {manifest['revision']}: {len(manifest['files'])} release files, "
               f"{len(manifest.get('companion_files', {}))} companion assets, "
-              f"{sum(route.endswith('.stl') for route in manifest['files'])} sliced STL files and both kits; "
+              f"{sum(route.endswith('.stl') for route in manifest['files'])} original sliced STLs and both kits{trial}; "
               f"{receipt}; physical fit: {manifest['physical_status']}.")
-    except (OSError, ValueError, KeyError, BadZipFile) as err:
+    except (OSError, ValueError, KeyError, IndexError, struct.error, BadZipFile) as err:
         print(f"Release verification failed: {err}", file=sys.stderr)
         return 1
     return 0

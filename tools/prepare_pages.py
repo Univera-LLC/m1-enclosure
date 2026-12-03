@@ -97,7 +97,12 @@ def stage_comparison(dest, viewer, revision, routes, add_tab=True):
         "data:image/jpeg;base64," + base64.b64encode(photo).decode("ascii"))
     report = f"downloads/{revision.lower()}/fit-validation.json"
     case_size = load(routes[report])["assembled_size_xyz_mm"]
-    catalog["enclosure"] = {"id": "enclosure", "name": revision, "size": case_size,
+    label = revision
+    if "reference/d2.8/m25/geometry.json" in routes:
+        label = revision + " · пробне дно M2,5"
+        report = "reference/d2.8/m25/geometry.json"
+        require(load(routes[report])["size_xyz_mm"] == case_size, "trial dimensions differ from comparison")
+    catalog["enclosure"] = {"id": "enclosure", "name": label, "size": case_size,
                             "basis": "Габарит складання за CAD, з ніжками", "url": "../" + report}
     mac_size = catalog["mac"]["size"]
     case_area, mac_area = case_size[0] * case_size[1], mac_size[0] * mac_size[1]
@@ -118,7 +123,7 @@ def stage_comparison(dest, viewer, revision, routes, add_tab=True):
     bundle = json.loads(subprocess.check_output(["node", str(source / "build.mjs"), str(routes["index.html"]), revision],
                                                 cwd=ROOT, encoding="utf-8"))
     page = Template((source / "page.html").read_text(encoding="utf-8")).substitute(
-        revision=revision, canonical=PAGES + "compare/", rows=''.join(rows), choices=choices,
+        revision=label, canonical=PAGES + "compare/", rows=''.join(rows), choices=choices,
         sources=''.join(sources), case_area=uk_number(case_area / 100), mac_area=uk_number(mac_area / 100),
         depth_delta=uk_number(mac_size[1] - case_size[1]), height_delta=uk_number(case_size[2] - mac_size[2]),
         area_delta=uk_number(100 * (1 - case_area / mac_area), places=1),
@@ -245,7 +250,8 @@ def package(dest):
         with TemporaryDirectory(prefix="enclosure-atlas-") as temp:
             rebuilt = Path(temp) / "site"
             builder = ROOT / "cad/solidcraft-m1/viewer/d28/atlas-page/build.mjs"
-            subprocess.run(["node", str(builder), "--output", str(rebuilt)], cwd=ROOT, check=True)
+            options = ["--m25"] if manifest.get("atlas_variant") == "M2.5" else []
+            subprocess.run(["node", str(builder), *options, "--output", str(rebuilt)], cwd=ROOT, check=True)
             require((rebuilt / "index.html").read_bytes() == routes["index.html"].read_bytes(),
                     "D2.8 atlas sources do not reproduce the published page")
     dest.mkdir(parents=True)
@@ -283,6 +289,9 @@ def package(dest):
                                                             'href="../d2.7/">Архів D2.7'), encoding="utf-8", newline="\n")
     homepage = check_html(dest, "index.html")
     require(download_routes(routes, "D2.8") <= homepage.downloads, "missing active downloads on D2.8 homepage")
+    if manifest.get("atlas_variant") == "M2.5":
+        original = check_html(dest, "d2.8-original.html")
+        require(download_routes(manifest["files"], "D2.8") == original.downloads, "original D2.8 downloads differ")
     for page in ("compare/index.html", "d2.8/index.html", "d2.7/index.html", "d2.6/index.html"):
         check_html(dest, page)
     print(f"Organization Pages ready: {dest}; active D2.8 and D2.7 archive verified.")

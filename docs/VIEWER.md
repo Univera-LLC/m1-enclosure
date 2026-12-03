@@ -2,7 +2,7 @@
 
 [Open the D2.8 atlas](https://univera-llc.github.io/m1-enclosure/) to rotate the case, isolate a part or step through rear-panel removal. [Under the lid](https://univera-llc.github.io/m1-enclosure/?view=inside#stage) shows the clearance for the rerouted power lead. The [rear view](https://univera-llc.github.io/m1-enclosure/?view=rear#stage) lets you zoom in on individual ports. The [screenshot gallery](https://univera-llc.github.io/m1-enclosure/#gallery) and static views work without WebGL. The optional antenna references and separate PCB v1 study are not installed in the D2.8 model.
 
-The [size comparison](https://univera-llc.github.io/m1-enclosure/compare/) places D2.8 beside Apple's enclosure at the same scale. The [D2.7 atlas](https://univera-llc.github.io/m1-enclosure/d2.7/) retains its own model, screenshots, downloads and comparison.
+The [board mount study](https://univera-llc.github.io/m1-enclosure/#mount-trial) opens either trial post up close. The displayed base comes from the updated part 03; the two unmeasured board screws are omitted. The [size comparison](https://univera-llc.github.io/m1-enclosure/compare/) uses that same base and the previous D2.8 outer dimensions. To inspect the previous posts, use the [original D2.8 atlas](https://univera-llc.github.io/m1-enclosure/d2.8-original.html?view=base). The [D2.7 atlas](https://univera-llc.github.io/m1-enclosure/d2.7/) also retains its model and downloads.
 
 ## Check or serve locally
 
