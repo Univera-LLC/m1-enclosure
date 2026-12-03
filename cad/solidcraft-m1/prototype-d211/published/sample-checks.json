@@ -1,0 +1,108 @@
+{
+  "revision": "D2.11",
+  "physical_status": "NOT TESTED",
+  "units": "mm",
+  "sample_mesh_sha256": "551f6abf038ac618076a1cf1a8a5d882b83105c967175fcf3c8950cba7daf467",
+  "source_base_sha256": "8e65de829a8ea359a0e2ababd86dbbb2dc631a4dc18d9a7229673e90f23346b5",
+  "cad_report_sha256": "37509dc56671e98a1047e8bd90501d1a00f927f2a798913c2ba9ce0039349c37",
+  "stl_checks_sha256": "31a0e3b98f2598e352d91c739a95bbc5b7b2eb7c617a6cb387a77ccb8f89d7f2",
+  "crop_registered_mm": [
+    [
+      -57.4,
+      -39.75,
+      5.95
+    ],
+    [
+      53.35,
+      -21.4,
+      13.0
+    ]
+  ],
+  "registered_to_bed_translation_mm": [
+    57.4,
+    39.75,
+    -6.0
+  ],
+  "size_xyz_mm": [
+    110.75,
+    18.35,
+    6.5
+  ],
+  "closed_shells": 1,
+  "registered_crop_symmetric_difference_mm3": 0.0,
+  "bearing_pitch_mm": 99.95,
+  "blind_depth_mm": 4.1,
+  "floor_under_pilot_mm": 2.4,
+  "pilot_nominal_diameter_mm": 3.2,
+  "printed_sections": [
+    {
+      "axis_xy_mm": [
+        -52.0,
+        -34.35
+      ],
+      "bearing_z_mm": 12.5,
+      "pocket_bottom_z_mm": 8.4,
+      "pocket_depth_mm": 4.1,
+      "plastic_under_mm": 2.4,
+      "section_bore_range_mm": [
+        3.2,
+        3.2
+      ],
+      "section_boss_range_mm": [
+        7.0,
+        7.0
+      ],
+      "missing_floor_under_insert_footprint_mm3": 0.0
+    },
+    {
+      "axis_xy_mm": [
+        47.95,
+        -34.35
+      ],
+      "bearing_z_mm": 12.5,
+      "pocket_bottom_z_mm": 8.4,
+      "pocket_depth_mm": 4.1,
+      "plastic_under_mm": 2.4,
+      "section_bore_range_mm": [
+        3.2,
+        3.2
+      ],
+      "section_boss_range_mm": [
+        7.0,
+        7.0
+      ],
+      "missing_floor_under_insert_footprint_mm3": 0.0
+    }
+  ],
+  "slice": {
+    "layers": 32,
+    "first_last_z_mm": [
+      0.2,
+      6.4
+    ],
+    "types": [
+      "Bridge infill",
+      "Custom",
+      "External perimeter",
+      "Internal infill",
+      "Perimeter",
+      "Solid infill",
+      "Top solid infill"
+    ],
+    "seam_position": "nearest",
+    "perimeter_generator": "arachne",
+    "bridge_regions": 2,
+    "warnings": [],
+    "toolpath_sha256": "15f63451e3324b8d73cd1f74d11f67c6f26348f57794457d9198a07070b6b6ee",
+    "input_sha256": "551f6abf038ac618076a1cf1a8a5d882b83105c967175fcf3c8950cba7daf467"
+  },
+  "vendor_ini_sha256": "79992570253bcde938819785e9c5fa7226b88f74188b3efa11c6e2d556a74040",
+  "slicer": "PrusaSlicer-2.9.7 based on Slic3r (with GUI support)",
+  "presets": {
+    "printer": "Creality Ender-3 Pro (0.4 mm nozzle)",
+    "print": "0.20 mm NORMAL (0.4 mm nozzle) @CREALITY",
+    "filament": "Generic PETG @CREALITY"
+  },
+  "upstream_d210_sample_checks_sha256": "79302d10f5ffbf23f8e87f489b8de8757ac13705299276c6aec3c3c4cc428659",
+  "scope": "Identical D2.10 sample, verified against both D2.11 seats and re-sliced. Trial insert and screw fit untested."
+}

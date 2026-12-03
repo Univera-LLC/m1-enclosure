@@ -16,7 +16,7 @@ const engineeringDir=engineering?resolve(root,process.argv[3]):null;
 const posterSite=posters&&process.argv[3]?resolve(root,process.argv[3]):null;
 const candidateDir=engineeringDir||posterSite;
 const candidate=candidateDir?JSON.parse(await readFile(join(candidateDir,'engineering-check.json'),'utf8')):null;
-const archive=['D2.8','D2.9','D2.10'].includes(active.revision);
+const archive=['D2.8','D2.9','D2.10','D2.11'].includes(active.revision);
 const manifest=archive?JSON.parse(await readFile(join(root,'release/d2.7-manifest.json'),'utf8')):active;
 const revision=candidate?.revision||manifest.revision;
 assert(['D2.6','D2.7'].includes(revision));

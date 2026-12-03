@@ -21,13 +21,11 @@ if(mode==='preview'){
       const cdp=await browser.newBrowserCDPSession();
       try{renderer=hardwareRenderer((await cdp.send('SystemInfo.getInfo')).gpu);}finally{await cdp.detach();}
       checks.push(await checkAtlas(browser,url));
-      if(manifest.revision==='D2.10'){
-        const old=JSON.parse(await readFile(new URL('../../../../release/d2.9-manifest.json',import.meta.url),'utf8'));
-        checks.push(await checkAtlas(browser,new URL('d2.9/',url).href,old));
-      }
-      if(['D2.9','D2.10'].includes(manifest.revision)){
-        const old=JSON.parse(await readFile(new URL('../../../../release/d2.8-m25-atlas-manifest.json',import.meta.url),'utf8'));
-        checks.push(await checkAtlas(browser,new URL('d2.8/',url).href,old));
+      const editions=['D2.11','D2.10','D2.9','D2.8'];
+      for(const rev of editions.slice(editions.indexOf(manifest.revision)+1)){
+        const tag=rev.toLowerCase(), suffix=rev==='D2.8'?'m25-atlas-manifest':'manifest';
+        const old=JSON.parse(await readFile(new URL('../../../../release/'+tag+'-'+suffix+'.json',import.meta.url),'utf8'));
+        checks.push(await checkAtlas(browser,new URL(tag+'/',url).href,old));
       }
     }finally{await browser.close();}
     const res=await run(process.execPath,[fileURLToPath(new URL('../d26/browser.mjs',import.meta.url)),new URL('d2.7/',url).href]);

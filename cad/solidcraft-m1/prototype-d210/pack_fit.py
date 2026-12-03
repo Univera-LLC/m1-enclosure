@@ -34,15 +34,15 @@ def write_once(path, data):
             output.write(data)
 
 
-def pack(out, publish=None):
+def pack(out, publish=None, *, revision='D2.10', kit_name=NAME, support=HERE, drawing_fn=None):
     reports = {Path(n).name: out/n for n in REPORTS}
     cad, fit, stls, slices, panel, sample = (json.loads(p.read_bytes()) for p in reports.values())
     cs = sha(out/REPORTS[0])
-    require(all(r['revision'] == 'D2.10' and r['physical_status'] == 'NOT TESTED'
+    require(all(r['revision'] == revision and r['physical_status'] == 'NOT TESTED'
                 for r in (cad,fit,stls,slices,panel,sample)), 'Mixed release evidence')
     require(fit['status'] == 'passed' and fit['candidate_cad_report_sha256'] == cs == stls['cad_report_sha256']
             == slices['cad_report_sha256'] == sample['cad_report_sha256'], 'CAD checks differ')
-    members = {n: HERE/n for n in ('CREDITS.txt','FIT-FIRST.md','THIRD_PARTY.md')}
+    members = {n: support/n for n in ('CREDITS.txt','FIT-FIRST.md','THIRD_PARTY.md')}
     members['LICENSE'] = ROOT/'LICENSE'
     for n in PARTS:
         p = out/'print'/n
@@ -68,21 +68,23 @@ def pack(out, publish=None):
             entry = ZipInfo(n, date_time=(2026,12,3,0,0,0))
             entry.compress_type, entry.create_system, entry.external_attr = ZIP_DEFLATED, 3, 0o100644 << 16
             archive.writestr(entry,p.read_bytes())
-    target = out/NAME
+    target = out/kit_name
     write_once(target,buffer.getvalue())
     with ZipFile(target) as archive:
         require(sorted(archive.namelist()) == sorted(members) and all(archive.read(n)==p.read_bytes() for n,p in members.items()),
                 'Written print kit differs')
     if publish:
-        from draw import drawings
+        if drawing_fn is None:
+            from draw import drawings as drawing_fn
         files = {p.name:p for p in members.values()}
-        native = ('d210-assembly.step','d210-printable.step','d210-workbench.sc')
+        slug = revision.lower().replace('.','')
+        native = tuple(slug+n for n in ('-assembly.step','-printable.step','-workbench.sc'))
         require(set(cad['files_sha256']) == set(native) and all(sha(out/n) == cad['files_sha256'][n] for n in native),
                 'Native files differ from checked CAD')
         require(sha(out/'board-study/mac-board-reference.glb') == cad['owner_board_sha256'], 'Registered board differs')
         files.update({n:out/n for n in native})
-        files.update({NAME:target,'mac-board-reference.glb':out/'board-study/mac-board-reference.glb'})
-        diagrams = drawings(out)
+        files.update({kit_name:target,'mac-board-reference.glb':out/'board-study/mac-board-reference.glb'})
+        diagrams = drawing_fn(out)
         publish.mkdir(parents=True,exist_ok=False)
         for name,p in files.items():
             shutil.copyfile(p,publish/name)

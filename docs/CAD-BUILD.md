@@ -1,15 +1,15 @@
 # Rebuild the CAD and print kits
 
-The default build regenerates [D2.10](../cad/solidcraft-m1/prototype-d210/README.md) from the public baseline files. Install the pinned tools below and the viewer dependencies with `npm ci --prefix cad/solidcraft-m1/viewer`. Use a new directory:
+The default build regenerates [D2.11](../cad/solidcraft-m1/prototype-d211/README.md) from the public D2.10 baseline. Install the pinned tools below and the viewer dependencies with `npm ci --prefix cad/solidcraft-m1/viewer`. Use a new directory:
 
 ```powershell
 ./project.ps1 doctor -Profile cad
-./project.ps1 build -OutputPath build/d210-first
+./project.ps1 build -OutputPath build/d211-first
 ```
 
-The build writes the native workbench, both STEP files, four case STLs, the new two-post sample, fit and slice reports and the cold-fit kit under `cad/`. The [atlas](https://univera-llc.github.io/m1-enclosure/) shows the matching parts and sections. All D2.10 dimensions exclude adhesive feet; the shell underside is at Z=6 mm in the registered D2.8 board frame. No build publishes or sends a print job.
+The build writes the native workbench, both STEP files, four case STLs, the two-post sample from the unchanged base, fit and slice reports and the cold-fit kit under `cad/`. The [atlas](https://univera-llc.github.io/m1-enclosure/) shows the matching parts and sections. All D2.11 dimensions exclude adhesive feet; the shell underside is at Z=6 mm in the registered D2.8 board frame. No build publishes or sends a print job.
 
-The [D2.8 source](../cad/solidcraft-m1/prototype-d28/README.md) and its original evidence remain available. The external STL below is for historical D2.6/D2.7 rebuilds; D2.10 does not need it.
+The [D2.8 source](../cad/solidcraft-m1/prototype-d28/README.md) and its original evidence remain available. The external STL below is for historical D2.6/D2.7 rebuilds; D2.11 does not need it.
 
 ## Install the pinned tools
 
@@ -24,7 +24,7 @@ $env:PRUSA_SLICER = 'C:\Program Files\Prusa3D\PrusaSlicer\prusa-slicer-console.e
 
 [uv.lock](../uv.lock) pins NumPy, SciPy, trimesh and manifold3d for CPython 3.13. The runner checks the CAD CLI, the slicer version and the vendor profile hash. The case uses the Ender‑3 Pro 0.4 mm nozzle and Generic PETG presets; the panel uses 0.10 mm layers. Python optimization (`-O`, `PYTHONOPTIMIZE`) is refused because it suppresses geometry assertions.
 
-If the desktop app has updated, the [SolidCraft 0.44.1 release](https://github.com/tangency-labs/solidcraft/releases/tag/v0.44.1) retains the Windows x64 portable ZIP used for D2.10 (SHA-256 `3e5f659279596a45a23b0f16733a66d1f304618840bdd5caaa1e7d594e1c5fa5`). Extract it separately and point `SOLIDCRAFT_CLI` at its CLI.
+If the desktop app has updated, the [SolidCraft 0.44.1 release](https://github.com/tangency-labs/solidcraft/releases/tag/v0.44.1) retains the Windows x64 portable ZIP used for D2.10 and D2.11 (SHA-256 `3e5f659279596a45a23b0f16733a66d1f304618840bdd5caaa1e7d594e1c5fa5`). Extract it separately and point `SOLIDCRAFT_CLI` at its CLI.
 
 ## Supply the external board reference and build
 

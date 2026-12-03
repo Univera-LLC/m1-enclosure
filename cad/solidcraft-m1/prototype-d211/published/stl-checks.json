@@ -1,0 +1,96 @@
+{
+  "revision": "D2.11",
+  "physical_status": "NOT TESTED",
+  "cad_report_sha256": "37509dc56671e98a1047e8bd90501d1a00f927f2a798913c2ba9ce0039349c37",
+  "native_display_vs_fine_board_bores_symmetric_difference_mm3": 3.49687,
+  "parts": {
+    "01-power-saddle.stl": {
+      "body": "D2_POWER_SADDLE",
+      "crop_desk_mm": null,
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "closed_shells": 1,
+      "size_xyz_mm": [
+        11.2,
+        89.79,
+        17.64
+      ],
+      "volume_mm3": 1962.094,
+      "sha256": "2aac902c20a4958d58ec3808bc3fc36f2c003da600ec8912483489f078784993",
+      "registered_to_bed_translation_mm": [
+        85.65,
+        33.89,
+        -8.4
+      ]
+    },
+    "02-flat-rear-panel.stl": {
+      "body": "D26_PROFILED_IO_PLATE",
+      "crop_desk_mm": null,
+      "rotation_xyz_deg": [
+        -90,
+        0,
+        0
+      ],
+      "closed_shells": 1,
+      "size_xyz_mm": [
+        160.2,
+        26.4,
+        2.6
+      ],
+      "volume_mm3": 8290.404,
+      "sha256": "fcf3835f3d914218be8ebca1145efdd25cb78983f0a9ca3b17d7c28437425a59",
+      "registered_to_bed_translation_mm": [
+        86.1,
+        -8.7,
+        57.36
+      ]
+    },
+    "03-monolithic-base.stl": {
+      "body": "D2_MONO_BASE",
+      "crop_desk_mm": null,
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "closed_shells": 1,
+      "size_xyz_mm": [
+        167.0,
+        109.91,
+        31.5
+      ],
+      "volume_mm3": 71937.317,
+      "sha256": "8e65de829a8ea359a0e2ababd86dbbb2dc631a4dc18d9a7229673e90f23346b5",
+      "registered_to_bed_translation_mm": [
+        89.5,
+        51.5,
+        -6.0
+      ]
+    },
+    "04-vented-lid.stl": {
+      "body": "D2_TOP_COVER",
+      "crop_desk_mm": null,
+      "rotation_xyz_deg": [
+        180,
+        0,
+        0
+      ],
+      "closed_shells": 1,
+      "size_xyz_mm": [
+        167.0,
+        109.91,
+        15.41
+      ],
+      "volume_mm3": 40123.486,
+      "sha256": "ba75af5eed5abfd971b80c0ee03c7a749b8bf7e15a51a1908f956cc92e41b9da",
+      "registered_to_bed_translation_mm": [
+        89.5,
+        58.41,
+        39.9
+      ]
+    }
+  }
+}

@@ -9,7 +9,7 @@ const project=await read('../../../../project.json');
 const active=await read('../../../../'+project.published_manifest);
 
 export async function checkAtlas(browser,base,manifest=active){
-  const lower=manifest.revision==='D2.10', compact=lower||manifest.revision==='D2.9', trial=manifest.atlas_variant==='M2.5';
+  const aligned=manifest.revision==='D2.11', lower=aligned||manifest.revision==='D2.10', compact=lower||manifest.revision==='D2.9', trial=manifest.atlas_variant==='M2.5';
   const records={...manifest.files,...manifest.companion_files};
   if(manifest.revision==='D2.9'){
     const previous=await read('../../../../release/d2.8-m25-atlas-manifest.json');
@@ -18,13 +18,13 @@ export async function checkAtlas(browser,base,manifest=active){
       records[route]=previous.companion_files[route];
     }
   }
-  const evidence=await read((lower?'../d210/evidence/':compact?'../d29/evidence/':trial?'./m25-evidence/':'./atlas-evidence/')+'geometry.json');
+  const evidence=await read((aligned?'../d211/evidence/':lower?'../d210/evidence/':compact?'../d29/evidence/':trial?'./m25-evidence/':'./atlas-evidence/')+'geometry.json');
   if(lower){
     const older=await read('../d29/evidence/geometry.json');
     const baseline=new Map(older.port_fit.ports.map(row=>[row.id,row]));
     assert.equal(baseline.size,8);
     for(const row of evidence.port_fit.ports){
-      const before=baseline.get(row.id), dz=row.id==='PD'?0:-1.5;
+      const before=baseline.get(row.id), dz=row.id==='PD'?(aligned?-1.06:0):-1.5;
       const moved=(a,b)=>{assert.equal(a[0],b[0]);assert(Math.abs(a[1]-b[1]-dz)<.001,row.id);};
       moved(row.axis_xz_mm,before.axis_xz_mm);
       for(const [id,probe] of Object.entries(row.probes))moved(probe.xz_mm,before.probes[id].xz_mm);
@@ -93,6 +93,18 @@ export async function checkAtlas(browser,base,manifest=active){
       assert.equal([hit.layer,hit.group,hit.finish,hit.source].join('__'),p.first_mesh);
       assert(Math.abs(hit.y_mm-p.y_mm)<.018,p.first_mesh);
     }
+    if(aligned){
+      await page.locator('#port-tools [data-port="pd"]').click();await painted();
+      assert.equal((await state()).port,'pd');
+      const center=evidence.trial_fit.pd_alignment.revisions['D2.11'];
+      assert(Math.abs(center.pd_mouth_center_z_mm-center.ethernet_main_center_z_mm)<.006);
+      for(const sheet of ['rear-panel.svg','power-mount.svg']){
+        const href='reference/d2.11/'+sheet;
+        assert(await page.locator('a[href="'+href+'"]').count()>0,href);
+        const response=await page.request.get(new URL(href,base).href);
+        try{assert.equal(sha(await response.body()),records[href].sha256,href);}finally{await response.dispose();}
+      }
+    }
     await page.locator('#port-tools [data-port="tb"]').click();
     assert.equal((await state()).port,'tb');
     await page.locator('#service-tools [data-state="100"]').click();
@@ -135,11 +147,12 @@ export async function checkAtlas(browser,base,manifest=active){
         assert((await state()).visible.includes('pcbscrews'),'old atlas still shows its original CAD');
       }else{
         assert.equal(await page.locator('#compact-fit').count(),1);
-        assert.equal(await page.locator('a[href="'+(lower?'d2.9/':'d2.8/')+'"]').count()>0,true,'archive is reachable');
+        assert.equal(await page.locator('a[href="'+(aligned?'d2.10/':lower?'d2.9/':'d2.8/')+'"]').count()>0,true,'archive is reachable');
       }
     }
     // The embedded screenshots must still provide the selected views when WebGL is unavailable.
-    await page.goto(new URL('?render=static&view=rear&port=tb#stage',base).href);
+    const staticPort=aligned?'pd':'tb';
+    await page.goto(new URL('?render=static&view=rear&port='+staticPort+'#stage',base).href);
     await page.locator('html[data-render="static"]').waitFor();
     const poster=async key=>{
       await page.locator('#poster').evaluate(el=>el.decode());
@@ -147,7 +160,7 @@ export async function checkAtlas(browser,base,manifest=active){
       assert(loaded&&width>300);
       assert.equal(src,await page.evaluate(key=>JSON.parse(document.querySelector('#posters').textContent)[key],key));
     };
-    await poster('rear-tb');
+    await poster('rear-'+staticPort);
     await page.locator('#service-tools [data-state="100"]').click();await poster('rear-open');
     await page.goto(new URL(manifest.revision.toLowerCase()+'/?view=open#stage',base).href);await ready();
     assert.equal(new URL(page.url()).pathname,new URL(base).pathname);assert.equal((await state()).view,'inside');

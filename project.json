@@ -1,7 +1,7 @@
 {
-  "revision": "D2.10",
-  "cad": "cad/solidcraft-m1/prototype-d210",
+  "revision": "D2.11",
+  "cad": "cad/solidcraft-m1/prototype-d211",
   "viewer": "cad/solidcraft-m1/viewer/d28",
-  "first_fit": "cad/solidcraft-m1/prototype-d210/published/d210-lower-cold-fit.zip",
-  "published_manifest": "release/d2.10-manifest.json"
+  "first_fit": "cad/solidcraft-m1/prototype-d211/published/d211-pd-cold-fit.zip",
+  "published_manifest": "release/d2.11-manifest.json"
 }

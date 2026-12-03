@@ -28,7 +28,7 @@ jobs:
       - name: Prepare the organization site
         run: python tools/prepare_pages.py --output build/pages-artifact/m1-enclosure
       - name: Verify recorded hardware GPU tests against every staged route
-        run: node tools/pages_gpu_check.mjs verify build/pages-artifact/m1-enclosure release/d2.10-gpu-check.json
+        run: node tools/pages_gpu_check.mjs verify build/pages-artifact/m1-enclosure release/d2.11-gpu-check.json
       - name: Install Chromium on the configured hardware GPU runner
         if: vars.ENCLOSURE_HOSTED_GPU_RUNNER != ''
         working-directory: cad/solidcraft-m1/viewer

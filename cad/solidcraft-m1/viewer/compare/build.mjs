@@ -20,7 +20,7 @@ function enclosureGlb(atlas,revision) {
   const assembly=JSON.parse(glb.subarray(20,20+jsonBytes));
   const bin=glb.subarray(28+jsonBytes);
   const parts=new Set(['chassis','lid','panel','feet','lidscrews']);
-  if(['D2.9','D2.10'].includes(revision))parts.delete('feet');
+  if(['D2.9','D2.10','D2.11'].includes(revision))parts.delete('feet');
   else if(revision!=='D2.8')parts.add('blank');
   const chunks=[], accessors=[], bufferViews=[], nodes=[], meshes=[];
   let size=0;
@@ -58,7 +58,7 @@ function enclosureGlb(atlas,revision) {
   return pack(Buffer.concat([header,padded,binHeader,...chunks]));
 }
 
-const compact=['D2.9','D2.10'].includes(process.argv[3]);
+const compact=['D2.9','D2.10','D2.11'].includes(process.argv[3]);
 const [atlas,mac,bundle]=await Promise.all([
   readFile(process.argv[2],'utf8'),
   readFile(new URL('./assets/mac-mini-datsketch.glb',import.meta.url)),

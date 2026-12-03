@@ -1,5 +1,7 @@
 # Sources and rights
 
+**D2.11 aligned power input.** The [D2.11 credits](cad/solidcraft-m1/prototype-d211/CREDITS.txt) and [independent terms](cad/solidcraft-m1/prototype-d211/THIRD_PARTY.md) accompany the updated power saddle, rear panel and lid. The Mac and accessory references, insert samples and comparison imagery retain their original sources.
+
 **D2.10 lower enclosure.** The [credits](cad/solidcraft-m1/prototype-d210/CREDITS.txt) and [separate source terms](cad/solidcraft-m1/prototype-d210/THIRD_PARTY.md) accompany this kit. The Mac reference is translated from D2.9. The two-post sample is cut from the D2.10 base; the insert diameter gauge is unchanged from D2.8. Board, antenna, PCB and comparison sources retain the terms below.
 
 **D2.9 compact trial.** The [release credits](cad/solidcraft-m1/prototype-d29/CREDITS.txt), project license and independent notices accompany the cold-fit kit. The displayed enclosure uses the four D2.9 case meshes. Its board, heatsink, antenna references, separate PCB study, original Mac comparison model and A4 image retain the source attributions and terms below. The M2.5 gauge and two-post sample are unchanged from D2.8.

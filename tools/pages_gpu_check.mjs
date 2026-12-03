@@ -41,7 +41,8 @@ function checkResult(result){
   assert(isHardwareRenderer(result.renderer),'a physical GPU is required');
   assert.equal(result.d27_archive,'passed');
   assert.deepEqual(result.checks.map(x=>[x.revision,x.shell_mm,x.downloads]),
-    [...(revision==='D2.10'?[['D2.10',[167,109.91,33.9],11]]:[]),['D2.9',[167,109.91,35.4],11],['D2.8',[170,111.91,39],19]]);
+    [['D2.11',[167,109.91,33.9],11],['D2.10',[167,109.91,33.9],11],
+     ['D2.9',[167,109.91,35.4],11],['D2.8',[170,111.91,39],19]].slice(['D2.11','D2.10','D2.9','D2.8'].indexOf(revision)));
   for(const x of result.checks)assert(x.views===8&&x.port_probes===16&&x.mobile&&x.static_gallery&&x.service_motion);
 }
 if(mode==='verify'){

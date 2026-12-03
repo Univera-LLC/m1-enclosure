@@ -24,7 +24,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def primary(original, replacements, lower_board=()):
+def primary(original, replacements, lower_board=(), illustrated_offsets=None):
     """Reuse unaltered glTF attributes verbatim. New surfaces use print facets in native millimetres."""
     old, raw = m25.chunks(original)
     data = bytearray()
@@ -59,13 +59,16 @@ def primary(original, replacements, lower_board=()):
         mesh = old['meshes'][node['mesh']]
         p, = mesh['primitives']
         assert set(p) == {'attributes','indices','mode'} and p['mode'] == 4
-        if name in lower_board:
+        if name in lower_board or name in (illustrated_offsets or {}):
             # The registration changes only the position datum, not surface shading or topology.
             idx=p['attributes']['POSITION']
             a=old['accessors'][idx]; v=old['bufferViews'][a['bufferView']]
             assert a['componentType']==5126 and a['type']=='VEC3' and not v.get('byteStride')
             xyz=np.frombuffer(raw,dtype='<f4',count=3*a['count'],offset=v.get('byteOffset',0)+a.get('byteOffset',0)).reshape(-1,3).copy()
-            xyz[:,1]-=.0015
+            if name in lower_board:
+                xyz[:,1]-=.0015
+            else:
+                xyz+=np.asarray(illustrated_offsets[name])[[0,2,1]]*[.001,.001,-.001]
             p={**p,'attributes':{k:add(xyz) if k=='POSITION' else copy(i) for k,i in p['attributes'].items()},'indices':copy(p['indices'])}
         elif name in replacements:
             source = replacements[name]
@@ -136,7 +139,7 @@ def build(candidate, dest, profile=None):
     assert digest(original)==baseline['assembly_sha256'] and digest(historic)==baseline['reference_sha256']
     cad_hash = digest((candidate/'cad-validation.json').read_bytes())
     assert prints['cad_report_sha256']==fit['candidate_cad_report_sha256']==cad_hash
-    revision = 'D2.10' if profile else 'D2.9'
+    revision = getattr(profile,'revision','D2.10' if profile else 'D2.9')
     assert fit['status']=='passed' and prints['revision']==revision and fit['physical_status']=='NOT TESTED'
     old = readback(original)
     by_body = {n.split('__')[-1]: n for n in old}
@@ -172,7 +175,8 @@ def build(candidate, dest, profile=None):
         for n,m in board.items():
             assert np.allclose(m.triangles,old[n].triangles+[0,0,-1.50],rtol=0,atol=.00002),n
         replacements.update(board)
-    raw = primary(original,replacements,board if profile else ())
+    offsets=profile.power_meshes(old,native,by_body,replacements,cad,fit) if hasattr(profile,'power_meshes') else None
+    raw = primary(original,replacements,board if profile else (),offsets)
     new = readback(raw)
     assert set(old)-set(new)=={n for n in old if '__feet__' in n}
     deltas = {}

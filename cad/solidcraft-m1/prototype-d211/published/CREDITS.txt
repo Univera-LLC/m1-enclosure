@@ -1,0 +1,16 @@
+Mac mini M1 enclosure D2.11 · Enclosure Lab / Univera LLC
+
+The enclosure, PD + Mini-560 saddle and fit samples are project designs.
+D2.11 moves the independent power assembly down 1.06 mm relative to D2.10.
+The panel and lid retainers follow the real socket; the base, board seats
+and existing insert samples retain their previous designs. No hardware
+fit, cooling, electrical or RF test has been performed.
+
+Mac board, heatsink, ports and historic antenna reference geometry: Quinn
+Nelson / SnazzyLabs, “Shrink the M1 Mac mini!”, Printables model 139893,
+CC BY-NC (version unspecified). The registered Mac reference is unchanged from D2.10. Independent terms and links are in THIRD_PARTY.md.
+The two sizes of brass M2.5 inserts were documented by 3DParts. The pilot
+diameter is a fit trial, not a manufacturer's drilling specification.
+CMTPD and Mini-560 power components are represented by design envelopes.
+Separate PCB v1 study: Yulii Maievskyi. Web viewer: Three.js (MIT).
+See LICENSE and THIRD_PARTY.md alongside the kit.

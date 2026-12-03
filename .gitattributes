@@ -15,6 +15,7 @@ release/d2.8-atlas-site/index.html -diff
 release/d2.8-m25-atlas-site/index.html -diff
 release/d2.9-atlas-site/index.html -diff
 release/d2.10-atlas-site/index.html -diff
+release/d2.11-atlas-site/index.html -diff
 release/** -text
 *.stl binary
 *.glb binary

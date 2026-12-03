@@ -1,0 +1,42 @@
+{
+  "revision": "D2.11",
+  "input_stl_sha256": "fcf3835f3d914218be8ebca1145efdd25cb78983f0a9ca3b17d7c28437425a59",
+  "gcode_sha256": "96c3ee51342869a25f7a0429089ff7bd9fbd9be9eb780df01055640108d0e329",
+  "distinct_connector_openings_first_four_layers": 8,
+  "registered_centers_xz_mm": {
+    "A1": [
+      49.9,
+      20.5
+    ],
+    "A2": [
+      32.7,
+      20.5
+    ],
+    "HDMI": [
+      -1.525,
+      20.6
+    ],
+    "TB1": [
+      -19.05,
+      20.5
+    ],
+    "TB2": [
+      -33.7,
+      20.5
+    ],
+    "RJ": [
+      -64.65,
+      21.5
+    ],
+    "audio": [
+      41.3,
+      30.6
+    ],
+    "PD": [
+      -79.925,
+      21.14
+    ]
+  },
+  "layers_with_all_eight_centres_open": 26,
+  "physical_status": "NOT TESTED"
+}

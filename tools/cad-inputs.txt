@@ -1,4 +1,6 @@
 # D2.6 build inputs, relative to cad/solidcraft-m1. One file per line.
+# D2.11 reuses the D2.10 feature construction and frozen D2.10 release. Its
+# checker and drawings use released D2.9/10 geometry plus the D2.11 exports.
 # D2.10 builds separately: prototype-d210/build_d210.py reuses the D2.9 builder
 # and checks the frozen D2.9 receipt. check_fit.py, sample.py and pack_fit.py
 # use that output, the historical M2.5 gauge, FIT-FIRST.md, CREDITS.txt and

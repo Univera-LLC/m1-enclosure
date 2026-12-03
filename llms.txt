@@ -6,7 +6,8 @@
 
 - [Project overview and first print](README.md)
 - [Revision selector](project.json): JSON with the active CAD, viewer, first-fit archive and published manifest paths. Resolve these paths from the repository root.
-- [Current D2.10 atlas and release receipt](release/d2.10-manifest.json): 167 × 109.91 × 33.90 mm without feet; lowered Mac mounts and ports, fixed USB-C PD input, matched case and two-post sample.
+- [Current D2.11 atlas and release receipt](release/d2.11-manifest.json): PD socket −1.06 mm, centered beside the Ethernet main opening; matched saddle, panel and lid. The 33.90 mm bare case and Mac registration are unchanged.
+- [Archived D2.10 atlas and release receipt](release/d2.10-manifest.json): 167 × 109.91 × 33.90 mm without feet; lowered Mac mounts and ports, fixed USB-C PD input, matched case and two-post sample.
 - [Archived D2.9 atlas and release receipt](release/d2.9-manifest.json): 167 × 109.91 × 35.4 mm without feet; four case pieces, STEP and native CAD, fit reports and the interactive comparison.
 - [Archived D2.8 M2.5 atlas receipt](release/d2.8-m25-atlas-manifest.json): hashes for the displayed trial, three trial print files, trial kit and original D2.8 downloads. The [previous D2.8 atlas](release/d2.8-atlas-manifest.json), [original engineering release](release/d2.8-manifest.json), [D2.7](release/d2.7-manifest.json) and [D2.6](release/d2.6-manifest.json) receipts remain available.
 - [Project license](LICENSE): conditions for noncommercial use of independently authored material.
@@ -14,6 +15,7 @@
 
 ## Working with this repository
 
+- [D2.11 fit procedure](cad/solidcraft-m1/prototype-d211/FIT-FIRST.md): check the two power seats, lid retainers, USB-C plug and neighboring Ethernet with no power applied.
 - [D2.10 fit procedure](cad/solidcraft-m1/prototype-d210/FIT-FIRST.md): test the short inserts and original screws in the new sample, then check the lowered board and panel with power disconnected.
 - [D2.9 fit procedure](cad/solidcraft-m1/prototype-d29/FIT-FIRST.md): check the narrow power-side post, replacement power lead, M2.5 seats and roof on the unpowered hardware.
 - [D2.8 cold-fit procedure](cad/solidcraft-m1/prototype-d28/FIT-FIRST.md): check the carrier, board, ports, new wiring route and clearance with the lid fitted. The [D2.7 first-fit guide](docs/guides/first-fit.md) documents the previous prototype.

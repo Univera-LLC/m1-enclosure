@@ -35,6 +35,14 @@ try{
     assert.equal(geometry.mount_trial.dimensions.bearing_z,12.5);
     assert.equal(geometry.port_fit.ports.find(p=>p.id==='PD').axis_xz_mm[1],22.2);
   }
+  if(revision==='D2.11'){
+    const pd=geometry.port_fit.ports.find(p=>p.id==='PD'),row=geometry.trial_fit.pd_alignment.revisions[revision];
+    assert.deepEqual(geometry.size_xyz_mm,[167,109.91,33.9]);
+    assert.equal(pd.opening_center_xz_mm[1],21.04);
+    assert.equal(pd.axis_xz_mm[1],21.14);
+    assert.equal(row.ethernet_main_center_z_mm,pd.opening_center_xz_mm[1]);
+    assert.equal(geometry.service.power_datum_offsets_xyz_mm.socket[2],-1.06);
+  }
   await mkdir(resolve(output));await mkdir(join(output,'posters'));
   async function capture(id){
     await paint();

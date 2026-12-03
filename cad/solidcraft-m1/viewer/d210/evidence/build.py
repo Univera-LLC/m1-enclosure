@@ -64,7 +64,7 @@ def check_panel(ports,rear,panel_top,roof_hit):
     assert abs(ports['minimum_web_mm']-4.08)<.01
 
 
-def describe(report,fit,base,new):
+def describe(report,fit,base,new,expected_seated_pd_gap=1.0607):
     report.update(revision='D2.10',edition='lower cold-fit')
     m=report['mount_trial']
     m['dimensions'].update(bearing_z=12.50,pocket_bottom_z=8.40,blind_depth_mm=4.10,floor_under_pocket_mm=2.40)
@@ -85,7 +85,7 @@ def describe(report,fit,base,new):
     report['service']['scope']=report['service']['scope'].replace('D2.9','D2.10')
     report['sources']['note']='Four printed parts use registered D2.10 STL facets. Lid screws use D2.10 CAD. All 59 Mac meshes follow the board down 1.50 mm. The PD input, carrier and 17 module illustrations retain their position. Optional antenna 13 follows the board for comparison; its tab already overlaps the source board. Antennas 11 and 14 retain their shell reference positions. See CREDITS.txt and THIRD_PARTY.md.'
     assert report['size_xyz_mm']==[167,109.91,33.9] and fit['fin_to_roof_mm']==[2.1,2.1]
-    assert abs(fit['power_side_installation']['seated_PD_to_post_mm']-1.0607)<.006
+    assert abs(fit['power_side_installation']['seated_PD_to_post_mm']-expected_seated_pd_gap)<.006
     assert report['trial_fit']['digital_air_corridor_count']==21
 
 

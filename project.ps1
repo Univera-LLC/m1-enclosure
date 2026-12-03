@@ -58,13 +58,14 @@ try {
         Write-Output 'For browser or native CAD prerequisites: ./project.ps1 doctor -Profile viewer or -Profile cad.'
     } elseif ($Task -eq 'build' -or ($Task -eq 'doctor' -and $ToolProfile -eq 'cad')) {
         $uv = Find-Tool @('uv') 'Install uv and follow docs/CAD-BUILD.md for the native build.'
-        if ($project.revision -eq 'D2.10') {
-            if ($InputsPath -or $Assembly) { throw 'D2.10 uses the public D2.9 references.' }
+        if ($project.revision -in @('D2.10','D2.11')) {
+            if ($InputsPath -or $Assembly) { throw 'This revision uses the frozen public CAD references.' }
+            $builder = if ($project.revision -eq 'D2.11') { 'build_d211.py' } else { 'build_d210.py' }
             if ($Task -eq 'doctor') {
                 & $uv run --locked python -c "import sys; sys.path.insert(0,'tools'); import cad_build; print(cad_build.toolchain()[2])"
             } else {
                 $generated = Join-Path $runPath 'cad'
-                & $uv run --locked python "$($project.cad)/build_d210.py" --output $generated
+                & $uv run --locked python "$($project.cad)/$builder" --output $generated
                 if ($LASTEXITCODE) { exit $LASTEXITCODE }
                 foreach ($stage in @('check_fit.py','sample.py','pack_fit.py')) {
                     & $uv run --locked python "$($project.cad)/$stage" $generated
@@ -153,7 +154,7 @@ try {
             Write-Output 'Run ./project.ps1 check to exercise the installed browser.'
         } else {
             $command = if ($Task -eq 'check') { 'check' } else { 'preview' }
-            if ($project.revision -in @('D2.8','D2.9','D2.10')) {
+            if ($project.revision -in @('D2.8','D2.9','D2.10','D2.11')) {
                 $node = Get-ViewerNode
                 & $node "$($project.viewer)/site.mjs" $command
             } else {

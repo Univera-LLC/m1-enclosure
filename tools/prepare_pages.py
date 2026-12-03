@@ -97,7 +97,7 @@ def stage_comparison(dest, viewer, revision, routes, add_tab=True):
     next(item for item in catalog["objects"] if item["id"] == "portrait")["photo"] = (
         "data:image/jpeg;base64," + base64.b64encode(photo).decode("ascii"))
     report = f"downloads/{revision.lower()}/fit-validation.json"
-    compact = revision in {"D2.9", "D2.10"}
+    compact = revision in {"D2.9", "D2.10", "D2.11"}
     case_size = load(routes[report])["bare_shell_size_xyz_mm" if compact else "assembled_size_xyz_mm"]
     label = revision
     if not compact and "reference/d2.8/m25/geometry.json" in routes:
@@ -349,13 +349,13 @@ def redirect(page, target, title):
                     f'{escape(title)} ↗</a></html>', encoding="utf-8", newline="\n")
 
 
-def archive_compact(dest):
-    """Keep D2.9's exact HTML and comparison with working relative URLs, without duplicating all older trees."""
-    archive = dest / "d2.9"
-    # package_d29 built this page as the former permanent-URL redirect.
+def archive_compact(dest, revision):
+    """Keep the exact historical HTML and comparison with their relative links."""
+    tag = revision.lower()
+    archive = dest / tag
     shutil.copyfile(dest / "index.html", archive / "index.html")
     (dest / "compare").rename(archive / "compare")
-    _, pinned = verify(ROOT, "release/d2.9-manifest.json")
+    _, pinned = verify(ROOT, f"release/{tag}-manifest.json")
     local = {p for p in pinned if p != "index.html"}
     for page in ("index.html", "compare/index.html"):
         links = Links()
@@ -371,7 +371,7 @@ def archive_compact(dest):
                 if url.path.endswith("/"):
                     rel += "/index.html"
                 require(inside(dest, rel).is_file(), f"unknown archived page: {rel}")
-                target = posixpath.relpath(rel, posixpath.dirname("d2.9/"+rel))
+                target = posixpath.relpath(rel, posixpath.dirname(tag+"/"+rel))
                 redirect(inside(archive, rel), target, "Архів Enclosure Lab")
             else:
                 local.add(rel)
@@ -379,7 +379,33 @@ def archive_compact(dest):
         source, target = inside(dest, rel), inside(archive, rel)
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
-    redirect(archive / "d2.9/index.html", "../", "D2.9")
+    redirect(archive / tag / "index.html", "../", revision)
+
+
+def install_compact(dest, revision, previous):
+    tag = revision.lower()
+    manifest, routes = verify(ROOT, f"release/{tag}-manifest.json")
+    require(manifest['revision'] == revision, "active receipt differs from project revision")
+    viewer = ROOT / "cad/solidcraft-m1/viewer/d28"
+    with TemporaryDirectory(prefix="lower-atlas-") as tmp:
+        rebuilt = Path(tmp) / "atlas"
+        subprocess.run(["node", str(viewer / "atlas-page/build.mjs"), "--"+tag.replace(".",""), "--output", str(rebuilt)],
+                       cwd=ROOT, check=True)
+        require((rebuilt / "index.html").read_bytes() == routes["index.html"].read_bytes(),
+                f"{revision} atlas sources differ from release")
+    archive_compact(dest, previous)
+    for route, source in routes.items():
+        target = inside(dest, route)
+        require(route == "index.html" or not target.exists(), f"{revision} archive collision: {route}")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+    stage_comparison(dest, viewer, revision, routes, add_tab=False)
+    redirect(dest / tag / "index.html", "../", revision+" · Enclosure Lab")
+    home = check_html(dest, "index.html")
+    require(download_routes(routes, revision) <= home.downloads, f"missing {revision} downloads")
+    for page in ("compare/index.html", tag+"/index.html", previous.lower()+"/index.html", previous.lower()+"/compare/index.html"):
+        check_html(dest, page)
+    print(f"Organization Pages ready: {dest}; {revision}, same-scale comparison and {previous} archive verified.")
 
 
 def package(dest):
@@ -388,31 +414,12 @@ def package(dest):
         return package_d28(dest)
     if revision == "D2.9":
         return package_d29(dest)
-    if revision != "D2.10":
+    if revision not in {"D2.10","D2.11"}:
         return package_legacy(dest)
-    manifest, routes = verify(ROOT)
-    require(manifest['revision'] == revision, "active receipt differs from project revision")
-    viewer = ROOT / "cad/solidcraft-m1/viewer/d28"
-    with TemporaryDirectory(prefix="lower-atlas-") as tmp:
-        rebuilt = Path(tmp) / "atlas"
-        subprocess.run(["node", str(viewer / "atlas-page/build.mjs"), "--d210", "--output", str(rebuilt)],
-                       cwd=ROOT, check=True)
-        require((rebuilt / "index.html").read_bytes() == routes["index.html"].read_bytes(),
-                "D2.10 atlas sources differ from release")
     package_d29(dest, "release/d2.9-manifest.json")
-    archive_compact(dest)
-    for route, source in routes.items():
-        target = inside(dest, route)
-        require(route == "index.html" or not target.exists(), f"D2.10 archive collision: {route}")
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(source, target)
-    stage_comparison(dest, viewer, revision, routes, add_tab=False)
-    redirect(dest / "d2.10/index.html", "../", "D2.10 · Enclosure Lab")
-    home = check_html(dest, "index.html")
-    require(download_routes(routes, revision) <= home.downloads, "missing D2.10 downloads")
-    for page in ("compare/index.html", "d2.10/index.html", "d2.9/index.html", "d2.9/compare/index.html", "d2.8/index.html"):
-        check_html(dest, page)
-    print(f"Organization Pages ready: {dest}; D2.10, same-scale comparison and archives verified.")
+    install_compact(dest, "D2.10", "D2.9")
+    if revision == "D2.11":
+        install_compact(dest, revision, "D2.10")
 
 
 if __name__ == "__main__":
