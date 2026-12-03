@@ -6,14 +6,14 @@ if(location.protocol==='file:')for(const a of document.querySelectorAll('footer 
 document.querySelector('.jump-rear').href='?view=rear#stage';
 const posters=JSON.parse($('posters').textContent), state={};let api=null,pendingPose=null,failed=false;
 const num=n=>String(n).padStart(2,'0'),icon=n=>'<svg aria-hidden="true"><use href="#i-'+n+'"/></svg>';
-const base=(key)=>({view:key,selected:null,solo:false,labels:true,spread:key==='power'?(__FDM_REVISION__==='D2.9'?40:28):0,gauges:false,mounts:__FDM_REVISION__==='D2.9'&&key==='power',rf:false,side:'top',port:'all'});
+const base=(key)=>({view:key,selected:null,solo:false,labels:true,spread:key==='power'?(__COMPACT_POWER__?40:28):0,gauges:false,mounts:__COMPACT_POWER__&&key==='power',rf:false,side:'top',port:'all'});
 const aliases={assembled:'overview',open:'inside'};
 function readLocation(){
   const p=new URLSearchParams(location.search),requested=p.get('view'),key=Object.hasOwn(views,requested)?requested:Object.hasOwn(aliases,requested)?aliases[requested]:'overview';
   Object.assign(state,base(key));
   if(!['board','base','bottom'].includes(key)&&p.has('spread')&&/^\d{1,3}$/.test(p.get('spread')))state.spread=Math.min(100,Number(p.get('spread')));
   state.labels=p.get('labels')!=='0';state.gauges=key==='power'&&p.get('gauges')==='1';
-  state.mounts=key==='power'&&(__FDM_REVISION__==='D2.9'?p.get('mounts')!=='0':p.get('mounts')==='1');
+  state.mounts=key==='power'&&(__COMPACT_POWER__?p.get('mounts')!=='0':p.get('mounts')==='1');
   state.rf=!failed&&key==='inside'&&p.get('rf')==='1';if(state.rf)state.spread=0;state.side=key==='board'&&p.get('side')==='back'?'back':'top';
   state.port=key==='rear'&&state.spread===0&&Object.hasOwn(portViews,p.get('port'))?p.get('port'):'all';
   const part=p.get('part');
@@ -37,7 +37,7 @@ function address(share=false) {
   if(state.selected)p.set('part',state.selected);if(state.solo)p.set('solo','1');
   if(state.spread!==base(state.view).spread)p.set('spread',state.spread);
   if(!state.labels)p.set('labels','0');if(state.gauges)p.set('gauges','1');if(state.mounts)p.set('mounts','1');
-  if(__FDM_REVISION__==='D2.9'&&state.view==='power'&&!state.mounts)p.set('mounts','0');
+  if(__COMPACT_POWER__&&state.view==='power'&&!state.mounts)p.set('mounts','0');
   if(state.rf)p.set('rf','1');if((state.view==='board'||state.view==='rear'&&state.solo&&state.selected==='panel')&&state.side==='back')p.set('side','back');
   const pose=api?api.pose():pendingPose;if(pose)p.set('cam',pose);return url;
 }

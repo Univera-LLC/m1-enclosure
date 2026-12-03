@@ -19,7 +19,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def check_meshes(raw, scene, paths, stls):
+def check_meshes(raw, scene, paths, stls, download=DOWNLOAD):
     """Read every displayed case facet back into its STL print-bed frame."""
     require(raw[:4] == b"glTF" and struct.unpack_from("<II", raw, 4) == (2, len(raw)), "invalid atlas assembly")
     n = struct.unpack_from("<I", raw, 12)[0]
@@ -28,7 +28,7 @@ def check_meshes(raw, scene, paths, stls):
     lookup = {node["name"]: node for node in nodes}
     require(len(lookup) == len(nodes) == scene["mount_trial"]["mesh_count"] == 92
             and set(doc["scenes"][doc["scene"]]["nodes"]) == set(range(len(nodes)))
-            and not any("__feet__" in name or "__pcbscrews__" in name for name in lookup), "wrong D2.9 scene nodes")
+            and not any("__feet__" in name or "__pcbscrews__" in name for name in lookup), "wrong compact atlas scene nodes")
 
     def data(index, kind, shape, fmt):
         a = doc["accessors"][index]
@@ -47,7 +47,7 @@ def check_meshes(raw, scene, paths, stls):
         prim, = doc["meshes"][node["mesh"]]["primitives"]
         points = data(prim["attributes"]["POSITION"], 5126, "VEC3", "<3f")
         indices = data(prim["indices"], 5125, "SCALAR", "<I")
-        mesh = paths[DOWNLOAD + name].read_bytes()
+        mesh = paths[download + name].read_bytes()
         facets = struct.unpack_from("<I", mesh, 80)[0]
         require(shown["sha256"] == row["sha256"] and shown["triangle_count"] == facets and facets*3 == len(indices)
                 and len(mesh) == 84 + facets*50 and prim["mode"] == 4, f"atlas part topology differs: {name}")
@@ -118,19 +118,23 @@ def verify_compact(manifest, paths, previous):
         for n, signature in expected.items():
             require(digest(kit.read(n)) == signature, f"D2.9 kit member differs: {n}")
 
+    check_compact_atlas(scene, capture, paths, stls, sha, DOWNLOAD, REF, "d29-overview.webp", "compact cold-fit")
+
+
+def check_compact_atlas(scene, capture, paths, stls, sha, download, ref, cover, edition):
     page = paths["index.html"].read_bytes()
     def embedded(name):
         return gzip.decompress(base64.b64decode(atlas_slot(page, name, b"application/octet-stream"), validate=True))
     assembly = embedded(b"model-bytes")
     require(scene["assembly_sha256"] == capture["assembly_sha256"] == digest(assembly)
             and scene["reference_sha256"] == capture["reference_sha256"] == digest(embedded(b"atlas-reference-bytes"))
-            and capture["geometry_sha256"] == sha(REF + "geometry.json") and capture["base_sha256"] == scene["base_sha256"]
-            and capture["edition"] == scene["edition"] == "compact cold-fit", "atlas evidence refers to different geometry")
-    check_meshes(assembly, scene, paths, stls)
+            and capture["geometry_sha256"] == sha(ref + "geometry.json") and capture["base_sha256"] == scene["base_sha256"]
+            and capture["edition"] == scene["edition"] == edition, "atlas evidence refers to different geometry")
+    check_meshes(assembly, scene, paths, stls, download)
     images = json.loads(atlas_slot(page, b"posters", b"application/json"))
     require(set(images) == set(capture["posters"]) == POSTERS and len(set(capture["posters"].values())) == len(POSTERS)
-            and bool(capture["gpu_renderer"]) and sha("d29-overview.webp") == capture["posters"]["overview"], "wrong atlas poster set")
+            and bool(capture["gpu_renderer"]) and sha(cover) == capture["posters"]["overview"], "wrong atlas poster set")
     for key, image in images.items():
         mimetype, _, data = image.partition(",")
         require(mimetype == "data:image/webp;base64" and digest(base64.b64decode(data, validate=True)) == capture["posters"][key],
-                f"wrong screenshot for D2.9: {key}")
+                f"wrong atlas screenshot: {key}")

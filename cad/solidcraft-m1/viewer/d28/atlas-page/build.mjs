@@ -14,17 +14,19 @@ import {printFace, antennaStudy} from './illustrations.mjs';
 import {trialPage} from './m25.mjs';
 import {compactAtlasPlugin} from '../../d29/atlas-plugin.mjs';
 import {compactStudy} from '../../d29/compact-study.mjs';
+import {lowerAtlasPlugin} from '../../d210/atlas-plugin.mjs';
+import {lowerStudy} from '../../d210/lower-study.mjs';
 
-const {values: args} = parseArgs({options:{output:{type:'string'},draft:{type:'boolean'},m25:{type:'boolean'},d29:{type:'boolean'},evidence:{type:'string'},posters:{type:'string'}}});
-assert(args.output&&!(args.m25&&args.d29),'Usage: node build.mjs --output NEW_DIR [--m25 | --d29] [--draft] [--evidence EVIDENCE_DIR] [--posters POSTER_DIR]');
+const {values: args} = parseArgs({options:{output:{type:'string'},draft:{type:'boolean'},m25:{type:'boolean'},d29:{type:'boolean'},d210:{type:'boolean'},kit:{type:'string'},evidence:{type:'string'},posters:{type:'string'}}});
+assert(args.output&&[args.m25,args.d29,args.d210].filter(Boolean).length<=1,'Usage: node build.mjs --output NEW_DIR [--m25 | --d29 | --d210] [--draft] [--evidence EVIDENCE_DIR] [--posters POSTER_DIR] [--kit KIT_DIR]');
 const here = dirname(fileURLToPath(import.meta.url)), viewer = resolve(here,'../..'), cad = dirname(viewer), root = resolve(cad,'../..');
-const compact=Boolean(args.d29),trial=Boolean(args.m25), out = resolve(args.output), evidenceDir = resolve(args.evidence || join(here,compact?'../../d29/evidence':trial?'../m25-evidence':'../atlas-evidence'));
+const lower=Boolean(args.d210),compact=Boolean(args.d29||lower),trial=Boolean(args.m25), out = resolve(args.output), evidenceDir = resolve(args.evidence || join(here,lower?'../../d210/evidence':compact?'../../d29/evidence':trial?'../m25-evidence':'../atlas-evidence'));
 const json = async path => JSON.parse(await readFile(path,'utf8'));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const mm = n => new Intl.NumberFormat('uk-UA',{maximumFractionDigits:2}).format(n);
 const L = n => new Intl.NumberFormat('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
 const escapeScript = s => s.replace(/<\/script/gi,'<\\/script');
-const revision = compact?'D2.9':'D2.8', dir = 'downloads/'+revision.toLowerCase()+'/', kit=join(cad,'prototype-d29/published');
+const revision = lower?'D2.10':compact?'D2.9':'D2.8', dir = 'downloads/'+revision.toLowerCase()+'/', kit=resolve(args.kit||join(cad,lower?'prototype-d210/published':'prototype-d29/published'));
 const receipt = await json(join(root,'release/d2.8-manifest.json'));
 assert.equal(receipt.revision,'D2.8');
 async function verifiedBytes(route) {
@@ -46,9 +48,10 @@ const [originalPrimary,studies,refs,fit,service,stls,slices,panel,outline,oldDia
   json(join(viewer,'content.json')),readFile(join(here,'page.html'),'utf8'),
   Promise.all(['d1/style.css','d26/style.css','d28/atlas-page/style.css'].map(p=>readFile(join(viewer,p),'utf8'))).then(p=>p.join('\n')),
   readFile(join(viewer,'node_modules/three/LICENSE'),'utf8'),
-  build({entryPoints:[join(here,'../atlas-runtime',trial?'m25-entry.js':'app.js')],plugins:compact?[compactAtlasPlugin]:[],define:{__FDM_REVISION__:JSON.stringify(revision)},bundle:true,write:false,format:'iife',target:['es2021'],minify:true,legalComments:'inline'}),
+  build({entryPoints:[join(here,'../atlas-runtime',trial?'m25-entry.js':'app.js')],plugins:compact?[lower?lowerAtlasPlugin:compactAtlasPlugin]:[],define:{__COMPACT_POWER__:String(compact),__FDM_REVISION__:JSON.stringify(revision)},bundle:true,write:false,format:'iife',target:['es2021'],minify:true,legalComments:'inline'}),
 ]);
-const template=rawTemplate.replace(/<!--compact-only-->([\s\S]*?)<!--historical-->([\s\S]*?)<!--end-compact-->/g,(_,c,h)=>compact?c:h)
+const template=rawTemplate.replace(/<!--lower-->([\s\S]*?)<!--prior-->([\s\S]*?)<!--end-lower-->/g,(_,a,b)=>lower?a:b)
+  .replace(/<!--compact-only-->([\s\S]*?)<!--historical-->([\s\S]*?)<!--end-compact-->/g,(_,c,h)=>compact?c:h)
   .replace(/(?:<!--compact-->([\s\S]*?))?<!--trial-->([\s\S]*?)(?:<!--baseline-->([\s\S]*?))?<!--end-trial-->/g,(_,c,t,b)=>compact?(c??b??''):trial?t:(b||''));
 assert(!/<!--(?:compact|compact-only|historical|end-compact|trial|baseline|end-trial)-->/.test(template));
 const originalGlb = gunzipSync(Buffer.from(originalModel,'base64'));
@@ -68,7 +71,7 @@ if(trial||compact){
   model=packGLB(bytes);
 }
 const dimensions=compact?fit.bare_shell_size_xyz_mm:fit.assembled_size_xyz_mm;
-assert.deepEqual(dimensions,compact?[167,109.91,35.4]:[170,111.91,39]); assert.equal(primary.connector_to_wall_mm.distance,compact?5.95:7.95);
+assert.deepEqual(dimensions,compact?[167,109.91,lower?33.9:35.4]:[170,111.91,39]); assert.equal(primary.connector_to_wall_mm.distance,compact?5.95:7.95);
 assert.equal(studies.revision,revision); assert.equal(studies.assembly_sha256,primary.model_sha256); assert.equal(studies.reference_sha256,sha(refs));
 for (const [key,file] of [['cad','cad-validation.json'],['fit','fit-validation.json'],...(compact?[]:[['service','service-checks.json']])])
   assert.equal(studies.sources[key+'_report_sha256'],compact?sha(await releasedFile(file)):receipt.files[dir+file].sha256,file);
@@ -87,6 +90,7 @@ const frameReceipt = args.draft ? null : await json(join(dirname(posterDir),'pos
 if (frameReceipt) {
   assert.equal(frameReceipt.revision,revision); assert.equal(frameReceipt.assembly_sha256,primary.model_sha256);
   assert.equal(frameReceipt.reference_sha256,studies.reference_sha256); assert.deepEqual(Object.keys(frameReceipt.posters).sort(),[...keys].sort());
+  if(lower){assert.equal(frameReceipt.geometry_sha256,sha(await readFile(join(evidenceDir,'geometry.json'))));assert.equal(frameReceipt.base_sha256,studies.base_sha256);}
 }
 for (const key of keys) {
   if (args.draft) {
@@ -150,14 +154,21 @@ if(compact){
   names.kits={'d29-compact-cold-fit.zip':'Комплект D2.9 · чотири деталі та два зразки M2,5'};
   names.steps={'d29-printable.step':'Чотири друковані деталі','d29-assembly.step':'Збірка з кріпленням і модулями'};
   names.native={'d29-workbench.sc':'Редагована збірка SolidCraft'};
+  if(lower){
+    names.kits={'d210-lower-cold-fit.zip':'Комплект D2.10 · чотири деталі корпуса та два зразки M2,5'};
+    names.steps={'d210-printable.step':'Чотири друковані деталі','d210-assembly.step':'Збірка з кріпленням і модулями'};
+    names.native={'d210-workbench.sc':'Редагована збірка SolidCraft'};
+  }
   names.stls=Object.fromEntries(Object.keys(stls.parts).map(f=>[f,names.stls['print/'+f]]));
 }
 const links=Object.fromEntries(await Promise.all(Object.entries(names).map(async ([type,group])=>[type,(await Promise.all(Object.entries(group).map(([f,l])=>link(dir+f,l)))).join('\n')])));
-const board=await link('reference/'+revision.toLowerCase()+'/mac-board-reference.glb','Референс плати Mac '+revision+' без джгута','board-model-download',compact?await verifiedBytes('reference/d2.8/mac-board-reference.glb'):undefined);
+const boardBytes=lower?await releasedFile('mac-board-reference.glb'):compact?await verifiedBytes('reference/d2.8/mac-board-reference.glb'):undefined;
+if(lower)assert.equal(sha(boardBytes),studies.sources.board_sha256);
+const board=await link('reference/'+revision.toLowerCase()+'/mac-board-reference.glb','Референс плати Mac '+revision+' без джгута','board-model-download',boardBytes);
 const svgBox=data=>{const box=data.toString().match(/\bviewBox="0 0 ([\d.]+) ([\d.]+)"/);assert(box);return box.slice(1);};
 const srcSVG=bytes=>'data:image/svg+xml;base64,'+bytes.toString('base64');
-const mountPage=trial||compact?await trialPage(here,cad,link,sha):null;
-const compactInfo=compact?await compactStudy({kit,cad,fit,mountPage,link}):null;
+const mountPage=lower?{style:await readFile(join(here,'m25.css'),'utf8')}:trial||compact?await trialPage(here,cad,link,sha):null;
+const compactInfo=lower?await lowerStudy({kit,fit,studies,link}):compact?await compactStudy({kit,cad,fit,mountPage,link}):null;
 const slots={
   REV:revision, CSS:css+(trial||compact?'\n'+mountPage.style:''), MODEL:model, REFERENCES:refsPacked, EVIDENCE:JSON.stringify(primary), PORT_DATA:JSON.stringify(portData), SERVICE_DATA:JSON.stringify(motion),
   POSTERS:JSON.stringify(poster), POSTER:poster.overview, GALLERY:gallery, TABS:tabs, BUNDLE:escapeScript(bundle.outputFiles[0].text), LEGACY_MODES:JSON.stringify(Object.keys(oldContent.modes)),
@@ -172,10 +183,10 @@ const slots={
   BOARD_DOWNLOAD:board, KITS:links.kits, STEPS:links.steps, NATIVE:links.native, STLS:links.stls,
 };
 if(compact)Object.assign(slots,{
-  SOCIAL_IMAGE:'d29-overview.webp',CAD_FOLDER:'prototype-d29',KIT_NOTE:'Клейкі ніжки підбирають окремо.',
+  SOCIAL_IMAGE:lower?'d210-overview.webp':'d29-overview.webp',CAD_FOLDER:lower?'prototype-d210':'prototype-d29',KIT_NOTE:'Клейкі ніжки підбирають окремо.',
   COMPACT_STUDY:compactInfo.section,MOUNT_STUDY:compactInfo.mount,STLS:links.stls+compactInfo.sampleLinks,
-  ASSEMBLY_STEPS:steps.replaceAll('стан D2.8','стан D2.9'),ASSEMBLY_OFFSETS:offsets.replace('для D2.8','для D2.9'),
-  PORT_TABLE:table.replaceAll('D2.8','D2.9').replace('reference/d2.8/atlas/','reference/d2.9/'),
+  ASSEMBLY_STEPS:steps.replaceAll('стан D2.8','стан '+revision),ASSEMBLY_OFFSETS:offsets.replace('для D2.8','для '+revision),
+  PORT_TABLE:table.replaceAll('D2.8',revision).replace('reference/d2.8/atlas/','reference/'+revision.toLowerCase()+'/'),
 });
 const html=template.replace(/__([A-Z_]+)__/g,(_,key)=>{assert(Object.hasOwn(slots,key) && slots[key]!=null,key);return slots[key];})
   .replace('</head>',()=>'<!-- Three.js MIT license\n'+license+'\n-->\n</head>').replaceAll('\r\n','\n');

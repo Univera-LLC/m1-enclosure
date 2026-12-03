@@ -21,7 +21,11 @@ if(mode==='preview'){
       const cdp=await browser.newBrowserCDPSession();
       try{renderer=hardwareRenderer((await cdp.send('SystemInfo.getInfo')).gpu);}finally{await cdp.detach();}
       checks.push(await checkAtlas(browser,url));
-      if(manifest.revision==='D2.9'){
+      if(manifest.revision==='D2.10'){
+        const old=JSON.parse(await readFile(new URL('../../../../release/d2.9-manifest.json',import.meta.url),'utf8'));
+        checks.push(await checkAtlas(browser,new URL('d2.9/',url).href,old));
+      }
+      if(['D2.9','D2.10'].includes(manifest.revision)){
         const old=JSON.parse(await readFile(new URL('../../../../release/d2.8-m25-atlas-manifest.json',import.meta.url),'utf8'));
         checks.push(await checkAtlas(browser,new URL('d2.8/',url).href,old));
       }

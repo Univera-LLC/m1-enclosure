@@ -34,13 +34,14 @@ async function digest(base,names){
   return h.digest('hex');
 }
 const routes=await entries(site), routeSet=new Set(routes);
-const identity={revision:'D2.9',route_count:routes.length,pages_sha256:await digest(site,routes),
+const revision=JSON.parse(await readFile(join(root,'project.json'),'utf8')).revision;
+const identity={revision,route_count:routes.length,pages_sha256:await digest(site,routes),
   index_sha256:sha(await readFile(join(site,'index.html'))),suite_sha256:await digest(root,tests)};
 function checkResult(result){
   assert(isHardwareRenderer(result.renderer),'a physical GPU is required');
   assert.equal(result.d27_archive,'passed');
   assert.deepEqual(result.checks.map(x=>[x.revision,x.shell_mm,x.downloads]),
-    [['D2.9',[167,109.91,35.4],11],['D2.8',[170,111.91,39],19]]);
+    [...(revision==='D2.10'?[['D2.10',[167,109.91,33.9],11]]:[]),['D2.9',[167,109.91,35.4],11],['D2.8',[170,111.91,39],19]]);
   for(const x of result.checks)assert(x.views===8&&x.port_probes===16&&x.mobile&&x.static_gallery&&x.service_motion);
 }
 if(mode==='verify'){

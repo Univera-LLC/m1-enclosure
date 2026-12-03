@@ -1,0 +1,57 @@
+{
+  "artifact": {
+    "revision": "D2.10",
+    "route_count": 606,
+    "pages_sha256": "3a27a0a33bbc8325c9bbc14d0d4c7311a9ef6907899f600f7582a487a8b5d3f3",
+    "index_sha256": "c00058a1602d34d3256f59d0f2d1e1943636c89b6243d01304d2e78541c3a3e0",
+    "suite_sha256": "57452156ede832d5af8333f84ae08ee610fc9c68212281ebab0e73c087fca1ff"
+  },
+  "result": {
+    "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+    "checks": [
+      {
+        "revision": "D2.10",
+        "views": 8,
+        "port_probes": 16,
+        "downloads": 11,
+        "shell_mm": [
+          167,
+          109.91,
+          33.9
+        ],
+        "static_gallery": true,
+        "mobile": true,
+        "service_motion": true
+      },
+      {
+        "revision": "D2.9",
+        "views": 8,
+        "port_probes": 16,
+        "downloads": 11,
+        "shell_mm": [
+          167,
+          109.91,
+          35.4
+        ],
+        "static_gallery": true,
+        "mobile": true,
+        "service_motion": true
+      },
+      {
+        "revision": "D2.8",
+        "views": 8,
+        "port_probes": 16,
+        "downloads": 19,
+        "shell_mm": [
+          170,
+          111.91,
+          39
+        ],
+        "static_gallery": true,
+        "mobile": true,
+        "service_motion": true
+      }
+    ],
+    "d27_archive": "passed"
+  }
+}

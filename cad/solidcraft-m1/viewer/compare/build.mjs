@@ -20,7 +20,7 @@ function enclosureGlb(atlas,revision) {
   const assembly=JSON.parse(glb.subarray(20,20+jsonBytes));
   const bin=glb.subarray(28+jsonBytes);
   const parts=new Set(['chassis','lid','panel','feet','lidscrews']);
-  if(revision==='D2.9')parts.delete('feet');
+  if(['D2.9','D2.10'].includes(revision))parts.delete('feet');
   else if(revision!=='D2.8')parts.add('blank');
   const chunks=[], accessors=[], bufferViews=[], nodes=[], meshes=[];
   let size=0;
@@ -58,11 +58,12 @@ function enclosureGlb(atlas,revision) {
   return pack(Buffer.concat([header,padded,binHeader,...chunks]));
 }
 
+const compact=['D2.9','D2.10'].includes(process.argv[3]);
 const [atlas,mac,bundle]=await Promise.all([
   readFile(process.argv[2],'utf8'),
   readFile(new URL('./assets/mac-mini-datsketch.glb',import.meta.url)),
   build({entryPoints:[fileURLToPath(new URL('./scene.js',import.meta.url))],bundle:true,write:false,
-    define:{__D29_COMPARE__:JSON.stringify(process.argv[3]==='D2.9')},plugins:process.argv[3]==='D2.9'?[compactAtlasPlugin]:[],
+    define:{__D29_COMPARE__:JSON.stringify(compact)},plugins:compact?[compactAtlasPlugin]:[],
     format:'iife',target:['es2020'],minify:true,legalComments:'inline'}),
 ]);
 process.stdout.write(JSON.stringify({

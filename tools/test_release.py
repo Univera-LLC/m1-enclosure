@@ -26,8 +26,10 @@ class FrozenRelease(unittest.TestCase):
                 receipts.append(manifest["engineering_manifest"])
             if "previous_atlas_manifest" in manifest:
                 receipts.append(manifest["previous_atlas_manifest"])
-            if manifest["revision"] == "D2.9":
+            if manifest["revision"] in {"D2.9","D2.10"}:
                 receipts.append("release/d2.8-m25-atlas-manifest.json")
+                if manifest["revision"] == "D2.10":
+                    receipts.append("release/d2.9-manifest.json")
             for name in ("project.json", *receipts, *paths):
                 (dest / name).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(ROOT / name, dest / name)
@@ -46,11 +48,12 @@ class FrozenRelease(unittest.TestCase):
                     self.assertIn(part, failed.stderr)
                     self.assertIn("published bytes differ", failed.stderr)
                     shutil.copyfile(ROOT / part, dest / part)
-            if manifest["revision"] == "D2.9":
+            if manifest["revision"] in {"D2.9","D2.10"}:
                 # A fresh hash alone cannot make another print file the part shown in the atlas or kit.
-                route = "downloads/d2.9/03-monolithic-base.stl"
+                prefix = "downloads/" + manifest["revision"].lower() + "/"
+                route = prefix + "03-monolithic-base.stl"
                 entry = manifest["files"][route]
-                wrong = manifest["files"]["downloads/d2.9/04-vented-lid.stl"]
+                wrong = manifest["files"][prefix+"04-vented-lid.stl"]
                 shutil.copyfile(ROOT / wrong["source"], dest / entry["source"])
                 entry.update(bytes=wrong["bytes"], sha256=wrong["sha256"])
                 (dest / manifest_path).write_text(json.dumps(manifest), encoding="utf-8")

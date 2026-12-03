@@ -1,6 +1,6 @@
 # Contributing
 
-Use D2.9 trial 02 as the current digital baseline. D2.8, including its M2.5 trial base, remains archived. For a physical fit report, name the exact revision, part, material and measurement setup. For older parts, the D2.7 release and its fit instructions remain available.
+Use D2.10 as the current digital baseline. D2.9 is archived, and D2.8, including its M2.5 trial base, remains archived. For a physical fit report, name the exact revision, part, material and measurement setup. For older parts, the D2.7 release and its fit instructions remain available.
 
 ## Work from a checkout
 
@@ -48,10 +48,10 @@ This is permission to use your work, not an assignment of ownership or a patent 
 
 ## Report a fit result
 
-Start with the [D2.9 cold-fit kit](cad/solidcraft-m1/prototype-d29/published/d29-compact-cold-fit.zip) on an unpowered board. A useful report can be short:
+Start with the [D2.10 cold-fit kit](cad/solidcraft-m1/prototype-d210/published/d210-lower-cold-fit.zip) on an unpowered board. A useful report can be short:
 
 - **Setup:** revision, part numbers, printer, material, nozzle size, first and subsequent layer heights, orientation, and whether supports were enabled.
 - **Observation:** exact location, whether the part sat freely, and any difference with and without the panel. Identify the plug or cable where relevant.
 - **Evidence:** measured value, units and measuring method, or a description if no measurement was taken. A detail photo with a scale is useful if you own it and intend to publish it.
 
-For D2.9, report how the board seats, the clearance over the heatsink and adjacent metal parts, how the rerouted internal lead clears the wall during insertion and removal, and whether the RJ-45 latch is accessible with the selected feet fitted and PD connected. Follow the [current fit sheet](cad/solidcraft-m1/prototype-d29/FIT-FIRST.md). Keep private photos and supplier files out of the public repository.
+For D2.10, report how the short inserts and original screws fit the new sample, how the board seats, the clearance over the heatsink and adjacent metal parts, how the rerouted internal lead clears the wall during insertion and removal, and whether the RJ-45 latch is accessible with the selected feet fitted and PD connected. Follow the [current fit sheet](cad/solidcraft-m1/prototype-d210/FIT-FIRST.md). Keep private photos and supplier files out of the public repository.

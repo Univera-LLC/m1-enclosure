@@ -149,6 +149,15 @@ def verify(root, manifest_path=None):
         require(len(data) == entry["bytes"] and hashlib.sha256(data).hexdigest() == entry["sha256"],
                 f"published bytes differ: {entry['source']} ({route})")
 
+    if rev == "D2.10":
+        from verify_d210 import verify_lower
+        if project["revision"] == rev:
+            require(inside(root, project["first_fit"]) == paths[prefix + "d210-lower-cold-fit.zip"],
+                    "active first_fit differs from the D2.10 kit")
+        verify_lower(manifest, paths, load(inside(root,"release/d2.9-manifest.json")),
+                     load(inside(root,"release/d2.8-m25-atlas-manifest.json")))
+        return manifest, paths
+
     if rev == "D2.9":
         from verify_d29 import verify_compact
         if project["revision"] == rev:
@@ -250,7 +259,8 @@ def main():
                 target.write_bytes(path.read_bytes())
         receipt = "Pages " + manifest["pages_commit"][:12] if "pages_commit" in manifest else "pinned release receipt"
         trial = " plus the three M2.5 trial STLs, visible base and trial kit" if manifest.get("atlas_variant") == "M2.5" else ""
-        inventory = ("four sliced STLs, compact cold-fit kit, atlas and screenshot gallery"
+        inventory = ("four matched case STLs, gauge and lowered mount sample, atlas and screenshot gallery"
+                     if manifest["revision"] == "D2.10" else "four sliced STLs, compact cold-fit kit, atlas and screenshot gallery"
                      if manifest["revision"] == "D2.9" else
                      f"{sum(route.endswith('.stl') for route in manifest['files'])} original sliced STLs and both kits{trial}")
         print(f"Verified {manifest['revision']}: {len(manifest['files'])} release files, "

@@ -5,6 +5,7 @@ import hashlib
 from html import escape
 from html.parser import HTMLParser
 import json
+import posixpath
 from pathlib import Path
 import re
 import shutil
@@ -96,7 +97,7 @@ def stage_comparison(dest, viewer, revision, routes, add_tab=True):
     next(item for item in catalog["objects"] if item["id"] == "portrait")["photo"] = (
         "data:image/jpeg;base64," + base64.b64encode(photo).decode("ascii"))
     report = f"downloads/{revision.lower()}/fit-validation.json"
-    compact = revision == "D2.9"
+    compact = revision in {"D2.9", "D2.10"}
     case_size = load(routes[report])["bare_shell_size_xyz_mm" if compact else "assembled_size_xyz_mm"]
     label = revision
     if not compact and "reference/d2.8/m25/geometry.json" in routes:
@@ -129,7 +130,7 @@ def stage_comparison(dest, viewer, revision, routes, add_tab=True):
         sources=''.join(sources), case_area=uk_number(case_area / 100), mac_area=uk_number(mac_area / 100),
         depth_delta=uk_number(mac_size[1] - case_size[1]), height_delta=uk_number(abs(case_size[2] - mac_size[2])),
         height_direction="нижчий" if case_size[2] < mac_size[2] else "вищий",
-        height_basis=" Габарит D2.9 вказано без накладних ніжок." if compact else "",
+        height_basis=f" Габарит {revision} вказано без накладних ніжок." if compact else "",
         area_delta=uk_number(100 * (1 - case_area / mac_area), places=1),
         shared_css=(viewer.parent / "d1/style.css").read_text(encoding="utf-8"),
         css=(source / "style.css").read_text(encoding="utf-8"),
@@ -298,14 +299,9 @@ def package_d28(dest, manifest_path=None):
     print(f"Organization Pages ready: {dest}; active D2.8 and D2.7 archive verified.")
 
 
-def package(dest):
-    project = load(ROOT / "project.json")
-    if project["revision"] == "D2.8":
-        return package_d28(dest)
-    if project["revision"] != "D2.9":
-        return package_legacy(dest)
+def package_d29(dest, manifest_path=None):
     require(not dest.exists(), f"destination already exists; choose a new directory: {dest}")
-    manifest, routes = verify(ROOT)
+    manifest, routes = verify(ROOT, manifest_path)
     viewer = ROOT / "cad/solidcraft-m1/viewer/d28"
     with TemporaryDirectory(prefix="compact-atlas-") as tmp:
         rebuilt = Path(tmp) / "atlas"
@@ -342,6 +338,81 @@ def package(dest):
                  "d2.8/compare/index.html", "d2.7/index.html", "d2.6/index.html"):
         check_html(dest, page)
     print(f"Organization Pages ready: {dest}; D2.9 compact trial, comparison and archives verified.")
+
+
+def redirect(page, target, title):
+    """A revision or archive link must retain a shared pose and section."""
+    page.parent.mkdir(parents=True, exist_ok=True)
+    page.write_text(f'<!doctype html><html lang="uk"><meta charset="utf-8"><title>{escape(title)}</title>'
+                    f'<script>location.replace({json.dumps(target)}+location.search+location.hash)</script>'
+                    f'<meta http-equiv="refresh" content="0; url={escape(target)}"><a href="{escape(target)}">'
+                    f'{escape(title)} ↗</a></html>', encoding="utf-8", newline="\n")
+
+
+def archive_compact(dest):
+    """Keep D2.9's exact HTML and comparison with working relative URLs, without duplicating all older trees."""
+    archive = dest / "d2.9"
+    # package_d29 built this page as the former permanent-URL redirect.
+    shutil.copyfile(dest / "index.html", archive / "index.html")
+    (dest / "compare").rename(archive / "compare")
+    _, pinned = verify(ROOT, "release/d2.9-manifest.json")
+    local = {p for p in pinned if p != "index.html"}
+    for page in ("index.html", "compare/index.html"):
+        links = Links()
+        links.feed((archive / page).read_text(encoding="utf-8"))
+        for link in links.urls:
+            url = urlsplit(link)
+            if url.scheme or url.netloc or not url.path:
+                continue
+            rel = posixpath.normpath(posixpath.join(posixpath.dirname(page), unquote(url.path)))
+            if rel == "." or rel in {"index.html","compare/index.html"}:
+                continue
+            if url.path.endswith("/") or rel.endswith("/index.html"):
+                if url.path.endswith("/"):
+                    rel += "/index.html"
+                require(inside(dest, rel).is_file(), f"unknown archived page: {rel}")
+                target = posixpath.relpath(rel, posixpath.dirname("d2.9/"+rel))
+                redirect(inside(archive, rel), target, "Архів Enclosure Lab")
+            else:
+                local.add(rel)
+    for rel in local:
+        source, target = inside(dest, rel), inside(archive, rel)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+    redirect(archive / "d2.9/index.html", "../", "D2.9")
+
+
+def package(dest):
+    revision = load(ROOT / "project.json")["revision"]
+    if revision == "D2.8":
+        return package_d28(dest)
+    if revision == "D2.9":
+        return package_d29(dest)
+    if revision != "D2.10":
+        return package_legacy(dest)
+    manifest, routes = verify(ROOT)
+    require(manifest['revision'] == revision, "active receipt differs from project revision")
+    viewer = ROOT / "cad/solidcraft-m1/viewer/d28"
+    with TemporaryDirectory(prefix="lower-atlas-") as tmp:
+        rebuilt = Path(tmp) / "atlas"
+        subprocess.run(["node", str(viewer / "atlas-page/build.mjs"), "--d210", "--output", str(rebuilt)],
+                       cwd=ROOT, check=True)
+        require((rebuilt / "index.html").read_bytes() == routes["index.html"].read_bytes(),
+                "D2.10 atlas sources differ from release")
+    package_d29(dest, "release/d2.9-manifest.json")
+    archive_compact(dest)
+    for route, source in routes.items():
+        target = inside(dest, route)
+        require(route == "index.html" or not target.exists(), f"D2.10 archive collision: {route}")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+    stage_comparison(dest, viewer, revision, routes, add_tab=False)
+    redirect(dest / "d2.10/index.html", "../", "D2.10 · Enclosure Lab")
+    home = check_html(dest, "index.html")
+    require(download_routes(routes, revision) <= home.downloads, "missing D2.10 downloads")
+    for page in ("compare/index.html", "d2.10/index.html", "d2.9/index.html", "d2.9/compare/index.html", "d2.8/index.html"):
+        check_html(dest, page)
+    print(f"Organization Pages ready: {dest}; D2.10, same-scale comparison and archives verified.")
 
 
 if __name__ == "__main__":

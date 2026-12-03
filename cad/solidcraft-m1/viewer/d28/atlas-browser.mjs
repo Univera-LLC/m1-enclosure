@@ -9,16 +9,29 @@ const project=await read('../../../../project.json');
 const active=await read('../../../../'+project.published_manifest);
 
 export async function checkAtlas(browser,base,manifest=active){
-  const compact=manifest.revision==='D2.9', trial=manifest.atlas_variant==='M2.5';
+  const lower=manifest.revision==='D2.10', compact=lower||manifest.revision==='D2.9', trial=manifest.atlas_variant==='M2.5';
   const records={...manifest.files,...manifest.companion_files};
-  if(compact){
+  if(manifest.revision==='D2.9'){
     const previous=await read('../../../../release/d2.8-m25-atlas-manifest.json');
     for(const sample of ['00-M25-insert-gauge.stl','06-board-M25-trial.stl']){
       const route='downloads/d2.8/m25-trial/'+sample;
       records[route]=previous.companion_files[route];
     }
   }
-  const evidence=await read((compact?'../d29/evidence/':trial?'./m25-evidence/':'./atlas-evidence/')+'geometry.json');
+  const evidence=await read((lower?'../d210/evidence/':compact?'../d29/evidence/':trial?'./m25-evidence/':'./atlas-evidence/')+'geometry.json');
+  if(lower){
+    const older=await read('../d29/evidence/geometry.json');
+    const baseline=new Map(older.port_fit.ports.map(row=>[row.id,row]));
+    assert.equal(baseline.size,8);
+    for(const row of evidence.port_fit.ports){
+      const before=baseline.get(row.id), dz=row.id==='PD'?0:-1.5;
+      const moved=(a,b)=>{assert.equal(a[0],b[0]);assert(Math.abs(a[1]-b[1]-dz)<.001,row.id);};
+      moved(row.axis_xz_mm,before.axis_xz_mm);
+      for(const [id,probe] of Object.entries(row.probes))moved(probe.xz_mm,before.probes[id].xz_mm);
+    }
+    assert.deepEqual(evidence.mount_trial.display_probes.map(p=>p.pocket_depth_mm),[4.1,4.1]);
+    assert.deepEqual(evidence.mount_trial.unthreaded_anti_tip.map(p=>p.land_z_mm),[14.6,14.6]);
+  }
   const page=await browser.newPage({viewport:{width:1440,height:960}}), errors=[];
   page.on('pageerror',err=>errors.push(err.message));
   const state=()=>page.evaluate(()=>window.m1Atlas.inspect());
@@ -122,7 +135,7 @@ export async function checkAtlas(browser,base,manifest=active){
         assert((await state()).visible.includes('pcbscrews'),'old atlas still shows its original CAD');
       }else{
         assert.equal(await page.locator('#compact-fit').count(),1);
-        assert.equal(await page.locator('a[href="d2.8/"]').count()>0,true,'archive is reachable');
+        assert.equal(await page.locator('a[href="'+(lower?'d2.9/':'d2.8/')+'"]').count()>0,true,'archive is reachable');
       }
     }
     // The embedded screenshots must still provide the selected views when WebGL is unavailable.
@@ -142,7 +155,7 @@ export async function checkAtlas(browser,base,manifest=active){
     await page.locator('#compare-stage[data-render="3d"]').waitFor();
     if(trial)assert.match(await page.locator('#compare-stage').evaluate(()=>JSON.parse(document.querySelector('#compare-data').textContent).enclosure.name),/M2,5/);
     const [enclosure,mac]=await page.evaluate(()=>window.m1Comparison.inspect().objects);
-    for(const [model,want] of [[enclosure,compact?[167,109.91,35.4]:[170,111.91,39]],[mac,[197,197,36]]]){
+    for(const [model,want] of [[enclosure,lower?[167,109.91,33.9]:compact?[167,109.91,35.4]:[170,111.91,39]],[mac,[197,197,36]]]){
       assert(model.size.every((n,i)=>Math.abs(n-want[i])<.02),model.id);
     }
     assert.deepEqual(errors,[]);

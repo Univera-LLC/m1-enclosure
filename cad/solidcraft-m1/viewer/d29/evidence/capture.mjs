@@ -8,10 +8,10 @@ import {gunzipSync} from 'node:zlib';
 import {launch,hardwareRenderer} from '../../d28/browser-lib.mjs';
 import {portViews, viewKeys} from '../catalog.js';
 
-const [draft, output]=process.argv.slice(2);
+export async function captureAtlas(draft,output,reportBytes,revision){
 assert(draft&&output,'Usage: node capture.mjs DRAFT_SITE NEW_OUTPUT_DIR');
-const reportBytes=await readFile(new URL('./geometry.json',import.meta.url));
 const geometry=JSON.parse(reportBytes);
+assert.equal(geometry.revision,revision);
 const url=pathToFileURL(resolve(draft,'index.html')).href;
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const browser=await launch();
@@ -29,11 +29,16 @@ try{
   for(const [id,key] of [['model-bytes','assembly_sha256'],['atlas-reference-bytes','reference_sha256']]){
     assert.equal(sha(gunzipSync(Buffer.from(await page.locator('#'+id).textContent(),'base64'))),geometry[key]);
   }
-  assert.equal(geometry.revision,'D2.9');assert.equal(geometry.mount_trial.mesh_count,92);
+  assert.equal(geometry.mount_trial.mesh_count,92);
+  if(revision==='D2.10'){
+    assert.deepEqual(geometry.size_xyz_mm,[167,109.91,33.9]);
+    assert.equal(geometry.mount_trial.dimensions.bearing_z,12.5);
+    assert.equal(geometry.port_fit.ports.find(p=>p.id==='PD').axis_xz_mm[1],22.2);
+  }
   await mkdir(resolve(output));await mkdir(join(output,'posters'));
   async function capture(id){
     await paint();
-    const s=await inspect();assert.equal(s.revision,'D2.9');
+    const s=await inspect();assert.equal(s.revision,revision);
     assert(s.visible.length&&s.labels&&!s.visible.some(k=>['feet','pcbscrews','blank','loom'].includes(k)),id);
     const hide=await page.addStyleTag({content:'#pins,#leaders,.stage-head,.stage-foot,#poster{visibility:hidden!important}#stage:focus{outline:none!important;box-shadow:none!important}'});
     try{
@@ -80,5 +85,9 @@ try{
   const result={revision:geometry.revision,edition:geometry.edition,assembly_sha256:geometry.assembly_sha256,
     reference_sha256:geometry.reference_sha256,base_sha256:geometry.base_sha256,geometry_sha256:sha(reportBytes),gpu_renderer,posters};
   await writeFile(join(output,'posters.json'),JSON.stringify(result,null,2)+'\n');
-  console.log('D2.9: 20 checked atlas frames bound to assembly '+result.assembly_sha256+' on '+gpu_renderer);
+  console.log(revision+': 20 checked atlas frames bound to assembly '+result.assembly_sha256+' on '+gpu_renderer);
 }finally{await browser.close();}
+}
+if(import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
+  await captureAtlas(process.argv[2],process.argv[3],await readFile(new URL('./geometry.json',import.meta.url)),'D2.9');
+}

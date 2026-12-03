@@ -24,7 +24,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def primary(original, replacements):
+def primary(original, replacements, lower_board=()):
     """Reuse unaltered glTF attributes verbatim. New surfaces use print facets in native millimetres."""
     old, raw = m25.chunks(original)
     data = bytearray()
@@ -59,7 +59,15 @@ def primary(original, replacements):
         mesh = old['meshes'][node['mesh']]
         p, = mesh['primitives']
         assert set(p) == {'attributes','indices','mode'} and p['mode'] == 4
-        if name in replacements:
+        if name in lower_board:
+            # The registration changes only the position datum, not surface shading or topology.
+            idx=p['attributes']['POSITION']
+            a=old['accessors'][idx]; v=old['bufferViews'][a['bufferView']]
+            assert a['componentType']==5126 and a['type']=='VEC3' and not v.get('byteStride')
+            xyz=np.frombuffer(raw,dtype='<f4',count=3*a['count'],offset=v.get('byteOffset',0)+a.get('byteOffset',0)).reshape(-1,3).copy()
+            xyz[:,1]-=.0015
+            p={**p,'attributes':{k:add(xyz) if k=='POSITION' else copy(i) for k,i in p['attributes'].items()},'indices':copy(p['indices'])}
+        elif name in replacements:
             source = replacements[name]
             tri = source.triangles.reshape(-1, 3)
             normals = np.repeat(source.face_normals, 3, axis=0)
@@ -84,10 +92,12 @@ def readback(data):
     return dict(atlas.read_glb(io.BytesIO(data)))
 
 
-def supplements(original, new):
+def supplements(original, new, lower=False):
     old = readback(original)
     extra = {n:m for n,m in old.items() if n.startswith(('v1__','d2__rf__'))}
     assert len(extra)==34 and sum(n.startswith('v1__') for n in extra)==31
+    if lower:
+        extra['d2__rf__antenna__SOURCE_13'].apply_translation([0,0,-1.5])
     sections = {}
     for part, group, lo, hi in [('floorDetail','chassis',[-86.95,-30,5.95],[-72,58.41,39.05]),
                                 ('lidDetail','lid',[-86.95,-30,8],[-72.5,58.41,41.45])]:
@@ -99,7 +109,8 @@ def supplements(original, new):
         sections[node] = {'source_mesh':name,'box_xyz_mm':[lo,hi],'volume_mm3':round(crop.volume(),4)}
         assert crop.volume() > 20
         if group == 'chassis':
-            for z,x in [(10.,-83.55),(31.95,-83.20),(34.,-82.85)]:
+            ramp = .65 if lower else 0.
+            for z,x in [(10.,-83.55),(31.95-ramp,-83.20),(34.-ramp,-82.85)]:
                 assert abs(crop.ray_cast([-81.4,27,z],[-84.2,27,z])[0].position[0]-x)<.01
     scene = tm.Scene()
     for name, mesh in sorted(extra.items()):
@@ -115,7 +126,7 @@ def supplements(original, new):
     return raw, sections
 
 
-def build(candidate, dest):
+def build(candidate, dest, profile=None):
     cad = read(candidate/'cad-validation.json')
     fit = read(candidate/'fit-validation.json')
     prints = read(candidate/'print/stl-checks.json')
@@ -125,7 +136,8 @@ def build(candidate, dest):
     assert digest(original)==baseline['assembly_sha256'] and digest(historic)==baseline['reference_sha256']
     cad_hash = digest((candidate/'cad-validation.json').read_bytes())
     assert prints['cad_report_sha256']==fit['candidate_cad_report_sha256']==cad_hash
-    assert fit['status']=='passed' and prints['revision']=='D2.9' and fit['physical_status']=='NOT TESTED'
+    revision = 'D2.10' if profile else 'D2.9'
+    assert fit['status']=='passed' and prints['revision']==revision and fit['physical_status']=='NOT TESTED'
     old = readback(original)
     by_body = {n.split('__')[-1]: n for n in old}
     replacements, print_names, stl_meta = {}, [], {}
@@ -152,7 +164,15 @@ def build(candidate, dest):
         if group=='lid_screws':
             replacements.update({by_body[n]:m for n,m in rows.items()})
     assert len(replacements)==8 and len(stl_meta)==4
-    raw = primary(original,replacements)
+    board_path = candidate/'board-study/mac-board-reference.glb'
+    assert digest(board_path.read_bytes())==cad['owner_board_sha256']==fit['upstream_board_sha256']
+    board = dict(atlas.read_glb(board_path))
+    assert len(board)==59
+    if profile:
+        for n,m in board.items():
+            assert np.allclose(m.triangles,old[n].triangles+[0,0,-1.50],rtol=0,atol=.00002),n
+        replacements.update(board)
+    raw = primary(original,replacements,board if profile else ())
     new = readback(raw)
     assert set(old)-set(new)=={n for n in old if '__feet__' in n}
     deltas = {}
@@ -167,17 +187,16 @@ def build(candidate, dest):
         key = by_body[n]
         if key not in replacements:
             assert np.allclose(mesh.triangles,new[key].triangles,rtol=0,atol=.00002),n
-    board_path = candidate/'board-study/mac-board-reference.glb'
-    assert digest(board_path.read_bytes())==fit['upstream_board_sha256']==cad['owner_board_sha256']
-    board = dict(atlas.read_glb(board_path))
-    assert len(board)==59 and all(np.array_equal(mesh.triangles,new[n].triangles) for n,mesh in board.items())
-    extra,sections = supplements(historic,new)
+    if not profile:
+        assert all(np.array_equal(mesh.triangles,new[n].triangles) for n,mesh in board.items())
+    extra,sections = supplements(historic,new,lower=bool(profile))
     shell = np.array([new[n].bounds for n in print_names])
     low,high = shell[:,0].min(axis=0),shell[:,1].max(axis=0)
     assert np.allclose(high-low,fit['bare_shell_size_xyz_mm'],rtol=0,atol=.00002)
     assert np.allclose(low,fit['outer_min_xyz_mm'],rtol=0,atol=.00002)
     actual_base = new[m25.CHASSIS]
-    base,posts = m25.mount_readback(actual_base,baseline['mount_trial'])
+    mount_readback = profile.mount_readback if profile else m25.mount_readback
+    base,posts = mount_readback(actual_base,baseline['mount_trial'])
     vertices = new['d2__logic__macinsulator__SOURCE_20_logic_macinsulator_d2'].vertices
     lip = vertices[:,1].min()
     corners = vertices[np.isclose(vertices[:,1],lip,rtol=0,atol=.0001)]
@@ -189,10 +208,12 @@ def build(candidate, dest):
     # Sample the 2.6 mm field between PD IN and Ethernet at the same height.
     ports['ports']['PD']['field_witness_xz_mm'] = [-74.5,22.2]
     contract = read(CAD/'prototype-d27/board-study/port-contract.json')
+    if profile:
+        profile.lower_ports(ports,contract)
     motion = fit['continuous_motion']
     panel_proof = motion['panel vertical removal with lid, board and carrier removed']
     panel_path = panel_proof['steps_xyz_mm']
-    dz = .20  # upper guide at Z36.8 over the seated panel at Z36.6
+    dz = .20  # nominal lift from the seated panel to the slot roof, probed below
     rear = atlas.rear_panel(new,{'drop_mm':panel_path[-1][2], 'waypoints_xyz_mm':panel_path[::-1],
                             'locked_translation_bounds_xyz_mm':[[0,0,0],[0,0,dz]]},ports)
     del rear['mount']['locked_translation_bounds_xyz_mm']
@@ -204,6 +225,8 @@ def build(candidate, dest):
     rear['mount'].update(closed_panel_lift_clearance_mm=dz,panel_sweep=panel_proof,
                          guide_check_x_mm=sorted(map(float,fit['upper_guide_clearance_at_two_heights_mm'])))
     face = cad['bodies'][cad['groups']['panel'][0]]['bbox']['max'][1]
+    if profile:
+        profile.check_panel(ports,rear,panel_top,roof_hit)
     port_fit = atlas.face_rows(ports,contract,rear,face,new,cad)
     service = dict(lid_remove_xyz_mm=motion['lid removal with all internals installed']['steps_xyz_mm'],
                    panel_remove_xyz_mm=panel_path, board_install_xyz_mm=motion['Mac installation with rear panel seated']['steps_xyz_mm'],
@@ -231,11 +254,13 @@ def build(candidate, dest):
                      historical_reference_assembly_sha256=baseline['sources']['historical_reference_assembly_sha256'],
                      note='The four printed parts match registered D2.9 STLs; lid screws use D2.9 CAD. The 59 Mac reference meshes and 17 module illustrations are unchanged. Optional antennas and the historical alternative PCB are separate. See CREDITS.txt and THIRD_PARTY.md.'))
     report['trial_fit']['digital_air_corridor_count'] = len(fit['air_corridors'])
+    if profile:
+        profile.describe(report,fit,base,new)
     dest.mkdir(parents=True,exist_ok=False)
     (dest/'assembly.glb').write_bytes(raw)
     (dest/'references.glb').write_bytes(extra)
     (dest/'geometry.json').write_text(json.dumps(report,indent=2,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
-    print('D2.9:', len(new), 'meshes;', len(port_fit['ports']), 'rear ports;',report['size_xyz_mm'], 'mm; assembly', digest(raw))
+    print(revision+':', len(new), 'meshes;', len(port_fit['ports']), 'rear ports;',report['size_xyz_mm'], 'mm; assembly', digest(raw))
 
 
 if __name__=='__main__':
