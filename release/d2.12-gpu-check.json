@@ -2,7 +2,7 @@
   "artifact": {
     "revision": "D2.12",
     "route_count": 750,
-    "pages_sha256": "fe277dff79f14a1322b3db9ff97213e1acfe4722d31f20262c0a88d5fbbb12fa",
+    "pages_sha256": "fe8ebae4f3d6c66363e757e89a385eb7280067778a7f0e7787cf1881a89187eb",
     "index_sha256": "9f1ace46e8627a1e62113b3cd640f0761cad26089b32d96f7ea263e0a099ec29",
     "suite_sha256": "9ea278edf0c805f80a12c0e2e69a4b72af88c6276826338ffd0120a321f22cdc"
   },
