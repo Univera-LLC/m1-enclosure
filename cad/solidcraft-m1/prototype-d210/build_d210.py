@@ -32,9 +32,10 @@ def baseline(route):
     return path
 
 
-def board_reference(out):
-    """Register every reference triangle 1.5 mm lower, retaining the source topology."""
-    src = baseline('reference/d2.9/mac-board-reference.glb')
+def board_reference(out, src=None, drop=DROP):
+    """Register every reference triangle lower, retaining the source topology."""
+    if src is None:
+        src = baseline('reference/d2.9/mac-board-reference.glb')
     target = out/'board-study/mac-board-reference.glb'
     target.parent.mkdir()
     data = src.read_bytes()
@@ -52,7 +53,7 @@ def board_reference(out):
         assert (a['componentType'],a['type'],v['buffer'],v.get('byteStride',12)) == (5126,'VEC3',0,12)
         offset = v.get('byteOffset',0)+a.get('byteOffset',0)
         coords = np.ndarray((a['count'],3), dtype='<f4', buffer=payload, offset=offset)
-        coords[:,1] -= DROP/1000  # glTF metres, +Y up
+        coords[:,1] -= drop/1000  # glTF metres, +Y up
         a['min'],a['max'] = coords.min(axis=0).tolist(), coords.max(axis=0).tolist()
     jb = json.dumps(doc, ensure_ascii=False, separators=(',',':')).encode('utf8')
     jb += b' ' * (-len(jb)%4)
@@ -62,7 +63,7 @@ def board_reference(out):
     names = set(a.graph.nodes_geometry)
     assert len(names) == 59 and names == set(b.graph.nodes_geometry)
     for n in names:
-        q.near(q.triangles(b,n)-q.triangles(a,n),[0,0,-DROP],.000005)
+        q.near(q.triangles(b,n)-q.triangles(a,n),[0,0,-drop],.000005)
     return target
 
 

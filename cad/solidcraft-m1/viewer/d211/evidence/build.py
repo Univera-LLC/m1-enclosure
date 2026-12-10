@@ -15,7 +15,7 @@ DZ=-1.06
 mount_readback=lower.mount_readback
 
 
-def power_meshes(old,native,by_body,replacements,cad,fit):
+def power_meshes(old,native,by_body,replacements,cad,fit,dz=DZ):
     """Use the current source for every PCB, population, shell and tongue.
 
     Re-register only the 17 stylized surface details; the historical alternative
@@ -23,15 +23,15 @@ def power_meshes(old,native,by_body,replacements,cad,fit):
     """
     names=[name for group in ('boards','population','socket','socket_insert') for name in cad['groups'][group]]
     assert len(names)==8
-    assert abs(fit['pd_alignment']['shift_from_d210_mm']-DZ)<.0001
+    if dz==DZ:assert abs(fit['pd_alignment']['shift_from_d210_mm']-DZ)<.0001
     for name in names:
         key=by_body[name]
-        assert np.allclose(native[name].bounds,old[key].bounds+[0,0,DZ],atol=.012,rtol=0),key
+        assert np.allclose(native[name].bounds,old[key].bounds+[0,0,dz],atol=.012,rtol=0),key
         replacements[key]=native[name]
     offsets={}
     for key,m in old.items():
         if key.startswith(('look__trigger__','look__buck__')):
-            offsets[key]=[0,0,DZ]
+            offsets[key]=[0,0,dz]
             detail=m.copy()
             detail.apply_translation(offsets[key])
             replacements[key]=detail
@@ -73,10 +73,20 @@ def describe(report,fit,base,new):
     assert abs(check['pd_mouth_center_z_mm']-port['opening_center_xz_mm'][1])<.005
     assert abs(check['ethernet_main_center_z_mm']-check['pd_mouth_center_z_mm'])<.005
     assert np.allclose(check['pd_minus_ethernet_edges_mm'],[.145,-.145],rtol=0,atol=.006)
+    counts=power_anchors(report,new,DZ)
+    report.update(revision=revision,edition='aligned PD cold-fit')
+    report['service']['scope']=report['service']['scope'].replace('D2.10',revision)
+    report['trial_fit']['pd_alignment']=fit['pd_alignment']
+    report['trial_fit']['power_mount']=fit['power_mount']
+    report['sources'].update(prior_atlas_sha256=prior['assembly_sha256'],translated_power_mesh_counts=counts,
+        note='Current registered D2.11 STL facets and CAD form the base, panel, rebuilt carrier, lid, lid screws, commercial board gauges and USB-C shell/tongue. Both PCBs and their 17 illustrative component surfaces are 1.06 mm below D2.10. The mounting spine and base pegs retain their datum. The 59 Mac reference meshes retain the D2.10 registration. Optional antennas and alternative PCB v1 are separate historical studies.')
+
+
+def power_anchors(report,new,dz,retainer_z=30.19):
     counts={}
     for part in ['trigger','buck','socket']:
         delta=report['service']['power_datum_offsets_xyz_mm'][part]
-        delta[2]=round(delta[2]+DZ,6)
+        delta[2]=round(delta[2]+dz,6)
         counts[part]=sum(n.split('__')[1]==part for n in new)
     # The old pins for the saddle, boards and cutaways cannot all be translated:
     # only the board seats/retainers move. Snap each proposed label to a current
@@ -97,16 +107,11 @@ def describe(report,fit,base,new):
         datum=report['service']['power_datum_offsets_xyz_mm'].get(part,[0,0,0])
         return dict(part=part,xyz_mm=np.round(q,5).tolist(),local_xyz_mm=np.round(q-datum,5).tolist())
     report['service']['power_label_anchors']={
-        'inside_pd':anchor('trigger',[-78,31.71,29+DZ]),'pd':anchor('trigger',[-79,30.71,21+DZ]),
-        'buck':anchor('buck',[-81,-7.29,25+DZ]),'saddle':anchor('saddle',[-79.3,11.71,11.15]),
-        'retainer':anchor('lidDetail',[-77.5,21.5,30.19]),
-        'saddle_side':anchor('saddle',[-85.55,46.21,22+DZ]),'floor':anchor('floorDetail',[-79.1,-9,8.4])}
-    report.update(revision=revision,edition='aligned PD cold-fit')
-    report['service']['scope']=report['service']['scope'].replace('D2.10',revision)
-    report['trial_fit']['pd_alignment']=fit['pd_alignment']
-    report['trial_fit']['power_mount']=fit['power_mount']
-    report['sources'].update(prior_atlas_sha256=prior['assembly_sha256'],translated_power_mesh_counts=counts,
-        note='Current registered D2.11 STL facets and CAD form the base, panel, rebuilt carrier, lid, lid screws, commercial board gauges and USB-C shell/tongue. Both PCBs and their 17 illustrative component surfaces are 1.06 mm below D2.10. The mounting spine and base pegs retain their datum. The 59 Mac reference meshes retain the D2.10 registration. Optional antennas and alternative PCB v1 are separate historical studies.')
+        'inside_pd':anchor('trigger',[-78,31.71,29+dz]),'pd':anchor('trigger',[-79,30.71,21+dz]),
+        'buck':anchor('buck',[-81,-7.29,25+dz]),'saddle':anchor('saddle',[-79.3,11.71,11.15]),
+        'retainer':anchor('lidDetail',[-77.5,21.5,retainer_z]),
+        'saddle_side':anchor('saddle',[-85.55,46.21,22+dz]),'floor':anchor('floorDetail',[-79.1,-9,8.4])}
+    return counts
 
 
 if __name__=='__main__':

@@ -1,6 +1,6 @@
 # Contributing
 
-Use D2.11 as the current digital baseline. D2.10 and D2.9 are archived, and D2.8, including its M2.5 trial base, remains archived. For a physical fit report, name the exact revision, part, material and measurement setup. For older parts, the D2.7 release and its fit instructions remain available.
+Use D2.12 as the current digital baseline. D2.11, D2.10 and D2.9 are archived, and D2.8, including its M2.5 trial base, remains archived. For a physical fit report, name the exact revision, part, material and measurement setup. For older parts, the D2.7 release and its fit instructions remain available.
 
 ## Work from a checkout
 
@@ -48,10 +48,10 @@ This is permission to use your work, not an assignment of ownership or a patent 
 
 ## Report a fit result
 
-Start with the [D2.11 cold-fit kit](cad/solidcraft-m1/prototype-d211/published/d211-pd-cold-fit.zip) on an unpowered board. A useful report can be short:
+Start with the [complete D2.12 kit](cad/solidcraft-m1/prototype-d212/candidate/d212-low-profile-cold-fit.zip) and fit the unpowered board to the finished enclosure. A useful report can be short:
 
 - **Setup:** revision, part numbers, printer, material, nozzle size, first and subsequent layer heights, orientation, and whether supports were enabled.
 - **Observation:** exact location, whether the part sat freely, and any difference with and without the panel. Identify the plug or cable where relevant.
 - **Evidence:** measured value, units and measuring method, or a description if no measurement was taken. A detail photo with a scale is useful if you own it and intend to publish it.
 
-For D2.11, report how your USB-C plug fits beside Ethernet, whether the power modules seat without bending, how the short inserts and original screws fit the two-post sample, how the board seats, the clearance over the heatsink and adjacent metal parts, how the rerouted internal lead clears the wall during insertion and removal, and whether the RJ-45 latch is accessible with the selected feet fitted and PD connected. Follow the [current fit sheet](cad/solidcraft-m1/prototype-d211/FIT-FIRST.md). Keep private photos and supplier files out of the public repository.
+For D2.12, report how your USB-C plug fits beside Ethernet, whether the power modules seat without bending, how the short inserts and original screws fit the A/B seats on the finished base, how the board seats, the clearance over the heatsink and adjacent metal parts, how the rerouted internal lead clears the wall during insertion and removal, and whether the RJ-45 latch is accessible with the selected feet fitted and PD connected. Follow the [current fit sheet](cad/solidcraft-m1/prototype-d212/FIT-FIRST.md). Keep private photos and supplier files out of the public repository.

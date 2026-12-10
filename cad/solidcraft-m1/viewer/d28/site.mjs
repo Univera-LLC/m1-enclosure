@@ -21,7 +21,7 @@ if(mode==='preview'){
       const cdp=await browser.newBrowserCDPSession();
       try{renderer=hardwareRenderer((await cdp.send('SystemInfo.getInfo')).gpu);}finally{await cdp.detach();}
       checks.push(await checkAtlas(browser,url));
-      const editions=['D2.11','D2.10','D2.9','D2.8'];
+      const editions=['D2.12','D2.11','D2.10','D2.9','D2.8'];
       for(const rev of editions.slice(editions.indexOf(manifest.revision)+1)){
         const tag=rev.toLowerCase(), suffix=rev==='D2.8'?'m25-atlas-manifest':'manifest';
         const old=JSON.parse(await readFile(new URL('../../../../release/'+tag+'-'+suffix+'.json',import.meta.url),'utf8'));

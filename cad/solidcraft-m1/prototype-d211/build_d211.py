@@ -82,20 +82,19 @@ def groups():
     return ops
 
 
-def native(out,board,versions):
+def export_native(out,board,design,slug,board_label):
     dest=out/'geometry'; dest.mkdir()
-    exports={'d211-printable.step':prev.prior.d.PLASTICS,'d211-assembly.step':NAMES}
-    sc='d211-workbench.sc'
-    previous=q.read(download('cad-validation.json'))
+    exports={slug+'-printable.step':prev.prior.d.PLASTICS,slug+'-assembly.step':NAMES}
+    sc=slug+'-workbench.sc'
     with d1.c.SolidCraftMCP(timeout=360) as cad:
-        for label,features in groups():
+        for label,features in design:
             print(label,len(features),flush=True); d1.v.batch(cad,features)
         bodies=d1.v.measures(cad)
         assert set(bodies)==set(NAMES) and all(v['closed'] for v in bodies.values())
         for label,names in FILES.items():
             d1.v.batch(cad,[d1.cmd('file.export',path=str(dest/(label+'.glb')),bodies=names,quality='standard')])
         for p,names in exports.items(): cad.call('export',{'path':str(out/p),'bodies':names})
-        d1.v.batch(cad,[d1.cmd('file.insert_mesh',path=str(board),origin=False,name='Mac in unchanged D2.10 registration')])
+        d1.v.batch(cad,[d1.cmd('file.insert_mesh',path=str(board),origin=False,name=board_label)])
         cad.call('save',{'path':str(out/sc)})
     reference=tm.load_scene(board,process=False); counts={}
     assert len(reference.graph.nodes_geometry)==59
@@ -116,6 +115,12 @@ def native(out,board,versions):
             counts[p]=len(got)
     ext=np.array([[b['bbox'][side] for side in ('min','max')] for b in bodies.values()])
     lo,hi=ext[:,0].min(axis=0),ext[:,1].max(axis=0)
+    return dest,bodies,counts,len(timeline),lo,hi
+
+
+def native(out,board,versions):
+    previous=q.read(download('cad-validation.json'))
+    dest,bodies,counts,features,lo,hi=export_native(out,board,groups(),'d211','Mac in unchanged D2.10 registration')
     q.near(lo,[-89.5,-51.5,6]); q.near(hi,[77.5,58.41,39.9])
     for key in ('boards','population','socket','socket_insert','lid_screws','base'):
         dz=0 if key in ('lid_screws','base') else -PD_DROP
@@ -135,7 +140,7 @@ def native(out,board,versions):
     assert q.overlap(shell.translate([0,0,.47]),lid)>.01
     report={'revision':'D2.11','designation':'PD inlet aligned with Ethernet main opening; cold-fit trial',
         'basis':'Registered mm (+Y rear, +Z up). Same Mac and Z6 outer floor as D2.10. Bare dimensions exclude adhesive feet.',
-        'physical_status':'NOT TESTED','assembled_size_xyz_mm':(hi-lo).round(3).tolist(),'features':len(timeline),
+        'physical_status':'NOT TESTED','assembled_size_xyz_mm':(hi-lo).round(3).tolist(),'features':features,
         'groups':FILES,'print_bodies':prev.prior.d.PLASTICS,'bodies':bodies,'readback':counts,
         'owner_board_sha256':q.sha(board),'board_registration_delta_xyz_mm':[0,0,0],'reference_nodes_checked_in_workbench':59,
         'baseline_cad_report_sha256':q.sha(download('cad-validation.json')),'upstream_d29_board_sha256':previous['upstream_d29_board_sha256'],
@@ -181,12 +186,12 @@ def prints(out):
     return rows
 
 
-def slice_parts(out,rows,slicer):
+def slice_parts(out,rows,slicer,*,revision='D2.11',source=download,shifts=None):
     s=q.module('d211_slicing',HERE.parent/'prototype-d2/check_slices.py')
     s.TMP=out/'work-slices'; s.TMP.mkdir()
     cfg,profile=s.config(slicer)
-    assert profile==q.read(download('slice-checks.json'))['vendor_ini_sha256']
-    fine=cfg.with_name('d211-panel.ini'); content=cfg.read_text(encoding='utf8')
+    assert profile==q.read(source('slice-checks.json'))['vendor_ini_sha256']
+    fine=cfg.with_name(revision.lower().replace('.','')+'-panel.ini'); content=cfg.read_text(encoding='utf8')
     for k in ('layer_height','first_layer_height'):
         content,count=re.subn(r'(?m)^'+k+r'\s*=.*$',k+' = 0.10',content); assert count==1
     fine.write_text(content,encoding='utf8')
@@ -196,13 +201,14 @@ def slice_parts(out,rows,slicer):
         assert not rec['warnings'] and rec['input_sha256']==row['sha256'],(name,rec)
         if name.startswith('02-'): assert rec['layers']==26 and rec['bridge_regions']==0
         results[name]=rec; print('sliced',name,rec['layers'],flush=True)
-    q.write(out/'print/slice-checks.json',{'revision':'D2.11','physical_status':'NOT TESTED','vendor_ini_sha256':profile,
+    q.write(out/'print/slice-checks.json',{'revision':revision,'physical_status':'NOT TESTED','vendor_ini_sha256':profile,
         'cad_report_sha256':q.sha(out/'cad-validation.json'),'parts':results,'presets':s.PRESETS,'panel_layer_height_mm':.1})
     paths=q.module('d211_panel_paths',HERE.parent/'prototype-d22/panel_toolpaths.py')
     gcode=out/'work-slices/02-flat-rear-panel.gcode'
     layers=paths.deposited(gcode.read_text(encoding='utf8')); q.near(list(layers),np.arange(.1,2.61,.1),.00001)
-    axes=q.read(download('panel-paths.json'))['registered_centers_xz_mm']
-    axes['PD'][1]=round(axes['PD'][1]-PD_DROP,3)
+    axes=q.read(source('panel-paths.json'))['registered_centers_xz_mm']
+    for key,delta in ({'PD':-PD_DROP} if shifts is None else shifts).items():
+        axes[key][1]=round(axes[key][1]+delta,3)
     bb=q.read(out/'cad-validation.json')['bodies'][FILES['panel'][0]]['bbox']
     middle=(np.array(bb['min'])+bb['max'])[[0,2]]/2
     boundary=max((r[0] for r in layers[.1]['rings']),key=lambda r:np.ptp(r[:,0]))
@@ -215,7 +221,7 @@ def slice_parts(out,rows,slicer):
             assert all(len(h)==1 for h in hits) and len({h[0] for h in hits})==8,(z,hits)
         seg=np.asarray(layer['segments'])
         assert all(paths.rect_clearance(seg,origin+c,[.6,.6])>0 for c in axes.values()),z
-    q.write(out/'print/panel-paths.json',{'revision':'D2.11','input_stl_sha256':q.sha(out/'print/02-flat-rear-panel.stl'),
+    q.write(out/'print/panel-paths.json',{'revision':revision,'input_stl_sha256':q.sha(out/'print/02-flat-rear-panel.stl'),
         'gcode_sha256':q.sha(gcode),'distinct_connector_openings_first_four_layers':8,'registered_centers_xz_mm':axes,
         'layers_with_all_eight_centres_open':len(layers),'physical_status':'NOT TESTED'})
 

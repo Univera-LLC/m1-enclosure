@@ -1,23 +1,22 @@
 # Enclosure Lab
 
-**D2.11 · compact enclosure for Mac mini (M1, 2020) · Univera LLC**
+**D2.12 · compact enclosure for Mac mini (M1, 2020) · Univera LLC**
 
-[Explore D2.11 in 3D](https://univera-llc.github.io/m1-enclosure/) · [PD alignment and carrier changes](https://univera-llc.github.io/m1-enclosure/#compact-fit) · [Look under the lid](https://univera-llc.github.io/m1-enclosure/?view=inside#stage) · [Screenshots](https://univera-llc.github.io/m1-enclosure/#gallery) · [Compare with Apple’s case](https://univera-llc.github.io/m1-enclosure/compare/) · [D2.10 archive](https://univera-llc.github.io/m1-enclosure/d2.10/)
+[Explore D2.12 in 3D](https://univera-llc.github.io/m1-enclosure/) · [Four board supports](https://univera-llc.github.io/m1-enclosure/?view=base#stage) · [Rear ports](https://univera-llc.github.io/m1-enclosure/?view=rear#stage) · [Screenshots](https://univera-llc.github.io/m1-enclosure/#gallery) · [Compare with Apple’s case](https://univera-llc.github.io/m1-enclosure/compare/) · [D2.11 archive](https://univera-llc.github.io/m1-enclosure/d2.11/)
 
-D2.11 lowers the vertical USB-C power input by **1.06 mm** so its visible opening is centered beside the main Ethernet opening. In D2.9 the PD center sat 0.44 mm below that line; in D2.10 it was 1.06 mm above. The PD and step-down boards, socket, saddle seats and lid retainers now match the revised rear panel. The Mac ports and floor stay in their D2.10 positions. The bare case remains **167 × 109.91 × 33.90 mm**; choose adhesive feet separately.
+The bare case is **167 × 109.91 × 32.90 mm**, 1.00 mm lower than D2.11 with the same footprint. The Mac, all four supports, both power boards and the lid move down together. All eight rear ports follow, keeping the visible PD opening centered beside the wide Ethernet opening. Choose adhesive feet separately.
 
-The two M2.5 mounting seats stand 4.10 mm above the inner floor; the two unthreaded supports stand 6.20 mm high. The modeled board clears the floor by 3.10 mm at its lowest component. All 23 heatsink crests retain 2.10 mm of clearance under the lid.
+A/B stand 3.10 mm above the inner floor and take short M2.5 inserts. C/D stand 5.20 mm high, with 0.30 mm below the heatsink tabs. The broad bare PCB is 5.50 mm above the floor; its lowest modeled feature clears the floor by 2.10 mm. The gap above all 23 heatsink fins stays 2.10 mm. See the [D2.11/D2.12 overlay](cad/solidcraft-m1/prototype-d212/candidate/height-comparison.svg) and [why this revision stops here](cad/solidcraft-m1/prototype-d212/README.md).
 
 | What you need | Where to get it |
 | --- | --- |
-| Print for an unpowered fit | [D2.11 cold-fit kit: four case parts plus the M2.5 gauge and sample](cad/solidcraft-m1/prototype-d211/published/d211-pd-cold-fit.zip) · [Fit instructions](cad/solidcraft-m1/prototype-d211/FIT-FIRST.md) |
-| Check the mounts | [M2.5 post drawings and close-ups](https://univera-llc.github.io/m1-enclosure/#mount-trial) · [20 mm calibration cube](cad/solidcraft-m1/calibration/calibration-cube-20mm.stl) |
-| Inspect or edit the assembly | [SolidCraft workbench](cad/solidcraft-m1/prototype-d211/published/d211-workbench.sc) · [Assembly STEP](cad/solidcraft-m1/prototype-d211/published/d211-assembly.step) · [Printable STEP](cad/solidcraft-m1/prototype-d211/published/d211-printable.step) |
-| Check what was verified | [Fit measurements from CAD](cad/solidcraft-m1/prototype-d211/published/fit-validation.json) · [Slicer results](cad/solidcraft-m1/prototype-d211/published/slice-checks.json) · [Published file hashes](release/d2.11-manifest.json) |
+| Fit the complete enclosure | [D2.12 kit: matched parts 01–04](cad/solidcraft-m1/prototype-d212/candidate/d212-low-profile-cold-fit.zip) · [Assembly and fit guide](cad/solidcraft-m1/prototype-d212/FIT-FIRST.md) |
+| Inspect or edit the assembly | [SolidCraft workbench](cad/solidcraft-m1/prototype-d212/candidate/d212-workbench.sc) · [Assembly STEP](cad/solidcraft-m1/prototype-d212/candidate/d212-assembly.step) · [Printable STEP](cad/solidcraft-m1/prototype-d212/candidate/d212-printable.step) |
+| Check the CAD or displayed parts | [Geometry and clearances](cad/solidcraft-m1/prototype-d212/candidate/fit-validation.json) · [Atlas evidence](cad/solidcraft-m1/viewer/d212/evidence/geometry.json) · [Release file hashes](release/d2.12-manifest.json) |
 
-Use the matching D2.11 power saddle, rear panel and lid with the D2.10/D2.11 base. Check your PD plug in both orientations with Ethernet connected. Try the gauge and two-post sample with the actual brass inserts and original screws before printing the complete case. Check the loaded carrier, the new wire route throughout insertion, and the Ethernet latch with the selected feet fitted. Physical fit, closed-case cooling, powered operation and wireless performance have not been tested for this trial.
+Use the D2.12 saddle (01), panel (02) and base (03) together. The lid (04) is identical to D2.11. The first unpowered fit is on the finished enclosure; 00 and 06 are optional. Actual clearances, screw engagement, wiring, cooling and wireless performance remain unmeasured.
 
-Run `python tools/verify_release.py` to check the release offline. See [CAD tools](docs/CAD-BUILD.md), [viewer and browser checks](docs/VIEWER.md) and [contributing](CONTRIBUTING.md). Previous releases: [D2.10 lower enclosure](release/d2.10-manifest.json), [D2.9 compact trial](release/d2.9-manifest.json), [D2.8 M2.5](release/d2.8-m25-atlas-manifest.json), [original D2.8](release/d2.8-manifest.json), [D2.7](release/d2.7-manifest.json) and [D2.6](release/d2.6-manifest.json).
+Run `python tools/verify_release.py` to check the release offline. See [CAD tools](docs/CAD-BUILD.md), [viewer checks](docs/VIEWER.md) and [contributing](CONTRIBUTING.md). Previous releases: [D2.11](release/d2.11-manifest.json), [D2.10](release/d2.10-manifest.json), [D2.9](release/d2.9-manifest.json), [D2.8 M2.5](release/d2.8-m25-atlas-manifest.json), [original D2.8](release/d2.8-manifest.json), [D2.7](release/d2.7-manifest.json) and [D2.6](release/d2.6-manifest.json).
 
 ## Use and attribution
 

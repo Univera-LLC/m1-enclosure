@@ -1,15 +1,17 @@
 # Rebuild the CAD and print kits
 
-The default build regenerates [D2.11](../cad/solidcraft-m1/prototype-d211/README.md) from the public D2.10 baseline. Install the pinned tools below and the viewer dependencies with `npm ci --prefix cad/solidcraft-m1/viewer`. Use a new directory:
+The default build regenerates [D2.12](../cad/solidcraft-m1/prototype-d212/README.md) using the frozen public D2.11 inputs. To inspect or fit the released geometry, use the [full kit](../cad/solidcraft-m1/prototype-d212/candidate/d212-low-profile-cold-fit.zip), [native CAD](../cad/solidcraft-m1/prototype-d212/candidate/d212-workbench.sc) or [atlas](https://univera-llc.github.io/m1-enclosure/). A sample print or rebuild is not required.
+
+To reproduce the engineering reports from source, install the pinned tools below and run in a new directory:
 
 ```powershell
 ./project.ps1 doctor -Profile cad
-./project.ps1 build -OutputPath build/d211-first
+./project.ps1 build -OutputPath build/d212-first
 ```
 
-The build writes the native workbench, both STEP files, four case STLs, the two-post sample from the unchanged base, fit and slice reports and the cold-fit kit under `cad/`. The [atlas](https://univera-llc.github.io/m1-enclosure/) shows the matching parts and sections. All D2.11 dimensions exclude adhesive feet; the shell underside is at Z=6 mm in the registered D2.8 board frame. No build publishes or sends a print job.
+The build writes the native workbench, both STEP files, four STLs, optional two-post sample, digital fit and slice reports, kit and dimensioned comparison into the selected directory. It never operates a printer or publishes the site. Dimensions exclude adhesive feet; the shell underside is at Z=6 mm in the registered board frame.
 
-The [D2.8 source](../cad/solidcraft-m1/prototype-d28/README.md) and its original evidence remain available. The external STL below is for historical D2.6/D2.7 rebuilds; D2.11 does not need it.
+The [D2.11](../cad/solidcraft-m1/prototype-d211/README.md) and [D2.8 sources](../cad/solidcraft-m1/prototype-d28/README.md) remain available. The external STL below is for historical D2.6/D2.7 rebuilds; D2.12 uses the released registered reference.
 
 ## Install the pinned tools
 

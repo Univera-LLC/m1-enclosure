@@ -1,0 +1,85 @@
+{
+  "artifact": {
+    "revision": "D2.12",
+    "route_count": 750,
+    "pages_sha256": "fe277dff79f14a1322b3db9ff97213e1acfe4722d31f20262c0a88d5fbbb12fa",
+    "index_sha256": "9f1ace46e8627a1e62113b3cd640f0761cad26089b32d96f7ea263e0a099ec29",
+    "suite_sha256": "9ea278edf0c805f80a12c0e2e69a4b72af88c6276826338ffd0120a321f22cdc"
+  },
+  "result": {
+    "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+    "checks": [
+      {
+        "revision": "D2.12",
+        "views": 8,
+        "port_probes": 16,
+        "downloads": 11,
+        "shell_mm": [
+          167,
+          109.91,
+          32.9
+        ],
+        "static_gallery": true,
+        "mobile": true,
+        "service_motion": true
+      },
+      {
+        "revision": "D2.11",
+        "views": 8,
+        "port_probes": 16,
+        "downloads": 11,
+        "shell_mm": [
+          167,
+          109.91,
+          33.9
+        ],
+        "static_gallery": true,
+        "mobile": true,
+        "service_motion": true
+      },
+      {
+        "revision": "D2.10",
+        "views": 8,
+        "port_probes": 16,
+        "downloads": 11,
+        "shell_mm": [
+          167,
+          109.91,
+          33.9
+        ],
+        "static_gallery": true,
+        "mobile": true,
+        "service_motion": true
+      },
+      {
+        "revision": "D2.9",
+        "views": 8,
+        "port_probes": 16,
+        "downloads": 11,
+        "shell_mm": [
+          167,
+          109.91,
+          35.4
+        ],
+        "static_gallery": true,
+        "mobile": true,
+        "service_motion": true
+      },
+      {
+        "revision": "D2.8",
+        "views": 8,
+        "port_probes": 16,
+        "downloads": 19,
+        "shell_mm": [
+          170,
+          111.91,
+          39
+        ],
+        "static_gallery": true,
+        "mobile": true,
+        "service_motion": true
+      }
+    ],
+    "d27_archive": "passed"
+  }
+}

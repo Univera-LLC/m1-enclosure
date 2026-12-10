@@ -1,0 +1,68 @@
+"""Bind the complete D2.12 kit, CAD reports, atlas and screenshots without a slicer or renderer."""
+from zipfile import ZipFile
+
+from verify_d210 import GAUGE, SAMPLE
+from verify_d29 import PARTS, REPORTS, check_compact_atlas, digest
+from verify_release import load, require
+
+KIT = 'd212-low-profile-cold-fit.zip'
+
+
+def verify_profile(manifest,paths,previous,previous_scene):
+    D,R='downloads/d2.12/','reference/d2.12/'
+    def sha(route): return manifest['files'][route]['sha256']
+    def d(n): return sha(D+n)
+    def prior(n): return previous['files']['downloads/d2.11/'+n]['sha256']
+    reports=(*REPORTS,'sample-checks.json')
+    cad,fit,stls,sliced,panel,sample=(load(paths[D+n]) for n in reports)
+    scene,capture=(load(paths[R+n]) for n in ('geometry.json','posters.json'))
+    src=scene['sources']
+    require(manifest['atlas_variant']=='low-profile' and manifest['kit_notices']==['LICENSE','THIRD_PARTY.md']
+            and all(r['revision']=='D2.12' for r in (manifest,cad,fit,stls,sliced,panel,sample,scene,capture))
+            and all(r['physical_status']=='NOT TESTED' for r in (manifest,cad,fit,stls,sliced,panel,sample,scene))
+            and fit['status']=='passed','wrong D2.12 revision or physical status')
+    require(d(PARTS[2])==fit['measured_print_base_sha256']==scene['base_sha256']==sample['source_base_sha256'],'wrong printable base')
+    require(all(d(n)!=prior(n) for n in (*PARTS[:3],SAMPLE)) and all(d(n)==prior(n) for n in (PARTS[3],GAUGE))
+            and [d(n) for n in PARTS]==[fit['measured_print_'+k+'_sha256'] for k in ('saddle','panel','base','lid')],
+            'incorrect D2.12 matched parts')
+    require(prior('cad-validation.json')==cad['baseline_cad_report_sha256'] and prior('fit-validation.json')==fit['baseline_fit_report_sha256']
+            and src['prior_atlas_sha256']==previous_scene['assembly_sha256']
+            and cad['board_registration_delta_xyz_mm']==cad['power_registration_delta_xyz_mm']==[0,0,-1]
+            and cad['reference_nodes_checked_in_workbench']==59 and sha(R+'mac-board-reference.glb')==cad['owner_board_sha256']==src['board_sha256']
+            and src['board_sha256']!=previous_scene['sources']['board_sha256'], 'different baseline or board registration')
+    require(d('cad-validation.json')==stls['cad_report_sha256']==sliced['cad_report_sha256']==sample['cad_report_sha256']
+            ==fit['candidate_cad_report_sha256']==src['cad_report_sha256'] and d('fit-validation.json')==src['fit_report_sha256']
+            and d('stl-checks.json')==src['stl_checks_sha256']==sample['stl_checks_sha256'], 'different CAD or fit evidence')
+    require(cad['readback']=={'d212-printable.step':4,'d212-assembly.step':16,'d212-workbench.sc':75}
+            and cad['files_sha256']=={n:d(n) for n in cad['readback']}, 'wrong native assembly readbacks')
+    require(cad['assembled_size_xyz_mm']==fit['bare_size_mm']==scene['size_xyz_mm']==[167,109.91,32.9]
+            and len(fit['assembly_motions'])==4 and len(fit['air_corridors'])==21 and fit['seated_pairs']==136
+            and fit['maximum_seated_overlap_mm3']<.00045,'wrong bare shell or assembly report')
+    s,t,m=fit['board_supports'],scene['trial_fit'],scene['mount_trial']
+    require(t['board_supports']==s and [s['posts'][k]['height_above_floor_mm'] for k in 'ABCD']==[3.1,3.1,5.2,5.2]
+            and [s['posts'][k]['gap_to_ring_or_tab_mm'] for k in 'ABCD']==[0,0,.3,.3] and
+            [s['bare_pcb_to_floor_mm'],s['lowest_to_solid_floor_mm'],s['fin_to_roof_mm'],s['fins']]==[5.5,2.1,2.1,23]
+            and [p['land_z_mm'] for p in m['unthreaded_anti_tip']]==[13.6,13.6] and
+            [p['axis_xy_mm'] for p in m['display_probes']]==[s['posts'][k]['axis_xy_mm'] for k in 'AB']
+            and all([p['pocket_depth_mm'],p['floor_under_pocket_mm']]==[3.7,1.8] for p in m['display_probes'])
+            and [sample['blind_depth_mm'],sample['floor_under_pilot_mm']]==[3.7,1.8], 'wrong lowered board supports')
+    ports={p['id']:p for p in scene['port_fit']['ports']}
+    old={p['id']:p for p in previous_scene['port_fit']['ports']}
+    require(len(ports)==8 and ports.keys()==old.keys() and {k:p['axis_xz_mm'] for k,p in ports.items()}==fit['ports']['axes_xz_mm']
+            and t['ports']==fit['ports'] and fit['ports']['pd_and_ethernet_opening_centers_z_mm']==[20.04]*2 and
+            ports['PD']['opening_center_xz_mm'][1]==20.04 and ports['PD']['axis_xz_mm'][1]==20.14 and
+            all(abs(p['axis_xz_mm'][1]-old[k]['axis_xz_mm'][1]+1)<.001 and p['axis_xz_mm'][0]==old[k]['axis_xz_mm'][0]
+                for k,p in ports.items()),'wrong rear opening or PD alignment')
+    require(t['power']==fit['power'] and [t['power'][k] for k in ('post_seated_mm','post_during_insertion_mm','mini_peg_clearance_mm')]
+            ==[1.25,.55,.59] and src['translated_power_mesh_counts']=={'trigger':7,'buck':16,'socket':2}
+            and [scene['service']['power_datum_offsets_xyz_mm'][k][2] for k in ('trigger','buck','socket','saddle')]==[-2.06]*3+[0],
+            'wrong power carrier or module registration')
+    require(set(stls['parts'])==set(PARTS)==set(sliced['parts']) and all(d(n)==stls['parts'][n]['sha256']==sliced['parts'][n]['input_sha256']
+            for n in PARTS) and panel['input_stl_sha256']==d(PARTS[1]) and sample['sample_mesh_sha256']==d(SAMPLE), 'wrong kit inputs')
+    expected={n:d(n) for n in (*PARTS,GAUGE,SAMPLE,'LICENSE','THIRD_PARTY.md','CREDITS.txt','FIT-FIRST.md')}
+    expected.update({'checks/'+n:d(n) for n in reports})
+    with ZipFile(paths[D+KIT]) as kit:
+        require(sorted(kit.namelist())==sorted(expected),'wrong or duplicate kit entries')
+        for name,signature in expected.items():
+            require(digest(kit.read(name))==signature,'kit member differs: '+name)
+    check_compact_atlas(scene,capture,paths,stls,sha,D,R,'d212-overview.webp','low-profile full enclosure')

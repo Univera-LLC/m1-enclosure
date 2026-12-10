@@ -30,6 +30,14 @@ try{
     assert.equal(sha(gunzipSync(Buffer.from(await page.locator('#'+id).textContent(),'base64'))),geometry[key]);
   }
   assert.equal(geometry.mount_trial.mesh_count,92);
+  if(revision==='D2.12'){
+    const pd=geometry.port_fit.ports.find(p=>p.id==='PD');
+    assert.deepEqual(geometry.size_xyz_mm,[167,109.91,32.9]);
+    assert.equal(geometry.mount_trial.dimensions.bearing_z,11.5);
+    assert.equal(pd.opening_center_xz_mm[1],20.04);
+    assert.equal(pd.axis_xz_mm[1],20.14);
+    assert.equal(geometry.service.power_datum_offsets_xyz_mm.socket[2],-2.06);
+  }
   if(revision==='D2.10'){
     assert.deepEqual(geometry.size_xyz_mm,[167,109.91,33.9]);
     assert.equal(geometry.mount_trial.dimensions.bearing_z,12.5);

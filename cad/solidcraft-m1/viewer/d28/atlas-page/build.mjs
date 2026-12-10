@@ -17,19 +17,20 @@ import {compactStudy} from '../../d29/compact-study.mjs';
 import {lowerAtlasPlugin,makeAtlasPlugin} from '../../d210/atlas-plugin.mjs';
 import {lowerStudy} from '../../d210/lower-study.mjs';
 import {pdStudy} from '../../d211/pd-study.mjs';
+import {profileStudy} from '../../d212/profile-study.mjs';
 
-const {values: args} = parseArgs({options:{output:{type:'string'},draft:{type:'boolean'},m25:{type:'boolean'},d29:{type:'boolean'},d210:{type:'boolean'},d211:{type:'boolean'},kit:{type:'string'},evidence:{type:'string'},posters:{type:'string'}}});
-assert(args.output&&[args.m25,args.d29,args.d210,args.d211].filter(Boolean).length<=1,'Usage: node build.mjs --output NEW_DIR [--m25 | --d29 | --d210 | --d211] [--draft] [--evidence EVIDENCE_DIR] [--posters POSTER_DIR] [--kit KIT_DIR]');
+const {values: args} = parseArgs({options:{output:{type:'string'},draft:{type:'boolean'},m25:{type:'boolean'},d29:{type:'boolean'},d210:{type:'boolean'},d211:{type:'boolean'},d212:{type:'boolean'},kit:{type:'string'},evidence:{type:'string'},posters:{type:'string'}}});
+assert(args.output&&[args.m25,args.d29,args.d210,args.d211,args.d212].filter(Boolean).length<=1,'Choose one revision and a new --output directory.');
 const here = dirname(fileURLToPath(import.meta.url)), viewer = resolve(here,'../..'), cad = dirname(viewer), root = resolve(cad,'../..');
-const aligned=Boolean(args.d211), lower=Boolean(args.d210||aligned),compact=Boolean(args.d29||lower),trial=Boolean(args.m25);
-const current=aligned?'d211':lower?'d210':compact?'d29':'d28';
+const profile=Boolean(args.d212),aligned=Boolean(args.d211||profile),lower=Boolean(args.d210||aligned),compact=Boolean(args.d29||lower),trial=Boolean(args.m25);
+const current=profile?'d212':aligned?'d211':lower?'d210':compact?'d29':'d28';
 const out=resolve(args.output), evidenceDir=resolve(args.evidence||join(here,compact?'../../'+current+'/evidence':trial?'../m25-evidence':'../atlas-evidence'));
 const json = async path => JSON.parse(await readFile(path,'utf8'));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const mm = n => new Intl.NumberFormat('uk-UA',{maximumFractionDigits:2}).format(n);
 const L = n => new Intl.NumberFormat('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
 const escapeScript = s => s.replace(/<\/script/gi,'<\\/script');
-const revision = aligned?'D2.11':lower?'D2.10':compact?'D2.9':'D2.8', dir = 'downloads/'+revision.toLowerCase()+'/', kit=resolve(args.kit||join(cad,'prototype-'+current+'/published'));
+const revision = profile?'D2.12':aligned?'D2.11':lower?'D2.10':compact?'D2.9':'D2.8', dir = 'downloads/'+revision.toLowerCase()+'/', kit=resolve(args.kit||join(cad,'prototype-'+current,profile?'candidate':'published'));
 const receipt = await json(join(root,'release/d2.8-manifest.json'));
 assert.equal(receipt.revision,'D2.8');
 async function verifiedBytes(route) {
@@ -44,7 +45,7 @@ const originalModel = original.match(/<script id="model-bytes" type="application
 assert(originalModel,'Missing frozen D2.8 assembly');
 const releasedFile=name=>compact?readFile(join(kit,basename(name))):verifiedBytes(dir+name);
 const geometry=await json(join(evidenceDir,'geometry.json'));
-const plugin=aligned?makeAtlasPlugin('d211-atlas',new URL('../../d211/catalog.js',import.meta.url)):lower?lowerAtlasPlugin:compactAtlasPlugin;
+const plugin=aligned?makeAtlasPlugin(current+'-atlas',new URL('../../'+current+'/catalog.js',import.meta.url)):lower?lowerAtlasPlugin:compactAtlasPlugin;
 const post=geometry.trial_fit?.power_side_installation;
 const powerReview=aligned?{anchors:geometry.service.power_label_anchors,post:
   {seated_PD_to_post_mm:post.seated_PD_to_post_mm,min_post_to_loaded_carrier_mm:post.min_post_to_loaded_carrier_mm}}:null;
@@ -58,7 +59,8 @@ const [originalPrimary,studies,refs,fit,service,stls,slices,panel,outline,oldDia
   readFile(join(viewer,'node_modules/three/LICENSE'),'utf8'),
   build({entryPoints:[join(here,'../atlas-runtime',trial?'m25-entry.js':'app.js')],plugins:compact?[plugin]:[],define:{__COMPACT_POWER__:String(compact),__FDM_REVISION__:JSON.stringify(revision),...(aligned?{__PD_REVIEW__:JSON.stringify(powerReview)}:{})},bundle:true,write:false,format:'iife',target:['es2021'],minify:true,legalComments:'inline'}),
 ]);
-const template=rawTemplate.replace(/<!--aligned-->([\s\S]*?)<!--last-lower-->([\s\S]*?)<!--end-aligned-->/g,(_,a,b)=>aligned?a:b)
+const template=rawTemplate.replace(/<!--low-profile-->([\s\S]*?)<!--earlier-->([\s\S]*?)<!--end-profile-->/g,(_,a,b)=>profile?a:b)
+  .replace(/<!--aligned-->([\s\S]*?)<!--last-lower-->([\s\S]*?)<!--end-aligned-->/g,(_,a,b)=>aligned?a:b)
   .replace(/<!--lower-->([\s\S]*?)<!--prior-->([\s\S]*?)<!--end-lower-->/g,(_,a,b)=>lower?a:b)
   .replace(/<!--compact-only-->([\s\S]*?)<!--historical-->([\s\S]*?)<!--end-compact-->/g,(_,c,h)=>compact?c:h)
   .replace(/(?:<!--compact-->([\s\S]*?))?<!--trial-->([\s\S]*?)(?:<!--baseline-->([\s\S]*?))?<!--end-trial-->/g,(_,c,t,b)=>compact?(c??b??''):trial?t:(b||''));
@@ -79,13 +81,13 @@ if(trial||compact){
     connector_to_wall_mm:studies.connector_to_wall_mm,mount_trial:studies.mount_trial};
   model=packGLB(bytes);
 }
-const dimensions=compact?fit.bare_shell_size_xyz_mm:fit.assembled_size_xyz_mm;
-assert.deepEqual(dimensions,compact?[167,109.91,lower?33.9:35.4]:[170,111.91,39]); assert.equal(primary.connector_to_wall_mm.distance,compact?5.95:7.95);
+const dimensions=profile?fit.bare_size_mm:compact?fit.bare_shell_size_xyz_mm:fit.assembled_size_xyz_mm;
+assert.deepEqual(dimensions,compact?[167,109.91,profile?32.9:lower?33.9:35.4]:[170,111.91,39]); assert.equal(primary.connector_to_wall_mm.distance,compact?5.95:7.95);
 assert.equal(studies.revision,revision); assert.equal(studies.assembly_sha256,primary.model_sha256); assert.equal(studies.reference_sha256,sha(refs));
 for (const [key,file] of [['cad','cad-validation.json'],['fit','fit-validation.json'],...(compact?[]:[['service','service-checks.json']])])
   assert.equal(studies.sources[key+'_report_sha256'],compact?sha(await releasedFile(file)):receipt.files[dir+file].sha256,file);
 const portData=studies.port_fit, motion=studies.service;
-assert.equal(portData.ports.length,8); assert.deepEqual(motion.board_install_xyz_mm,compact?fit.continuous_motion['Mac installation with rear panel seated'].steps_xyz_mm:fit.board_install_xyz_offsets_mm);
+assert.equal(portData.ports.length,8); assert.deepEqual(motion.board_install_xyz_mm,profile?fit.assembly_motions['Mac insertion'].steps_xyz_mm:compact?fit.continuous_motion['Mac installation with rear panel seated'].steps_xyz_mm:fit.board_install_xyz_offsets_mm);
 assert.equal(refs.toString('ascii',0,4),'glTF'); assert.equal(refs.readUInt32LE(8),refs.length);
 // Lock the encoder as well as the input: native zlib can produce different
 // valid DEFLATE bytes between Node distributions. mtime=0 removes wall time.
@@ -117,7 +119,7 @@ const gallery=[
   ['overview','overview','Корпус у зборі','Порти, кришка й боковина'],
   ['inside','inside','Що під кришкою','Плата Mac, радіатор і гніздо біля стінки'],
   ['bottom','bottom','Нижня поверхня',compact?'Повітрозабір без накладних ніжок':'Чотири ніжки по 3 мм і повітрозабір'],
-  ['base','base',trial||compact?'Пробне дно M2,5':'Порожнє шасі',trial||compact?'Дві стійки Ø7 мм з боку внутрішнього живлення':'Опори плати та суцільна ділянка замість кнопки'],
+  ['base','base',profile?'Чотири опори плати':trial||compact?'Пробне дно M2,5':'Порожнє шасі',profile?'Дві посадки M2,5 і дві опори без різьби':trial||compact?'Дві стійки Ø7 мм з боку внутрішнього живлення':'Опори плати та суцільна ділянка замість кнопки'],
   ['board-back','board&amp;side=back','Плата зі звороту','Кріплення й контур плати без корпуса'],
   ['panel-back','rear&amp;part=panel&amp;solo=1&amp;side=back','Кишені портів','Внутрішня поверхня задньої панелі'],
   ...(compact?[['power','power&amp;mounts=1&amp;spread=40','Тримач USB-C','Плати в посадці біля стійки кришки']]:[]),
@@ -164,7 +166,7 @@ if(compact){
   names.steps={'d29-printable.step':'Чотири друковані деталі','d29-assembly.step':'Збірка з кріпленням і модулями'};
   names.native={'d29-workbench.sc':'Редагована збірка SolidCraft'};
   if(lower){
-    names.kits={[current+(aligned?'-pd':'-lower')+'-cold-fit.zip']:'Комплект '+revision+' · чотири деталі корпуса та два зразки M2,5'};
+    names.kits={[current+(profile?'-low-profile':aligned?'-pd':'-lower')+'-cold-fit.zip']:profile?'Повний корпус D2.12 · деталі 01–04':('Комплект '+revision+' · чотири деталі корпуса та два зразки M2,5')};
     names.steps={[current+'-printable.step']:'Чотири друковані деталі',[current+'-assembly.step']:'Збірка з кріпленням і модулями'};
     names.native={[current+'-workbench.sc']:'Редагована збірка SolidCraft'};
   }
@@ -177,7 +179,7 @@ const board=await link('reference/'+revision.toLowerCase()+'/mac-board-reference
 const svgBox=data=>{const box=data.toString().match(/\bviewBox="0 0 ([\d.]+) ([\d.]+)"/);assert(box);return box.slice(1);};
 const srcSVG=bytes=>'data:image/svg+xml;base64,'+bytes.toString('base64');
 const mountPage=lower?{style:await readFile(join(here,'m25.css'),'utf8')}:trial||compact?await trialPage(here,cad,link,sha):null;
-const compactInfo=lower?await lowerStudy({kit,fit,studies,link,alignedStudy:aligned?pdStudy:null}):compact?await compactStudy({kit,cad,fit,mountPage,link}):null;
+const compactInfo=profile?await profileStudy({kit,fit,studies,link}):lower?await lowerStudy({kit,fit,studies,link,alignedStudy:aligned?pdStudy:null}):compact?await compactStudy({kit,cad,fit,mountPage,link}):null;
 const slots={
   REV:revision, CSS:css+(trial||compact?'\n'+mountPage.style:''), MODEL:model, REFERENCES:refsPacked, EVIDENCE:JSON.stringify(primary), PORT_DATA:JSON.stringify(portData), SERVICE_DATA:JSON.stringify(motion),
   POSTERS:JSON.stringify(poster), POSTER:poster.overview, GALLERY:gallery, TABS:tabs, BUNDLE:escapeScript(bundle.outputFiles[0].text), LEGACY_MODES:JSON.stringify(Object.keys(oldContent.modes)),

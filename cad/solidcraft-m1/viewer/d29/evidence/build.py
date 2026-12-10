@@ -24,7 +24,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def primary(original, replacements, lower_board=(), illustrated_offsets=None):
+def primary(original, replacements, lower_board=(), illustrated_offsets=None, board_drop_mm=1.50):
     """Reuse unaltered glTF attributes verbatim. New surfaces use print facets in native millimetres."""
     old, raw = m25.chunks(original)
     data = bytearray()
@@ -66,7 +66,7 @@ def primary(original, replacements, lower_board=(), illustrated_offsets=None):
             assert a['componentType']==5126 and a['type']=='VEC3' and not v.get('byteStride')
             xyz=np.frombuffer(raw,dtype='<f4',count=3*a['count'],offset=v.get('byteOffset',0)+a.get('byteOffset',0)).reshape(-1,3).copy()
             if name in lower_board:
-                xyz[:,1]-=.0015
+                xyz[:,1]-=board_drop_mm*.001
             else:
                 xyz+=np.asarray(illustrated_offsets[name])[[0,2,1]]*[.001,.001,-.001]
             p={**p,'attributes':{k:add(xyz) if k=='POSITION' else copy(i) for k,i in p['attributes'].items()},'indices':copy(p['indices'])}
@@ -95,12 +95,14 @@ def readback(data):
     return dict(atlas.read_glb(io.BytesIO(data)))
 
 
-def supplements(original, new, lower=False):
+def supplements(original, new, lower=False, extra_drop_mm=0.):
     old = readback(original)
     extra = {n:m for n,m in old.items() if n.startswith(('v1__','d2__rf__'))}
     assert len(extra)==34 and sum(n.startswith('v1__') for n in extra)==31
     if lower:
-        extra['d2__rf__antenna__SOURCE_13'].apply_translation([0,0,-1.5])
+        extra['d2__rf__antenna__SOURCE_13'].apply_translation([0,0,-1.5-extra_drop_mm])
+    if extra_drop_mm:
+        extra['d2__rf__antenna__SOURCE_14'].apply_translation([0,0,-extra_drop_mm])
     sections = {}
     for part, group, lo, hi in [('floorDetail','chassis',[-86.95,-30,5.95],[-72,58.41,39.05]),
                                 ('lidDetail','lid',[-86.95,-30,8],[-72.5,58.41,41.45])]:
@@ -112,7 +114,7 @@ def supplements(original, new, lower=False):
         sections[node] = {'source_mesh':name,'box_xyz_mm':[lo,hi],'volume_mm3':round(crop.volume(),4)}
         assert crop.volume() > 20
         if group == 'chassis':
-            ramp = .65 if lower else 0.
+            ramp = .65+extra_drop_mm if lower else 0.
             for z,x in [(10.,-83.55),(31.95-ramp,-83.20),(34.-ramp,-82.85)]:
                 assert abs(crop.ray_cast([-81.4,27,z],[-84.2,27,z])[0].position[0]-x)<.01
     scene = tm.Scene()
@@ -140,6 +142,9 @@ def build(candidate, dest, profile=None):
     cad_hash = digest((candidate/'cad-validation.json').read_bytes())
     assert prints['cad_report_sha256']==fit['candidate_cad_report_sha256']==cad_hash
     revision = getattr(profile,'revision','D2.10' if profile else 'D2.9')
+    if hasattr(profile,'viewer_fit'):
+        fit=profile.viewer_fit(fit,cad,candidate)
+    board_drop=getattr(profile,'board_drop_mm',1.50)
     assert fit['status']=='passed' and prints['revision']==revision and fit['physical_status']=='NOT TESTED'
     old = readback(original)
     by_body = {n.split('__')[-1]: n for n in old}
@@ -173,10 +178,10 @@ def build(candidate, dest, profile=None):
     assert len(board)==59
     if profile:
         for n,m in board.items():
-            assert np.allclose(m.triangles,old[n].triangles+[0,0,-1.50],rtol=0,atol=.00002),n
+            assert np.allclose(m.triangles,old[n].triangles+[0,0,-board_drop],rtol=0,atol=.00002),n
         replacements.update(board)
     offsets=profile.power_meshes(old,native,by_body,replacements,cad,fit) if hasattr(profile,'power_meshes') else None
-    raw = primary(original,replacements,board if profile else (),offsets)
+    raw = primary(original,replacements,board if profile else (),offsets,board_drop)
     new = readback(raw)
     assert set(old)-set(new)=={n for n in old if '__feet__' in n}
     deltas = {}
@@ -193,7 +198,7 @@ def build(candidate, dest, profile=None):
             assert np.allclose(mesh.triangles,new[key].triangles,rtol=0,atol=.00002),n
     if not profile:
         assert all(np.array_equal(mesh.triangles,new[n].triangles) for n,mesh in board.items())
-    extra,sections = supplements(historic,new,lower=bool(profile))
+    extra,sections = supplements(historic,new,lower=bool(profile),extra_drop_mm=board_drop-1.50)
     shell = np.array([new[n].bounds for n in print_names])
     low,high = shell[:,0].min(axis=0),shell[:,1].max(axis=0)
     assert np.allclose(high-low,fit['bare_shell_size_xyz_mm'],rtol=0,atol=.00002)
@@ -252,7 +257,7 @@ def build(candidate, dest, profile=None):
                          display_probes=posts,source_stl=base_file,scope='Two M2.5 trial pilots. Inserts and board screws are not modelled.'),
         printed_meshes=stl_meta,display_vs_input_max_coordinate_delta_mm=deltas,
         trial_fit={k:fit[k] for k in ('inner_power_side_x_mm','inner_front_y_mm','roof_underside_z_mm','fin_to_roof_mm','fin_crests',
-                                       'power_side_plane_clearance_mm','antenna_11_front_plane_gap_mm','power_side_installation')},
+                                       'power_side_plane_clearance_mm','antenna_11_front_plane_gap_mm','power_side_installation') if k in fit},
         sources=dict(board_sha256=cad['owner_board_sha256'],cad_report_sha256=cad_hash,fit_report_sha256=digest((candidate/'fit-validation.json').read_bytes()),
                      stl_checks_sha256=digest((candidate/'print/stl-checks.json').read_bytes()),prior_reference_sha256=digest(historic),
                      historical_reference_assembly_sha256=baseline['sources']['historical_reference_assembly_sha256'],

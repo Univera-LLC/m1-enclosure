@@ -1,0 +1,91 @@
+{
+  "revision": "D2.12",
+  "physical_status": "NOT TESTED",
+  "parts": {
+    "01-power-saddle.stl": {
+      "body": "D2_POWER_SADDLE",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "registered_to_bed_translation_mm": [
+        85.65,
+        33.89,
+        -8.4
+      ],
+      "size_xyz_mm": [
+        11.2,
+        89.79,
+        16.64
+      ],
+      "closed_shells": 1,
+      "volume_mm3": 1844.54,
+      "sha256": "58748bb78430d147d2cc41ad6124e74f76eb24771db9dc0540c14afd17bfa7c5"
+    },
+    "02-flat-rear-panel.stl": {
+      "body": "D26_PROFILED_IO_PLATE",
+      "rotation_xyz_deg": [
+        -90,
+        0,
+        0
+      ],
+      "registered_to_bed_translation_mm": [
+        86.1,
+        -8.7,
+        57.36
+      ],
+      "size_xyz_mm": [
+        160.2,
+        25.4,
+        2.6
+      ],
+      "closed_shells": 1,
+      "volume_mm3": 7911.728,
+      "sha256": "09f57788ebd4469a1cb427e784fbf4aed2e9b6a7a9ab457fc368b21a39f6c779"
+    },
+    "03-monolithic-base.stl": {
+      "body": "D2_MONO_BASE",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "registered_to_bed_translation_mm": [
+        89.5,
+        51.5,
+        -6.0
+      ],
+      "size_xyz_mm": [
+        167.0,
+        109.91,
+        30.5
+      ],
+      "closed_shells": 1,
+      "volume_mm3": 70749.341,
+      "sha256": "0e2b8b723f5c7ec9820c980eeabf155546e3d7c40ed3f7f06b3a0f2849c0cfd6"
+    },
+    "04-vented-lid.stl": {
+      "body": "D2_TOP_COVER",
+      "rotation_xyz_deg": [
+        180,
+        0,
+        0
+      ],
+      "registered_to_bed_translation_mm": [
+        89.5,
+        58.41,
+        38.9
+      ],
+      "size_xyz_mm": [
+        167.0,
+        109.91,
+        15.41
+      ],
+      "closed_shells": 1,
+      "volume_mm3": 40123.486,
+      "sha256": "ba75af5eed5abfd971b80c0ee03c7a749b8bf7e15a51a1908f956cc92e41b9da"
+    }
+  },
+  "cad_report_sha256": "10b06e3ec860c2eef62da9d94506f390d21a12208cd99124d3a24e6c565bc9bb"
+}

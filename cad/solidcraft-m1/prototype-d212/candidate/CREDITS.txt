@@ -1,0 +1,13 @@
+Mac mini M1 enclosure D2.12 · Enclosure Lab / Univera LLC
+
+The enclosure and print samples are project designs. D2.12 lowers the four
+supports, Mac, PD/Mini-560 seats and rear ports by 1.00 mm from D2.11.
+The D2.11 lid and original insert-gauge STLs are reused. Physical results
+for this candidate have not been recorded.
+
+Mac, ports, heatsink and antenna reference: Quinn Nelson / SnazzyLabs,
+“Shrink the M1 Mac mini!”, Printables 139893, CC BY-NC (version unspecified).
+The registered reference incorporates the project's port/fin reconstructions.
+3DParts: published M2.5 insert dimensions. CMTPD / Mini-560 are represented
+by project envelopes. Separate PCB v1 study: Yulii Maievskyi.
+Keep LICENSE and THIRD_PARTY.md with these files.

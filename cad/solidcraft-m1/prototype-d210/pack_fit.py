@@ -34,7 +34,8 @@ def write_once(path, data):
             output.write(data)
 
 
-def pack(out, publish=None, *, revision='D2.10', kit_name=NAME, support=HERE, drawing_fn=None):
+def pack(out, publish=None, *, revision='D2.10', kit_name=NAME, support=HERE, drawing_fn=None,
+         pocket_depth=4.1, floor_under_pilot=2.4, kit_date=(2026,12,3)):
     reports = {Path(n).name: out/n for n in REPORTS}
     cad, fit, stls, slices, panel, sample = (json.loads(p.read_bytes()) for p in reports.values())
     cs = sha(out/REPORTS[0])
@@ -59,13 +60,13 @@ def pack(out, publish=None, *, revision='D2.10', kit_name=NAME, support=HERE, dr
     require(sample['source_base_sha256'] == fit['measured_print_base_sha256'] == sha(members[PARTS[2]])
             and sha(members[SAMPLE]) == sample['sample_mesh_sha256'] == sample['slice']['input_sha256']
             and sample['stl_checks_sha256'] == sha(reports['stl-checks.json']) and not sample['slice']['warnings']
-            and [sample[k] for k in ('bearing_pitch_mm','blind_depth_mm','floor_under_pilot_mm')] == [99.95,4.1,2.4],
+            and [sample[k] for k in ('bearing_pitch_mm','blind_depth_mm','floor_under_pilot_mm')] == [99.95,pocket_depth,floor_under_pilot],
             'Lowered mount sample differs')
     members.update({'checks/'+n:p for n,p in reports.items()})
     buffer = io.BytesIO()
     with ZipFile(buffer,'w') as archive:
         for n,p in sorted(members.items()):
-            entry = ZipInfo(n, date_time=(2026,12,3,0,0,0))
+            entry = ZipInfo(n, date_time=(*kit_date,0,0,0))
             entry.compress_type, entry.create_system, entry.external_attr = ZIP_DEFLATED, 3, 0o100644 << 16
             archive.writestr(entry,p.read_bytes())
     target = out/kit_name

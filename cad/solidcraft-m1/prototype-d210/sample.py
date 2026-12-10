@@ -14,20 +14,20 @@ import check_fit as fit
 from check_fit import q
 
 
-def make(out):
+def make(out, *, revision='D2.10', seat=12.50, pocket_probe=None):
     sys.path.insert(0,str(fit.ROOT/'tools'))
     import cad_build
     _,slicer,versions=cad_build.toolchain()
     stl_report=out/'print/stl-checks.json'; ledger=q.read(stl_report)
     cad=out/'cad-validation.json'
-    assert q.read(cad)['revision']==ledger['revision']=='D2.10' and ledger['cad_report_sha256']==q.sha(cad)
+    assert q.read(cad)['revision']==ledger['revision']==revision and ledger['cad_report_sha256']==q.sha(cad)
     base_file=out/'print'/fit.BASE
     base=fit.printed(base_file,ledger['parts'][fit.BASE])
     # In the enclosure's registered frame. Keep both real seats, floor and nearby vent edges.
-    crop=[[-57.40,-39.75,5.95],[53.35,-21.40,13.00]]
+    crop=[[-57.40,-39.75,5.95],[53.35,-21.40,seat+.50]]
     section=base^q.box(*crop)
     lo,hi=q.bounds(section)
-    q.near([lo[2],hi[2]],[6.,12.50])
+    q.near([lo[2],hi[2]],[6.,seat])
     name='06-lower-mount-sample.stl'
     dest=out/'samples'
     if dest.exists(): raise FileExistsError(dest)
@@ -43,7 +43,7 @@ def make(out):
         restored=q.shape(raw.triangles).translate(lo)
         delta=max(0.,(section-restored).volume())+max(0.,(restored-section).volume())
         assert delta<.025,delta
-        rows=fit.pocket_sections(restored,.011)
+        rows=(pocket_probe or fit.pocket_sections)(restored,.011)
         pitch=np.linalg.norm(np.subtract(rows[1]['axis_xy_mm'],rows[0]['axis_xy_mm']))
         q.near(pitch,99.95)
         ss=q.module('sample_slicer',fit.CAD/'prototype-d2/check_slices.py')
@@ -52,7 +52,7 @@ def make(out):
         sliced=ss.slice_one(slicer,config,file)
         assert not sliced['warnings'] and sliced['input_sha256']==q.sha(file)
         q.near(sliced['first_last_z_mm'][-1],hi[2]-lo[2],.105)
-        report=dict(revision='D2.10',physical_status='NOT TESTED',units='mm',sample_mesh_sha256=q.sha(file),
+        report=dict(revision=revision,physical_status='NOT TESTED',units='mm',sample_mesh_sha256=q.sha(file),
                     source_base_sha256=q.sha(base_file),cad_report_sha256=q.sha(cad),stl_checks_sha256=q.sha(stl_report),
                     crop_registered_mm=crop,registered_to_bed_translation_mm=fit.rounded(-lo),size_xyz_mm=fit.rounded(hi-lo),
                     closed_shells=raw.body_count,registered_crop_symmetric_difference_mm3=round(delta,6),
