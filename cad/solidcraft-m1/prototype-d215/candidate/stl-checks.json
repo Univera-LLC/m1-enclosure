@@ -1,0 +1,91 @@
+{
+  "revision": "D2.15",
+  "physical_status": "NOT TESTED",
+  "parts": {
+    "01-power-saddle.stl": {
+      "body": "D2_POWER_SADDLE",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "registered_to_bed_translation_mm": [
+        85.65,
+        33.89,
+        -8.4
+      ],
+      "size_xyz_mm": [
+        11.2,
+        89.79,
+        16.64
+      ],
+      "closed_shells": 1,
+      "volume_mm3": 1844.54,
+      "sha256": "58748bb78430d147d2cc41ad6124e74f76eb24771db9dc0540c14afd17bfa7c5"
+    },
+    "02-flat-rear-panel.stl": {
+      "body": "D26_PROFILED_IO_PLATE",
+      "rotation_xyz_deg": [
+        -90,
+        0,
+        0
+      ],
+      "registered_to_bed_translation_mm": [
+        86.1,
+        -8.7,
+        57.36
+      ],
+      "size_xyz_mm": [
+        160.2,
+        25.4,
+        2.6
+      ],
+      "closed_shells": 1,
+      "volume_mm3": 7911.728,
+      "sha256": "09f57788ebd4469a1cb427e784fbf4aed2e9b6a7a9ab457fc368b21a39f6c779"
+    },
+    "03-monolithic-base.stl": {
+      "body": "D2_MONO_BASE",
+      "rotation_xyz_deg": [
+        0,
+        0,
+        0
+      ],
+      "registered_to_bed_translation_mm": [
+        89.5,
+        51.5,
+        -6.0
+      ],
+      "size_xyz_mm": [
+        167.0,
+        109.91,
+        30.5
+      ],
+      "closed_shells": 1,
+      "volume_mm3": 70826.34,
+      "sha256": "9a25b4c0ff5b154b5e76e8f85bc71baddb0cd132a471e708ac7b68d9352a98a1"
+    },
+    "04-vented-lid.stl": {
+      "body": "D2_TOP_COVER",
+      "rotation_xyz_deg": [
+        180,
+        0,
+        0
+      ],
+      "registered_to_bed_translation_mm": [
+        89.5,
+        58.41,
+        38.9
+      ],
+      "size_xyz_mm": [
+        167.0,
+        109.91,
+        15.41
+      ],
+      "closed_shells": 1,
+      "volume_mm3": 40254.732,
+      "sha256": "1b509f5bdb42693897f30f74b864274400efe29ebbf473796908066aca766281"
+    }
+  },
+  "cad_report_sha256": "4464b26cffd02388ac4d1b9383372e0f5511af8da5cd34fad89a2001483dc260"
+}

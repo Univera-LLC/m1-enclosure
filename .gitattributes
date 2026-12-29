@@ -27,3 +27,4 @@ release/** -text
 *.jpg binary
 *.png binary
 *.webp binary
+release/d2.15-atlas-site/index.html -diff

@@ -1,19 +1,20 @@
-"""Bind the D2.12 and D2.13 kits, CAD reports, atlas and screenshots without a slicer or renderer."""
+"""Bind the D2.12, D2.13 and D2.15 kits, CAD reports, atlas and screenshots without a slicer or renderer."""
 from zipfile import ZipFile
 
 from verify_d210 import GAUGE, SAMPLE
 from verify_d29 import PARTS, REPORTS, check_compact_atlas, digest
 from verify_release import load, require
 
-KITS = {'D2.12':'d212-low-profile-cold-fit.zip','D2.13':'d213-rear-channels.zip'}
+KITS = {'D2.12':'d212-low-profile-cold-fit.zip','D2.13':'d213-rear-channels.zip','D2.15':'d215-rear-lips.zip'}
 
 
-def verify_profile(manifest,paths,previous,previous_scene,fit_ref):
+def verify_profile(manifest,paths,previous,previous_scene,fit_ref,cad_ref):
     rev = manifest['revision']
-    channels = rev == 'D2.13'
+    lips = rev == 'D2.15'
+    channels = lips or rev == 'D2.13'
     slug = rev.lower().replace('.','')
     D,R = f'downloads/{rev.lower()}/',f'reference/{rev.lower()}/'
-    variant = 'rear-channels' if channels else 'low-profile'
+    variant = 'rear-lips' if lips else 'rear-channels' if channels else 'low-profile'
     def sha(route): return manifest['files'][route]['sha256']
     def d(n): return sha(D+n)
     def prior(n): return previous['files']['downloads/'+previous['revision'].lower()+'/'+n]['sha256']
@@ -31,12 +32,24 @@ def verify_profile(manifest,paths,previous,previous_scene,fit_ref):
     require(all(d(n)!=prior(n) for n in changed) and all(d(n)==prior(n) for n in same)
             and [d(n) for n in PARTS]==[fit['measured_print_'+k+'_sha256'] for k in ('saddle','panel','base','lid')],
             f'incorrect {rev} matched parts')
-    if channels:
+    if lips:
+        rails = fit['rear_lips']
+        arc = rails['audio_relief']
+        require(rails == scene['trial_fit']['rear_lips'] and
+                all(r['overlap_height_mm']==.8 and r['face_gap_mm']==.18 and r['length_mm']==length
+                    and len(r['sliced_outside_wall'])==layers
+                    for r,length,layers in [(rails[PARTS[2]],156.2,3),(rails[PARTS[3]],155.48,5)])
+                and rails['ethernet_example_tab_gap_mm']==.1 and arc['radius_mm']==4.8
+                and arc['axis_xz_mm']==fit['ports']['axes_xz_mm']['audio']
+                and arc['collar_diameter_mm']==fit['ports']['audio_gauge']['checked_boot_diameter_mm']==9.1
+                and .24 <= arc['mesh_gap_mm'] <= .25, 'wrong exterior lips or audio relief')
+    elif channels:
         require(fit['rear_channels']==scene['trial_fit']['rear_channels'] and
                 all(r['straight_width_mm']==width and r['clearance_each_side_mm']==.18
                     and len(r['center_sliced_width_by_bed_z_mm'])==layers
                     for r,width,layers in [(fit['rear_channels'][PARTS[2]],2.76,11),
                                            (fit['rear_channels'][PARTS[3]],2.96,9)]), 'wrong rear channels')
+    if channels:
         require(src['board_sha256']==previous_scene['sources']['board_sha256']
                 and fit['baseline_fit_report_sha256']==fit_ref['files']['downloads/d2.11/fit-validation.json']['sha256'],
                 'D2.12 registration or original fit reference changed')
@@ -44,7 +57,7 @@ def verify_profile(manifest,paths,previous,previous_scene,fit_ref):
         require(prior('fit-validation.json')==fit['baseline_fit_report_sha256']
                 and cad['board_registration_delta_xyz_mm']==cad['power_registration_delta_xyz_mm']==[0,0,-1]
                 and src['board_sha256']!=previous_scene['sources']['board_sha256'], 'wrong lowered board')
-    require(prior('cad-validation.json')==cad['baseline_cad_report_sha256']
+    require(cad_ref['files']['downloads/'+cad_ref['revision'].lower()+'/cad-validation.json']['sha256']==cad['baseline_cad_report_sha256']
             and src['prior_atlas_sha256']==previous_scene['assembly_sha256']
             and cad['reference_nodes_checked_in_workbench']==59 and sha(R+'mac-board-reference.glb')==cad['owner_board_sha256']==src['board_sha256'], 'different baseline or board registration')
     require(d('cad-validation.json')==stls['cad_report_sha256']==sliced['cad_report_sha256']==sample['cad_report_sha256']
@@ -82,4 +95,4 @@ def verify_profile(manifest,paths,previous,previous_scene,fit_ref):
         require(sorted(kit.namelist())==sorted(expected),'wrong or duplicate kit entries')
         for name,signature in expected.items():
             require(digest(kit.read(name))==signature,'kit member differs: '+name)
-    check_compact_atlas(scene,capture,paths,stls,sha,D,R,slug+'-overview.webp','rear panel channels' if channels else 'low-profile full enclosure')
+    check_compact_atlas(scene,capture,paths,stls,sha,D,R,slug+'-overview.webp','external rear lips' if lips else 'rear panel channels' if channels else 'low-profile full enclosure')

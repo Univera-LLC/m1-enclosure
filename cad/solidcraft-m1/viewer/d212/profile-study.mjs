@@ -2,14 +2,22 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 
-export async function profileStudy({kit,fit,studies,link,channels=false}){
+export async function profileStudy({kit,fit,studies,link,channels=false,lips=false}){
   const s=fit.board_supports,posts=s.posts,mm=n=>n.toFixed(2).replace('.',',');
   assert.equal(studies.mount_trial.dimensions.blind_depth_mm,3.7);
-  const revision=channels?'D2.13':'D2.12',previous=channels?'D2.12':'D2.11';
-  const sheet=channels?'rear-channels.svg':'height-comparison.svg';
+  const revision=lips?'D2.15':channels?'D2.13':'D2.12',previous=lips?'D2.13':channels?'D2.12':'D2.11';
+  const sheet=lips?'rear-lips.svg':channels?'rear-channels.svg':'height-comparison.svg';
   const svg=await readFile(join(kit,sheet));
   const ref='reference/'+revision.toLowerCase()+'/'+sheet,files='downloads/'+revision.toLowerCase()+'/';
-  const section=channels?`<section id="compact-fit" class="antenna-study mount-trial" tabindex="-1" aria-labelledby="compact-title">
+  const section=lips?`<section id="compact-fit" class="antenna-study mount-trial" tabindex="-1" aria-labelledby="compact-title">
+    <div class="study-heading"><div><span class="eyebrow">D2.13 → D2.15 / Задня панель 02</span><h2 id="compact-title">Бортики із зовнішнього боку</h2></div>
+    <p>Бортики обмежують прогин панелі назовні. Вони перекривають по 0,8 мм її країв. Зсередини прибрали додаткові стінки. Зазор між панеллю та бортиками за моделлю становить 0,18 мм.</p></div>
+    <div class="mount-drawings"><figure><a href="${ref}"><img width="1000" height="800" src="data:image/svg+xml;base64,${svg.toString('base64')}" alt="Задня панель і перерізи D2.13 та D2.15. Зовнішні бортики виділено бірюзовим."/></a><figcaption><a href="${ref}">Відкрити перерізи у повному розмірі ↗</a></figcaption></figure>
+    <div><h3>03 · Суцільний нижній бортик</h3><p>Бортик завдовжки 156,2 мм з’єднує бічні напрямні. Уздовж усієї кромки є скіс, щоб можна було натиснути на засувку Ethernet. З тестовим штекером тут лишається 0,1 мм.</p>
+    <h3>04 · Кругла виїмка над аудіопортом</h3><p>У верхньому бортику одна виїмка радіусом 4,8 мм. Її центр збігається з віссю гнізда. У моделі проходить корпус штекера Ø9,1 мм. Ширший корпус Ø11,4 мм упирається в кришку.</p>
+    <p>Посадку, хід засувки та прогин після друку ще не перевірено.</p>
+    <div class="mount-actions"><a id="channel-closeup" href="?view=base&amp;cam=0.25,-0.62,0.74,-58,57,9,4.5#stage">Нижній бортик у 3D ↗</a><a id="lid-channel" href="?view=overview&amp;part=lid&amp;solo=1&amp;cam=0.08,0.87,-0.48,41.3,58,33.8,5#stage">Виїмка у 3D ↗</a><a href="?view=rear&amp;spread=100#stage">Підняти панель ↗</a><a id="audio-closeup" href="?view=rear&amp;port=audio#stage">Аудіопорт зблизька ↗</a></div>
+    <p class="mount-foot"><a href="d2.13/?view=rear#stage">Тил D2.13 ↗</a> · <a href="#downloads">Комплект D2.15 ↓</a></p></div></div></section>`:channels?`<section id="compact-fit" class="antenna-study mount-trial" tabindex="-1" aria-labelledby="compact-title">
     <div class="study-heading"><div><span class="eyebrow">D2.12 → D2.13 / Задня панель 02</span><h2 id="compact-title">Як пази утримують панель</h2></div>
     <p>У D2.12 середина панелі стоїть на плоскій полиці. У D2.13 бортики з обох боків обмежують рух уперед і назад. Розміри деталей та положення портів збережено.</p></div>
     <div class="mount-drawings"><figure><a href="${ref}"><img width="1000" height="780" src="data:image/svg+xml;base64,${svg.toString('base64')}" alt="Переріз по центру задньої панелі. Зеленим позначено нові бортики основи та кришки."/></a><figcaption><a href="${ref}">Відкрити переріз у повному розмірі ↗</a></figcaption></figure>

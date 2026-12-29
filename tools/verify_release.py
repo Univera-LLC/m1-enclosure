@@ -149,18 +149,19 @@ def verify(root, manifest_path=None):
         require(len(data) == entry["bytes"] and hashlib.sha256(data).hexdigest() == entry["sha256"],
                 f"published bytes differ: {entry['source']} ({route})")
 
-    if rev in {"D2.12","D2.13"}:
+    if rev in {"D2.12","D2.13","D2.15"}:
         from verify_d212 import KITS, verify_profile
-        prior = "d2.12" if rev == "D2.13" else "d2.11"
+        prior = "d2.13" if rev == "D2.15" else "d2.12" if rev == "D2.13" else "d2.11"
         if project["revision"] == rev:
             require(inside(root, project["first_fit"]) == paths[prefix + KITS[rev]], "active kit differs from " + rev)
         previous = load(inside(root, f"release/{prior}-manifest.json"))
         entry = previous["files"][f"reference/{prior}/geometry.json"]
         old_scene = inside(root, entry["source"]).read_bytes()
         require(hashlib.sha256(old_scene).hexdigest() == entry["sha256"], prior + " atlas baseline differs")
-        # The D2.13 fit suite retains the D2.11 reference for port and travel comparisons.
-        fit_ref = load(inside(root, "release/d2.11-manifest.json")) if rev == "D2.13" else previous
-        verify_profile(manifest, paths, previous, json.loads(old_scene), fit_ref)
+        # The rear panel fit suite retains the D2.11 reference for port and travel comparisons.
+        fit_ref = load(inside(root, "release/d2.11-manifest.json")) if rev in {"D2.13","D2.15"} else previous
+        cad_ref = load(inside(root, "release/d2.12-manifest.json")) if rev == "D2.15" else previous
+        verify_profile(manifest, paths, previous, json.loads(old_scene), fit_ref, cad_ref)
         return manifest, paths
 
     if rev in {"D2.10","D2.11"}:
@@ -275,7 +276,7 @@ def main():
         receipt = "Pages " + manifest["pages_commit"][:12] if "pages_commit" in manifest else "pinned release receipt"
         trial = " plus the three M2.5 trial STLs, visible base and trial kit" if manifest.get("atlas_variant") == "M2.5" else ""
         inventory = ("four matched case STLs, gauge and lowered mount sample, atlas and screenshot gallery"
-                     if manifest["revision"] in {"D2.10","D2.11","D2.12","D2.13"} else "four sliced STLs, compact cold-fit kit, atlas and screenshot gallery"
+                     if manifest["revision"] in {"D2.10","D2.11","D2.12","D2.13","D2.15"} else "four sliced STLs, compact cold-fit kit, atlas and screenshot gallery"
                      if manifest["revision"] == "D2.9" else
                      f"{sum(route.endswith('.stl') for route in manifest['files'])} original sliced STLs and both kits{trial}")
         print(f"Verified {manifest['revision']}: {len(manifest['files'])} release files, "

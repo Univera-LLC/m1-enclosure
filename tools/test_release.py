@@ -22,6 +22,9 @@ class FrozenRelease(unittest.TestCase):
             paths = [item["source"] for group in ("files", "companion_files")
                      for item in manifest.get(group, {}).values()]
             receipts = [manifest_path]
+            if manifest["revision"]=="D2.15":
+                previous=json.loads((ROOT/"release/d2.13-manifest.json").read_bytes())
+                receipts.extend(("release/d2.11-manifest.json","release/d2.12-manifest.json","release/d2.13-manifest.json",previous["files"]["reference/d2.13/geometry.json"]["source"]))
             if manifest["revision"]=="D2.13":
                 previous=json.loads((ROOT/"release/d2.12-manifest.json").read_bytes())
                 receipts.extend(("release/d2.11-manifest.json","release/d2.12-manifest.json",previous["files"]["reference/d2.12/geometry.json"]["source"]))
@@ -56,10 +59,10 @@ class FrozenRelease(unittest.TestCase):
                     self.assertIn(part, failed.stderr)
                     self.assertIn("published bytes differ", failed.stderr)
                     shutil.copyfile(ROOT / part, dest / part)
-            if manifest["revision"] in {"D2.11","D2.12","D2.13"}:
+            if manifest["revision"] in {"D2.11","D2.12","D2.13","D2.15"}:
                 # Do not mix changed parts with the prior release, even with a fresh hash.
-                rev=manifest["revision"]; prior={"D2.13":"d2.12","D2.12":"d2.11","D2.11":"d2.10"}[rev]
-                part="04-vented-lid.stl" if rev=="D2.13" else "02-flat-rear-panel.stl"
+                rev=manifest["revision"]; prior={"D2.15":"d2.13","D2.13":"d2.12","D2.12":"d2.11","D2.11":"d2.10"}[rev]
+                part="04-vented-lid.stl" if rev in {"D2.13","D2.15"} else "02-flat-rear-panel.stl"
                 previous=json.loads((ROOT/f"release/{prior}-manifest.json").read_bytes())
                 route=f"downloads/{rev.lower()}/{part}"
                 good=manifest["files"][route].copy()
@@ -72,7 +75,7 @@ class FrozenRelease(unittest.TestCase):
                 self.assertIn(f"incorrect {rev} matched parts",failed.stderr)
                 shutil.copyfile(ROOT/good["source"],dest/good["source"])
                 manifest["files"][route]=good
-            if manifest["revision"] in {"D2.9","D2.10","D2.11","D2.12","D2.13"}:
+            if manifest["revision"] in {"D2.9","D2.10","D2.11","D2.12","D2.13","D2.15"}:
                 # A fresh hash alone cannot make another print file the part shown in the atlas or kit.
                 prefix = "downloads/" + manifest["revision"].lower() + "/"
                 route = prefix + "03-monolithic-base.stl"

@@ -1,0 +1,102 @@
+{
+  "revision": "D2.15",
+  "physical_status": "NOT TESTED",
+  "vendor_ini_sha256": "79992570253bcde938819785e9c5fa7226b88f74188b3efa11c6e2d556a74040",
+  "cad_report_sha256": "4464b26cffd02388ac4d1b9383372e0f5511af8da5cd34fad89a2001483dc260",
+  "parts": {
+    "01-power-saddle.stl": {
+      "layers": 83,
+      "first_last_z_mm": [
+        0.2,
+        16.6
+      ],
+      "types": [
+        "Bridge infill",
+        "Custom",
+        "External perimeter",
+        "Internal infill",
+        "Perimeter",
+        "Solid infill",
+        "Top solid infill"
+      ],
+      "seam_position": "nearest",
+      "perimeter_generator": "arachne",
+      "bridge_regions": 3,
+      "warnings": [],
+      "toolpath_sha256": "9041670deb7bcb0699eb3ef6db4a6bc29935ec19691080a91becfcc46dd94afb",
+      "input_sha256": "58748bb78430d147d2cc41ad6124e74f76eb24771db9dc0540c14afd17bfa7c5"
+    },
+    "02-flat-rear-panel.stl": {
+      "layers": 26,
+      "first_last_z_mm": [
+        0.1,
+        2.6
+      ],
+      "types": [
+        "Custom",
+        "External perimeter",
+        "Gap fill",
+        "Internal infill",
+        "Perimeter",
+        "Solid infill",
+        "Top solid infill"
+      ],
+      "seam_position": "nearest",
+      "perimeter_generator": "classic",
+      "bridge_regions": 0,
+      "warnings": [],
+      "toolpath_sha256": "4e201061789ef940be39a20ff866ae549e4d989dd9076fd382f80f9ace8fd3a9",
+      "input_sha256": "09f57788ebd4469a1cb427e784fbf4aed2e9b6a7a9ab457fc368b21a39f6c779"
+    },
+    "03-monolithic-base.stl": {
+      "layers": 153,
+      "first_last_z_mm": [
+        0.2,
+        30.6
+      ],
+      "types": [
+        "Bridge infill",
+        "Custom",
+        "External perimeter",
+        "Internal infill",
+        "Perimeter",
+        "Solid infill",
+        "Top solid infill"
+      ],
+      "seam_position": "nearest",
+      "perimeter_generator": "arachne",
+      "bridge_regions": 7,
+      "warnings": [],
+      "toolpath_sha256": "d551ac7912c028357deef09a96f056f27ec2294076e2d9513a29b8adf8a5e1b9",
+      "input_sha256": "9a25b4c0ff5b154b5e76e8f85bc71baddb0cd132a471e708ac7b68d9352a98a1"
+    },
+    "04-vented-lid.stl": {
+      "layers": 77,
+      "first_last_z_mm": [
+        0.2,
+        15.4
+      ],
+      "types": [
+        "Bridge infill",
+        "Custom",
+        "External perimeter",
+        "Internal infill",
+        "Perimeter",
+        "Solid infill",
+        "Top solid infill"
+      ],
+      "seam_position": "nearest",
+      "perimeter_generator": "arachne",
+      "bridge_regions": 2,
+      "warnings": [],
+      "toolpath_sha256": "afdbbcf6e8e1f28d4d570b8c3714c6dc5ba17b5fc32222207cae0adaed864ce8",
+      "input_sha256": "1b509f5bdb42693897f30f74b864274400efe29ebbf473796908066aca766281"
+    }
+  },
+  "presets": {
+    "printer": "Creality Ender-3 Pro (0.4 mm nozzle)",
+    "print": "0.20 mm NORMAL (0.4 mm nozzle) @CREALITY",
+    "filament": "Generic PETG @CREALITY"
+  },
+  "panel_layer_height_mm": 0.1
+}

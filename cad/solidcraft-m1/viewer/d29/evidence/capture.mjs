@@ -30,7 +30,7 @@ try{
     assert.equal(sha(gunzipSync(Buffer.from(await page.locator('#'+id).textContent(),'base64'))),geometry[key]);
   }
   assert.equal(geometry.mount_trial.mesh_count,92);
-  if(revision==='D2.12'||revision==='D2.13'){
+  if(revision==='D2.12'||revision==='D2.13'||revision==='D2.15'){
     const pd=geometry.port_fit.ports.find(p=>p.id==='PD');
     assert.deepEqual(geometry.size_xyz_mm,[167,109.91,32.9]);
     assert.equal(geometry.mount_trial.dimensions.bearing_z,11.5);

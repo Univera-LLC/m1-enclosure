@@ -91,7 +91,7 @@ def alignment(panel,cad,previous,pastcad,prior,priorcad):
                 shift_from_d210_mm=-PD_DROP,face_section_y_mm=57.325,revisions=data)
 
 
-def verify_ports(panel,previous,metal,tongue,board,base,lid):
+def verify_ports(panel,previous,metal,tongue,board,base,lid,*,relieved_lip=False):
     ref=q.read(CAD/'prototype-d27/ports-fit.json')['ports']; holes=face_rows(panel)
     masks={}; noses={}; boots={}; centers={}; checks={}
     play=np.array([[-.125,-.085,-.002],[.125,.002,.204]])
@@ -129,7 +129,12 @@ def verify_ports(panel,previous,metal,tongue,board,base,lid):
     audio=ref['audio'];at=centers['audio'];y=audio['plug_shoulder_seat_y_mm']+G.SHOULDERS['audio'][2]
     wide_audio=G.extrusion(G.shoulder('audio',at),y,y+25.)
     wide=q.overlap(wide_audio,lid);prior_wide=q.overlap(wide_audio,old_print(LID))
-    q.near(wide,prior_wide,.003);assert wide>3.
+    if relieved_lip:
+        # A continuous lip outside the circular relief catches the broad boot.
+        assert wide>prior_wide
+    else:
+        q.near(wide,prior_wide,.003)
+    assert wide>3.
     checks['audio'].update(checked_boot_diameter_mm=9.1,wide_11p4_boot_lid_overlap_mm3=rounded(wide),
                            d210_wide_11p4_boot_lid_overlap_mm3=rounded(prior_wide))
     props={'Mac':board,'PD metal':metal,'PD tongue':tongue,'panel':panel,'lid':lid,'base':base}

@@ -1,0 +1,142 @@
+{
+  "revision": "D2.15",
+  "atlas_variant": "rear-lips",
+  "target": "https://univera-llc.github.io/m1-enclosure/",
+  "physical_status": "NOT TESTED",
+  "kit_notices": [
+    "LICENSE",
+    "THIRD_PARTY.md"
+  ],
+  "files": {
+    "d215-overview.webp": {
+      "source": "cad/solidcraft-m1/viewer/d215/evidence/posters/overview.webp",
+      "bytes": 17214,
+      "sha256": "fe47c20da248cbea097b47d395a46fe9f1aafdecb7bc998f4cb0c020c2905422"
+    },
+    "downloads/d2.15/00-M25-insert-gauge.stl": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/00-M25-insert-gauge.stl",
+      "bytes": 289884,
+      "sha256": "752f8d6b09d70521c2dcd0ddde8e1ea54e1831f57a80e07c70abf45510a7bf35"
+    },
+    "downloads/d2.15/01-power-saddle.stl": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/01-power-saddle.stl",
+      "bytes": 84684,
+      "sha256": "58748bb78430d147d2cc41ad6124e74f76eb24771db9dc0540c14afd17bfa7c5"
+    },
+    "downloads/d2.15/02-flat-rear-panel.stl": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/02-flat-rear-panel.stl",
+      "bytes": 120484,
+      "sha256": "09f57788ebd4469a1cb427e784fbf4aed2e9b6a7a9ab457fc368b21a39f6c779"
+    },
+    "downloads/d2.15/03-monolithic-base.stl": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/03-monolithic-base.stl",
+      "bytes": 363084,
+      "sha256": "9a25b4c0ff5b154b5e76e8f85bc71baddb0cd132a471e708ac7b68d9352a98a1"
+    },
+    "downloads/d2.15/04-vented-lid.stl": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/04-vented-lid.stl",
+      "bytes": 253984,
+      "sha256": "1b509f5bdb42693897f30f74b864274400efe29ebbf473796908066aca766281"
+    },
+    "downloads/d2.15/06-lower-mount-sample.stl": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/06-lower-mount-sample.stl",
+      "bytes": 138484,
+      "sha256": "6e42008de92c0e8d8653feb481161d2f4e85e7f56db65dc87282b4a79c8633dc"
+    },
+    "downloads/d2.15/CREDITS.txt": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/CREDITS.txt",
+      "bytes": 641,
+      "sha256": "159a3eba74d19fa89fbd8e6fa7d9e1f82f675ba2b7327302e4260ab09b576bd7"
+    },
+    "downloads/d2.15/FIT-FIRST.md": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/FIT-FIRST.md",
+      "bytes": 2379,
+      "sha256": "2e42454c7b33ca2e21dc2e1c378b2e45c8a0719bc9f08ec97e54a0029b300dd9"
+    },
+    "downloads/d2.15/LICENSE": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/LICENSE",
+      "bytes": 4015,
+      "sha256": "c49383449c55aef876c0791577802b500a2a031e658b1be44b6efc8714f2bf76"
+    },
+    "downloads/d2.15/THIRD_PARTY.md": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/THIRD_PARTY.md",
+      "bytes": 1017,
+      "sha256": "972b03a9292697b846cfd6db044f85257dba371515de6c96622b935ddef83480"
+    },
+    "downloads/d2.15/cad-validation.json": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/cad-validation.json",
+      "bytes": 8917,
+      "sha256": "4464b26cffd02388ac4d1b9383372e0f5511af8da5cd34fad89a2001483dc260"
+    },
+    "downloads/d2.15/d215-assembly.step": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/d215-assembly.step",
+      "bytes": 2352690,
+      "sha256": "c20f92ed8957d0eb625d0abdde616c45f7861cb140973a4bd81ad71a3f024080"
+    },
+    "downloads/d2.15/d215-rear-lips.zip": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/d215-rear-lips.zip",
+      "bytes": 270261,
+      "sha256": "bcfe268c520c29d493c992d0b4789d8b02dcc67a4e7f924cbf56dc74cb1fdfb9"
+    },
+    "downloads/d2.15/d215-printable.step": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/d215-printable.step",
+      "bytes": 2041151,
+      "sha256": "4b8e913daee41ca3f7e18393b5076e9f9213c6decc20185dbeed86ec50cf6fff"
+    },
+    "downloads/d2.15/d215-workbench.sc": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/d215-workbench.sc",
+      "bytes": 12673722,
+      "sha256": "403f3a8ae45c61dd8b64f682e7a19ed8f0b7f9600baf15cace145b4d044646df"
+    },
+    "downloads/d2.15/fit-validation.json": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/fit-validation.json",
+      "bytes": 17696,
+      "sha256": "6d8a0b6d2a4c1390a9f7c6613db955ab1abcaaeb0c92745c025d5df52b16d543"
+    },
+    "downloads/d2.15/panel-paths.json": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/panel-paths.json",
+      "bytes": 767,
+      "sha256": "d134115745ef4e8af1941273e0f0f5ccc1377373650c801b7d4370de01ebdab1"
+    },
+    "downloads/d2.15/sample-checks.json": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/sample-checks.json",
+      "bytes": 2768,
+      "sha256": "46b5474de579beb02a89f6bb5371146205c72bd73e3092ee940518177407fa93"
+    },
+    "downloads/d2.15/slice-checks.json": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/slice-checks.json",
+      "bytes": 3050,
+      "sha256": "639466a9e4bed464c03b3aa75083ad6b6d088ad7c382be77736094299a776e0d"
+    },
+    "downloads/d2.15/stl-checks.json": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/stl-checks.json",
+      "bytes": 2057,
+      "sha256": "e7248a6273c0d29d5107678b5ec6f790bf29740f9aff948f65e96b533b1362c8"
+    },
+    "index.html": {
+      "source": "release/d2.15-atlas-site/index.html",
+      "bytes": 2712211,
+      "sha256": "bd636fd5dbe65cee9f08535f2d73aeada39efa79c2129ec2cf89b37b4d2f81d5"
+    },
+    "reference/d2.15/geometry.json": {
+      "source": "cad/solidcraft-m1/viewer/d215/evidence/geometry.json",
+      "bytes": 56027,
+      "sha256": "8a6fb6bdc7613a1812b088c70ce33cdb1527a457bcbc18009d167cb5635e1845"
+    },
+    "reference/d2.15/rear-lips.svg": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/rear-lips.svg",
+      "bytes": 15037,
+      "sha256": "a5e3e0e5c162a15f693a44d80a60d92f5de6fdf070cf2e86b341cd2ddeb46495"
+    },
+    "reference/d2.15/mac-board-reference.glb": {
+      "source": "cad/solidcraft-m1/prototype-d215/candidate/mac-board-reference.glb",
+      "bytes": 847696,
+      "sha256": "0857abff6860d110007bd405287fdea4646360a9eba3e6479d608aefc06b2dd9"
+    },
+    "reference/d2.15/posters.json": {
+      "source": "cad/solidcraft-m1/viewer/d215/evidence/posters.json",
+      "bytes": 2228,
+      "sha256": "6708fc14bec9b1a645e62126ca842e5bc169068c912c9b65efcc9a954774cb7a"
+    }
+  }
+}

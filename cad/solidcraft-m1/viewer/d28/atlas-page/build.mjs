@@ -19,18 +19,18 @@ import {lowerStudy} from '../../d210/lower-study.mjs';
 import {pdStudy} from '../../d211/pd-study.mjs';
 import {profileStudy} from '../../d212/profile-study.mjs';
 
-const {values: args} = parseArgs({options:{output:{type:'string'},draft:{type:'boolean'},m25:{type:'boolean'},d29:{type:'boolean'},d210:{type:'boolean'},d211:{type:'boolean'},d212:{type:'boolean'},d213:{type:'boolean'},kit:{type:'string'},evidence:{type:'string'},posters:{type:'string'}}});
-assert(args.output&&[args.m25,args.d29,args.d210,args.d211,args.d212,args.d213].filter(Boolean).length<=1,'Choose one revision and a new --output directory.');
+const {values: args} = parseArgs({options:{output:{type:'string'},draft:{type:'boolean'},m25:{type:'boolean'},d29:{type:'boolean'},d210:{type:'boolean'},d211:{type:'boolean'},d212:{type:'boolean'},d213:{type:'boolean'},d215:{type:'boolean'},kit:{type:'string'},evidence:{type:'string'},posters:{type:'string'}}});
+assert(args.output&&[args.m25,args.d29,args.d210,args.d211,args.d212,args.d213,args.d215].filter(Boolean).length<=1,'Choose one revision and a new --output directory.');
 const here = dirname(fileURLToPath(import.meta.url)), viewer = resolve(here,'../..'), cad = dirname(viewer), root = resolve(cad,'../..');
-const channels=Boolean(args.d213),profile=Boolean(args.d212||channels),aligned=Boolean(args.d211||profile),lower=Boolean(args.d210||aligned),compact=Boolean(args.d29||lower),trial=Boolean(args.m25);
-const current=channels?'d213':profile?'d212':aligned?'d211':lower?'d210':compact?'d29':'d28';
+const lips=Boolean(args.d215),channels=Boolean(args.d213||lips),profile=Boolean(args.d212||channels),aligned=Boolean(args.d211||profile),lower=Boolean(args.d210||aligned),compact=Boolean(args.d29||lower),trial=Boolean(args.m25);
+const current=lips?'d215':channels?'d213':profile?'d212':aligned?'d211':lower?'d210':compact?'d29':'d28';
 const out=resolve(args.output), evidenceDir=resolve(args.evidence||join(here,compact?'../../'+current+'/evidence':trial?'../m25-evidence':'../atlas-evidence'));
 const json = async path => JSON.parse(await readFile(path,'utf8'));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const mm = n => new Intl.NumberFormat('uk-UA',{maximumFractionDigits:2}).format(n);
 const L = n => new Intl.NumberFormat('uk-UA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
 const escapeScript = s => s.replace(/<\/script/gi,'<\\/script');
-const revision = channels?'D2.13':profile?'D2.12':aligned?'D2.11':lower?'D2.10':compact?'D2.9':'D2.8', dir = 'downloads/'+revision.toLowerCase()+'/', kit=resolve(args.kit||join(cad,'prototype-'+current,profile?'candidate':'published'));
+const revision = lips?'D2.15':channels?'D2.13':profile?'D2.12':aligned?'D2.11':lower?'D2.10':compact?'D2.9':'D2.8', dir = 'downloads/'+revision.toLowerCase()+'/', kit=resolve(args.kit||join(cad,'prototype-'+current,profile?'candidate':'published'));
 const receipt = await json(join(root,'release/d2.8-manifest.json'));
 assert.equal(receipt.revision,'D2.8');
 async function verifiedBytes(route) {
@@ -59,7 +59,8 @@ const [originalPrimary,studies,refs,fit,service,stls,slices,panel,outline,oldDia
   readFile(join(viewer,'node_modules/three/LICENSE'),'utf8'),
   build({entryPoints:[join(here,'../atlas-runtime',trial?'m25-entry.js':'app.js')],plugins:compact?[plugin]:[],define:{__COMPACT_POWER__:String(compact),__FDM_REVISION__:JSON.stringify(revision),...(aligned?{__PD_REVIEW__:JSON.stringify(powerReview)}:{})},bundle:true,write:false,format:'iife',target:['es2021'],minify:true,legalComments:'inline'}),
 ]);
-const template=rawTemplate.replace(/<!--channels-->([\s\S]*?)<!--old-profile-->([\s\S]*?)<!--end-channels-->/g,(_,a,b)=>channels?a:b)
+const template=rawTemplate.replace(/<!--lips-->([\s\S]*?)<!--prior-lips-->([\s\S]*?)<!--end-lips-->/g,(_,a,b)=>lips?a:b)
+  .replace(/<!--channels-->([\s\S]*?)<!--old-profile-->([\s\S]*?)<!--end-channels-->/g,(_,a,b)=>channels?a:b)
   .replace(/<!--low-profile-->([\s\S]*?)<!--earlier-->([\s\S]*?)<!--end-profile-->/g,(_,a,b)=>profile?a:b)
   .replace(/<!--aligned-->([\s\S]*?)<!--last-lower-->([\s\S]*?)<!--end-aligned-->/g,(_,a,b)=>aligned?a:b)
   .replace(/<!--lower-->([\s\S]*?)<!--prior-->([\s\S]*?)<!--end-lower-->/g,(_,a,b)=>lower?a:b)
@@ -167,7 +168,7 @@ if(compact){
   names.steps={'d29-printable.step':'Чотири друковані деталі','d29-assembly.step':'Збірка з кріпленням і модулями'};
   names.native={'d29-workbench.sc':'Редагована збірка SolidCraft'};
   if(lower){
-    names.kits=channels?{'d213-rear-channels.zip':'Повний корпус D2.13 · деталі 01–04'}:{[current+(profile?'-low-profile':aligned?'-pd':'-lower')+'-cold-fit.zip']:profile?'Повний корпус D2.12 · деталі 01–04':('Комплект '+revision+' · чотири деталі корпуса та два зразки M2,5')};
+    names.kits=lips?{'d215-rear-lips.zip':'Повний корпус D2.15 · деталі 01–04'}:channels?{'d213-rear-channels.zip':'Повний корпус D2.13 · деталі 01–04'}:{[current+(profile?'-low-profile':aligned?'-pd':'-lower')+'-cold-fit.zip']:profile?'Повний корпус D2.12 · деталі 01–04':('Комплект '+revision+' · чотири деталі корпуса та два зразки M2,5')};
     names.steps={[current+'-printable.step']:'Чотири друковані деталі',[current+'-assembly.step']:'Збірка з кріпленням і модулями'};
     names.native={[current+'-workbench.sc']:'Редагована збірка SolidCraft'};
   }
@@ -180,7 +181,7 @@ const board=await link('reference/'+revision.toLowerCase()+'/mac-board-reference
 const svgBox=data=>{const box=data.toString().match(/\bviewBox="0 0 ([\d.]+) ([\d.]+)"/);assert(box);return box.slice(1);};
 const srcSVG=bytes=>'data:image/svg+xml;base64,'+bytes.toString('base64');
 const mountPage=lower?{style:await readFile(join(here,'m25.css'),'utf8')}:trial||compact?await trialPage(here,cad,link,sha):null;
-const compactInfo=profile?await profileStudy({kit,fit,studies,link,channels}):lower?await lowerStudy({kit,fit,studies,link,alignedStudy:aligned?pdStudy:null}):compact?await compactStudy({kit,cad,fit,mountPage,link}):null;
+const compactInfo=profile?await profileStudy({kit,fit,studies,link,channels,lips}):lower?await lowerStudy({kit,fit,studies,link,alignedStudy:aligned?pdStudy:null}):compact?await compactStudy({kit,cad,fit,mountPage,link}):null;
 const slots={
   REV:revision, CSS:css+(trial||compact?'\n'+mountPage.style:''), MODEL:model, REFERENCES:refsPacked, EVIDENCE:JSON.stringify(primary), PORT_DATA:JSON.stringify(portData), SERVICE_DATA:JSON.stringify(motion),
   POSTERS:JSON.stringify(poster), POSTER:poster.overview, GALLERY:gallery, TABS:tabs, BUNDLE:escapeScript(bundle.outputFiles[0].text), LEGACY_MODES:JSON.stringify(Object.keys(oldContent.modes)),

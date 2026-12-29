@@ -40,15 +40,15 @@ def rails():
         [OUTER+.2,32.5], [58.41,32.5], [58.41,34.5], [OUTER,34.5], [OUTER,32.7]]
 
 
-def native(out, board, versions):
+def native(out, board, versions, *, profiles=rails, label_text='D2.13 rear panel channels', code='d213', cuts=()):
     design = old.design()
     ops = []
-    for group, label, spans, profile in rails():
+    for group, label, spans, profile in profiles():
         for a,b in spans:
             ops.extend(old.prev.prior.d.d26.yz(FILES[group][0], profile, a, b, 'join', label))
-    design.append(('D2.13 rear panel channels', ops))
+    design.append((label_text, ops+list(cuts)))
     dest,bodies,counts,features,lo,hi = old.parent.export_native(
-        out,board,design,'d213','Mac in unchanged D2.12 registration')
+        out,board,design,code,'Mac in unchanged D2.12 registration')
     prev = q.read(frozen('cad-validation.json'))
     assert q.sha(board) == prev['owner_board_sha256']
     q.near(hi-lo, prev['assembled_size_xyz_mm'])
@@ -68,7 +68,7 @@ def native(out, board, versions):
     return {n:b['volume_mm3']-prev['bodies'][n]['volume_mm3'] for n,b in bodies.items()}
 
 
-def prints(out, added):
+def prints(out, added, *, refine_lid=None):
     # Export the native bodies, retaining the D2.12 fine M2.5 bore tessellation.
     dest = out/'print'
     dest.mkdir()
@@ -88,13 +88,18 @@ def prints(out, added):
                 zone = q.box([x-3.7,y-3.7,5.9],[x+3.7,y+3.7,11.6])
                 q.near(fit.f.shape_error(model ^ zone, original ^ zone), 0, 2.)
                 model = (model-zone) + (original ^ zone)
+        if group=='lid' and refine_lid:
+            model = refine_lid(original,model)
         mesh = model.rotate(row['rotation_xyz_deg']).translate(row['registered_to_bed_translation_mm']).to_mesh64()
         tm.Trimesh(mesh.vert_properties[:,:3],mesh.tri_verts,process=False).export(path)
         row['sha256'] = q.sha(path)
         actual = fit.f.printed(path,row)
         q.near(q.bounds(actual),q.bounds(original),.001)
         q.near(actual.volume()-original.volume(),added[row['body']],.02)
-        assert (original-actual).volume() < .01
+        removed = original-actual
+        if group=='lid' and refine_lid:
+            removed -= original-model
+        assert removed.volume() < .01
         row['volume_mm3'] = round(actual.volume(),3)
     q.write(dest/'stl-checks.json', dict(revision=REV, physical_status='NOT TESTED',
         parts=rows, cad_report_sha256=q.sha(out/'cad-validation.json')))

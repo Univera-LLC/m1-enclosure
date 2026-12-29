@@ -79,7 +79,7 @@ def mac_and_floor(file,base,lid):
         fins=len(roofs),fin_to_roof_mm=rounded(roofs[0,0]-top),roof_skin_mm=rounded(roofs[0,1]-roofs[0,0]))
 
 
-def run(out):
+def run(out, *, sill_y=56.80, relieved_lip=False):
     cad=q.read(out/'cad-validation.json');stl=q.read(out/'print/stl-checks.json');oldfit=q.read(frozen('fit-validation.json'))
     assert cad['revision']==stl['revision']==REV and q.sha(out/'cad-validation.json')==stl['cad_report_sha256']
     for name,h in cad['files_sha256'].items(): assert q.sha(out/name)==h,name
@@ -105,7 +105,7 @@ def run(out):
     # including this candidate's floor, are translated together. Report native Z below.
     lift=lambda m:m.translate([0,0,DROP])
     metal=items[FILES['socket'][0]];tongue=items[FILES['socket_insert'][0]]
-    rear=f.verify_ports(lift(panel),f.old_print(f.PANEL),lift(metal),lift(tongue),lift(board),lift(base),lift(lid))
+    rear=f.verify_ports(lift(panel),f.old_print(f.PANEL),lift(metal),lift(tongue),lift(board),lift(base),lift(lid),relieved_lip=relieved_lip)
     assert rear['simultaneous_cables']==8
     actual=f.face_rows(panel);before=f.face_rows(f.old_print(f.PANEL,'2.11'))
     centers=q.read(out/'print/panel-paths.json')['registered_centers_xz_mm']
@@ -120,7 +120,8 @@ def run(out):
     # perimeter at the very bottom as material below the deep Ethernet pocket.
     field=vertical(panel,-64.65,54.79,6,37);rib=field[1]-field[0]
     q.near(rib,1.99,.015)
-    sill=vertical(base,-64.65,56.80,5.85,16.)[-1]; latch_min=actual['RJ'][:,1].min()
+    # D2.14 measures the outside sill beyond the recessed channel.
+    sill=vertical(base,-64.65,sill_y,5.85,16.)[-1]; latch_min=actual['RJ'][:,1].min()
     q.near(latch_min-sill,5.55,.008)
     power={n:items[n] for k in q.POWER for n in FILES[k]}
     fixed={k:v for k,v in assembly.items() if k not in set(FILES['lid_screws']+FILES['lid'])}
@@ -192,7 +193,8 @@ def run(out):
     return dict(revision=REV,status='passed',physical_status='NOT TESTED',units='mm',bare_size_mm=rounded(np.ptp(bb,axis=0)),
         board_supports=supports,insert_pockets=recess,maximum_seated_overlap_mm3=max(overlaps.values()),seated_pairs=len(overlaps),
         assembly_motions=moves,air_corridors=air,historical_antenna_static_checks=ant,optional_antenna_envelopes=antenna_notes,panel_stops_mm3=stops,
-        ports=dict(simultaneous=8,axes_xz_mm=centers,pd_and_ethernet_opening_centers_z_mm=rounded([zpd,zrj]),
+        ports=dict(simultaneous=8,axes_xz_mm=centers,
+            **({'audio_gauge':rear['connector_gauges']['audio']} if relieved_lip else {}),pd_and_ethernet_opening_centers_z_mm=rounded([zpd,zrj]),
             ethernet_lower_pocket_rib_mm=rounded(rib),ethernet_latch_to_sill_mm=rounded(latch_min-sill),
             example_plug_boot_gap_mm=rear['adjacent_ethernet_pd_boot_gap_mm'],example_latch_finger_break_even_feet_mm=rear['loaded_feet_for_zero_nominal_desk_gap_mm']),
         power=dict(post_seated_mm=rounded(seated),post_during_insertion_mm=rounded(during),mini_center_slot_clearance_mm=rounded(min(central)),
