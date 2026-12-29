@@ -11,7 +11,7 @@ const project=JSON.parse(await readFile(join(root,'project.json'),'utf8'));
 export const manifest=JSON.parse(await readFile(join(root,project.published_manifest),'utf8'));
 const files={...manifest.files,...manifest.companion_files};
 const types={html:'text/html; charset=utf-8',md:'text/plain; charset=utf-8',txt:'text/plain; charset=utf-8',
-  json:'application/json',svg:'image/svg+xml',jpg:'image/jpeg',webp:'image/webp',glb:'model/gltf-binary',zip:'application/zip'};
+  json:'application/json',svg:'image/svg+xml',jpg:'image/jpeg',webp:'image/webp',png:'image/png',glb:'model/gltf-binary',zip:'application/zip'};
 
 export async function startPreview(port=0, onlineArchives=false, buildCandidate=true, engineeringDir=null){
   // Serve verified paths only. No CAD tree, unrelated workspace files or .git directory are exposed.

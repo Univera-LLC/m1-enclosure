@@ -499,3 +499,13 @@ Thumbs.db
 !/cad/solidcraft-m1/viewer/d215/evidence/posters/
 /cad/solidcraft-m1/viewer/d215/evidence/posters/*
 !/cad/solidcraft-m1/viewer/d215/evidence/posters/*.webp
+# D2.15 Air experiment. Keep generated trials outside the source tree.
+!/cad/solidcraft-m1/prototype-d215-air/
+/cad/solidcraft-m1/prototype-d215-air/*
+!/cad/solidcraft-m1/prototype-d215-air/air.py
+!/cad/solidcraft-m1/prototype-d215-air/review.mjs
+!/cad/solidcraft-m1/prototype-d215-air/review.js
+!/cad/solidcraft-m1/prototype-d215-air/review.html
+!/cad/solidcraft-m1/prototype-d215-air/capture.mjs
+!/cad/solidcraft-m1/prototype-d215-air/pack.py
+!/cad/solidcraft-m1/prototype-d215-air/kit.md.in

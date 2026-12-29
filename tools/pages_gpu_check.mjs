@@ -53,7 +53,7 @@ if(mode==='verify'){
   const scratch=await mkdtemp(join(tmpdir(),'pages-hardware-'));
   const resultPath=join(scratch,'result.json'), prefix='/m1-enclosure/';
   const types={html:'text/html; charset=utf-8',svg:'image/svg+xml',webp:'image/webp',jpg:'image/jpeg',
-    json:'application/json',md:'text/plain; charset=utf-8'};
+    json:'application/json',md:'text/plain; charset=utf-8',png:'image/png'};
   const server=createServer((req,res)=>{
     const path=new URL(req.url,'http://localhost').pathname;
     const name=path.slice(prefix.length)+(path.endsWith('/')?'index.html':'');

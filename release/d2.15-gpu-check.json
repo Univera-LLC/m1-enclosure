@@ -1,10 +1,10 @@
 {
   "artifact": {
     "revision": "D2.15",
-    "route_count": 893,
-    "pages_sha256": "7498dd4fc2b8cc4aa226a828c27ffa07be340c5611274dd7375a26143131e38c",
-    "index_sha256": "bd636fd5dbe65cee9f08535f2d73aeada39efa79c2129ec2cf89b37b4d2f81d5",
-    "suite_sha256": "bd5b52a2b76d7a08fd319b10c23601140e54c6eff5bff9593730f95b3f967eaf"
+    "route_count": 907,
+    "pages_sha256": "b7d22f9c244a86cc1de5bf02881dcacef2ed1c02c85d745a4ad84ccc7f7be223",
+    "index_sha256": "5a51e9bd8466089ba13dcbb116c8f7ed77f2892a0305eab7388fac7ffcd378a6",
+    "suite_sha256": "9f90ca609c045c7ca410332c7c7d21b61925442957c326caebdaa12996ccaa42"
   },
   "result": {
     "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",

@@ -114,9 +114,9 @@
       "sha256": "e7248a6273c0d29d5107678b5ec6f790bf29740f9aff948f65e96b533b1362c8"
     },
     "index.html": {
-      "source": "release/d2.15-atlas-site/index.html",
-      "bytes": 2712211,
-      "sha256": "bd636fd5dbe65cee9f08535f2d73aeada39efa79c2129ec2cf89b37b4d2f81d5"
+      "source": "release/air-01/home.html",
+      "bytes": 2713378,
+      "sha256": "5a51e9bd8466089ba13dcbb116c8f7ed77f2892a0305eab7388fac7ffcd378a6"
     },
     "reference/d2.15/geometry.json": {
       "source": "cad/solidcraft-m1/viewer/d215/evidence/geometry.json",
@@ -137,6 +137,13 @@
       "source": "cad/solidcraft-m1/viewer/d215/evidence/posters.json",
       "bytes": 2228,
       "sha256": "6708fc14bec9b1a645e62126ca842e5bc169068c912c9b65efcc9a954774cb7a"
+    }
+  },
+  "companion_files": {
+    "air/D215-Air-01.zip": {
+      "source": "release/air-01/D215-Air-01.zip",
+      "bytes": 5469170,
+      "sha256": "6ab102834fedfadc37cac92b64b84e1310f0cb87196af2aae12bcce550a127d8"
     }
   }
 }

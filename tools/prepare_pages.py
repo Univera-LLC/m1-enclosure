@@ -14,6 +14,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from urllib.parse import quote, unquote, urljoin, urlsplit
+from zipfile import ZipFile
 
 from verify_release import ROOT, inside, load, require, verify
 
@@ -383,6 +384,33 @@ def archive_compact(dest, revision):
     redirect(archive / tag / "index.html", "../", revision)
 
 
+def stage_air(dest):
+    """Serve the tested offline study and its exact sample from the pinned kit."""
+    folder = dest / "air"
+    with ZipFile(folder / "D215-Air-01.zip") as kit:
+        page = kit.read("Air.html").decode("utf-8")
+        checks = json.loads(kit.read("air-checks.json"))
+        parts = json.loads(kit.read("stl-checks.json"))["parts"]
+        sample = "Air-front-sample.stl"
+        require(checks["revision"] == "D2.15 Air 01" and checks["physical_status"] == "NOT TESTED",
+                "unexpected Air study")
+        for name, row in {**parts, **checks["sample"]}.items():
+            require(hashlib.sha256(kit.read(name)).hexdigest() == row["sha256"], "Air STL mismatch")
+        for name in ("LICENSE", "CREDITS.txt", "THIRD_PARTY.md", sample, "air-checks.json",
+                     "views/Air.png", "views/D215.png", "views/front.png", "views/top.png",
+                     "views/rear.png", "views/open.png", "views/graphite.png"):
+            target = folder / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(kit.read(name))
+    require(page.count("<!--AIR_HOME-->") == page.count("<!--AIR_FILES-->") == 1, "missing Air navigation")
+    page = page.replace("<!--AIR_HOME-->", '<a id="back" href="../">← Атлас D2.15</a>').replace(
+        "<!--AIR_FILES-->", '<div id="files"><a download href="D215-Air-01.zip">Завантажити Air 01 · ZIP, 5,5 МБ</a>'
+        '<a download href="Air-front-sample.stl">Пробний фасад · STL</a>'
+        '<a href="views/graphite.png">Графіт · PNG</a><a href="air-checks.json">Перевірки геометрії</a></div>')
+    (folder / "index.html").write_text(page, encoding="utf-8", newline="\n")
+    require(check_html(dest, "air/index.html").downloads == {"D215-Air-01.zip", sample}, "Air downloads differ")
+
+
 def install_compact(dest, revision, previous):
     tag = revision.lower()
     manifest, routes = verify(ROOT, f"release/{tag}-manifest.json")
@@ -400,6 +428,8 @@ def install_compact(dest, revision, previous):
         require(route == "index.html" or not target.exists(), f"{revision} archive collision: {route}")
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
+    if "air/D215-Air-01.zip" in routes:
+        stage_air(dest)
     stage_comparison(dest, viewer, revision, routes, add_tab=False)
     redirect(dest / tag / "index.html", "../", revision+" · Enclosure Lab")
     home = check_html(dest, "index.html")

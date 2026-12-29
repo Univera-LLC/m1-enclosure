@@ -49,6 +49,42 @@ export async function checkAtlas(browser,base,manifest=active){
     await ready();
     assert.equal((await state()).revision,manifest.revision);
     assert.equal((await state()).view,'overview');
+    if(records['air/D215-Air-01.zip']){
+      const banner=page.locator('#air-update');
+      await banner.locator('img').evaluate(img=>img.decode());
+      await banner.click();
+      await page.locator('html[data-gpu="ready"]').waitFor();
+      assert.equal(page.url(),new URL('air/',base).href);
+      const select=async (id,n)=>{
+        const button=page.locator('#'+id+' button').nth(n);
+        await button.click();
+        assert.equal(await button.getAttribute('aria-pressed'),'true');
+      };
+      await select('revs',0);
+      assert.match(await page.locator('dd').first().innerText(),/^5 ·/);
+      await select('revs',1);
+      assert.match(await page.locator('dd').first().innerText(),/^43 ·/);
+      for(const n of [1,2,3,4,0])await select('views',n);
+      await select('colors',1);
+      await page.setViewportSize({width:390,height:844});
+      await painted();
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      const sample='Air-front-sample.stl';
+      const report=await (await page.request.get(new URL('air/air-checks.json',base).href)).json();
+      for(const name of ['D215-Air-01.zip',sample]){
+        const link=page.locator('#files a[download][href="'+name+'"]');
+        const res=await page.request.get(await link.evaluate(a=>a.href));
+        assert.equal(sha(await res.body()),name===sample?report.sample[name].sha256:records['air/'+name].sha256);
+      }
+      await page.goto(new URL('air/?render=static',base).href);
+      await page.locator('html[data-gpu="static"] #stage img').evaluate(img=>img.decode());
+      await select('revs',0);
+      await page.locator('#stage img[src="views/D215.png"]').evaluate(img=>img.decode());
+      await page.setViewportSize({width:1440,height:960});
+      await page.locator('#back').click();await ready();
+      assert.equal(page.url(),new URL(base).href);
+      console.log('Air 01: homepage, 5 views, revision switch, mobile, static fallback and both downloads passed.');
+    }
     assert.deepEqual(new Set(await page.locator('#tabs [data-view]').evaluateAll(els=>els.map(e=>e.dataset.view))),
       new Set(['overview','inside','rear','power','board','bottom','base','pcb']));
     await tab('inside');

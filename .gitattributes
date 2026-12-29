@@ -28,3 +28,4 @@ release/** -text
 *.png binary
 *.webp binary
 release/d2.15-atlas-site/index.html -diff
+release/air-01/home.html -diff
