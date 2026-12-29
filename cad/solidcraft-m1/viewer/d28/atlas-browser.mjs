@@ -9,7 +9,7 @@ const project=await read('../../../../project.json');
 const active=await read('../../../../'+project.published_manifest);
 
 export async function checkAtlas(browser,base,manifest=active){
-  const profile=manifest.revision==='D2.12', aligned=profile||manifest.revision==='D2.11', lower=aligned||manifest.revision==='D2.10', compact=lower||manifest.revision==='D2.9', trial=manifest.atlas_variant==='M2.5';
+  const channels=manifest.revision==='D2.13', profile=channels||manifest.revision==='D2.12', aligned=profile||manifest.revision==='D2.11', lower=aligned||manifest.revision==='D2.10', compact=lower||manifest.revision==='D2.9', trial=manifest.atlas_variant==='M2.5';
   const records={...manifest.files,...manifest.companion_files};
   if(manifest.revision==='D2.9'){
     const previous=await read('../../../../release/d2.8-m25-atlas-manifest.json');
@@ -18,13 +18,13 @@ export async function checkAtlas(browser,base,manifest=active){
       records[route]=previous.companion_files[route];
     }
   }
-  const evidence=await read((profile?'../d212/evidence/':aligned?'../d211/evidence/':lower?'../d210/evidence/':compact?'../d29/evidence/':trial?'./m25-evidence/':'./atlas-evidence/')+'geometry.json');
+  const evidence=await read((channels?'../d213/evidence/':profile?'../d212/evidence/':aligned?'../d211/evidence/':lower?'../d210/evidence/':compact?'../d29/evidence/':trial?'./m25-evidence/':'./atlas-evidence/')+'geometry.json');
   if(lower){
-    const older=await read(profile?'../d211/evidence/geometry.json':'../d29/evidence/geometry.json');
+    const older=await read(channels?'../d212/evidence/geometry.json':profile?'../d211/evidence/geometry.json':'../d29/evidence/geometry.json');
     const baseline=new Map(older.port_fit.ports.map(row=>[row.id,row]));
     assert.equal(baseline.size,8);
     for(const row of evidence.port_fit.ports){
-      const before=baseline.get(row.id), dz=profile?-1:row.id==='PD'?(aligned?-1.06:0):-1.5;
+      const before=baseline.get(row.id), dz=channels?0:profile?-1:row.id==='PD'?(aligned?-1.06:0):-1.5;
       const moved=(a,b)=>{assert.equal(a[0],b[0]);assert(Math.abs(a[1]-b[1]-dz)<.001,row.id);};
       moved(row.axis_xz_mm,before.axis_xz_mm);
       for(const [id,probe] of Object.entries(row.probes))moved(probe.xz_mm,before.probes[id].xz_mm);
@@ -103,7 +103,7 @@ export async function checkAtlas(browser,base,manifest=active){
         const center=evidence.trial_fit.pd_alignment.revisions['D2.11'];
         assert(Math.abs(center.pd_mouth_center_z_mm-center.ethernet_main_center_z_mm)<.006);
       }
-      for(const sheet of (profile?['height-comparison.svg']:['rear-panel.svg','power-mount.svg'])){
+      for(const sheet of (channels?['rear-channels.svg']:profile?['height-comparison.svg']:['rear-panel.svg','power-mount.svg'])){
         const href='reference/'+manifest.revision.toLowerCase()+'/'+sheet;
         assert(await page.locator('a[href="'+href+'"]').count()>0,href);
         const response=await page.request.get(new URL(href,base).href);
@@ -152,8 +152,22 @@ export async function checkAtlas(browser,base,manifest=active){
         assert((await state()).visible.includes('pcbscrews'),'old atlas still shows its original CAD');
       }else{
         assert.equal(await page.locator('#compact-fit').count(),1);
-        assert.equal(await page.locator('a[href="'+(profile?'d2.11/':aligned?'d2.10/':lower?'d2.9/':'d2.8/')+'"]').count()>0,true,'archive is reachable');
+        assert.equal(await page.locator('a[href="'+(channels?'d2.12/':profile?'d2.11/':aligned?'d2.10/':lower?'d2.9/':'d2.8/')+'"]').count()>0,true,'archive is reachable');
       }
+    }
+    if(channels){
+      const study=page.locator('#compact-fit');
+      await study.scrollIntoViewIfNeeded();
+      await study.locator('img').evaluate(img=>img.decode());
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth===document.documentElement.clientWidth));
+      await study.locator('#channel-closeup').click();await ready();await painted();
+      const groove=await state();
+      assert.deepEqual(groove.visible,['chassis']);
+      assert.deepEqual(groove.pose.split(',').slice(3).map(Number),[-49,56,9.5,4.5]);
+      await study.locator('#lid-channel').click();await ready();await painted();
+      const lid=await state();
+      assert.deepEqual(lid.visible,['lid']);
+      assert.deepEqual(lid.pose.split(',').slice(3).map(Number),[31,56,33.5,4.5]);
     }
     // The embedded screenshots must still provide the selected views when WebGL is unavailable.
     const staticPort=aligned?'pd':'tb';

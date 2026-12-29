@@ -1,4 +1,7 @@
 # D2.6 build inputs, relative to cad/solidcraft-m1. One file per line.
+# D2.13 is a separate trial. prototype-d213/build_d213.py and finish.py reuse
+# prototype-d212/{build_d212,verify_fit}.py, the D2.12 manifest and its frozen
+# print meshes, reports and board, plus D2.10 sample/pack and D2.13 kit notices.
 # D2.11 reuses the D2.10 feature construction and frozen D2.10 release. Its
 # checker and drawings use released D2.9/10 geometry plus the D2.11 exports.
 # D2.10 builds separately: prototype-d210/build_d210.py reuses the D2.9 builder

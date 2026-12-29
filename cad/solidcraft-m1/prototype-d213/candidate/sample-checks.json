@@ -1,0 +1,97 @@
+{
+  "revision": "D2.13",
+  "physical_status": "NOT TESTED",
+  "units": "mm",
+  "sample_mesh_sha256": "0d5c8ad1c72687a50f130abe2d90d763069e9a7e6316a4d65afab382bd1d9a83",
+  "source_base_sha256": "83d58ff06675ba00e26a0851df0c8775f79da04db17ee2252441c6e4de49230e",
+  "cad_report_sha256": "7327e6b5a712db9831a89dfb4c3f0e7078ef41922c86ac7c7add713b84452e2b",
+  "stl_checks_sha256": "25b577b74e5275df7f1f1757ec74ba1551cc711562f3b50d579df74dae4024d7",
+  "crop_registered_mm": [
+    [
+      -57.4,
+      -39.75,
+      5.95
+    ],
+    [
+      53.35,
+      -21.4,
+      12.0
+    ]
+  ],
+  "registered_to_bed_translation_mm": [
+    57.4,
+    39.75,
+    -6.0
+  ],
+  "size_xyz_mm": [
+    110.75,
+    18.35,
+    5.5
+  ],
+  "closed_shells": 1,
+  "registered_crop_symmetric_difference_mm3": 0.0,
+  "bearing_pitch_mm": 99.95,
+  "blind_depth_mm": 3.7,
+  "floor_under_pilot_mm": 1.8,
+  "pilot_nominal_diameter_mm": 3.2,
+  "printed_sections": [
+    {
+      "axis_xy_mm": [
+        -52.0,
+        -34.35
+      ],
+      "pocket_depth_mm": 3.7,
+      "plastic_under_mm": 1.8,
+      "land_z_mm": 11.5,
+      "pilot_bottom_z_mm": 7.8,
+      "section_diameter_range_mm": [
+        3.2,
+        3.2
+      ]
+    },
+    {
+      "axis_xy_mm": [
+        47.95,
+        -34.35
+      ],
+      "pocket_depth_mm": 3.7,
+      "plastic_under_mm": 1.8,
+      "land_z_mm": 11.5,
+      "pilot_bottom_z_mm": 7.8,
+      "section_diameter_range_mm": [
+        3.2,
+        3.2
+      ]
+    }
+  ],
+  "slice": {
+    "layers": 27,
+    "first_last_z_mm": [
+      0.2,
+      5.4
+    ],
+    "types": [
+      "Bridge infill",
+      "Custom",
+      "External perimeter",
+      "Internal infill",
+      "Perimeter",
+      "Solid infill",
+      "Top solid infill"
+    ],
+    "seam_position": "nearest",
+    "perimeter_generator": "arachne",
+    "bridge_regions": 2,
+    "warnings": [],
+    "toolpath_sha256": "2b08449c9346082a7b6409c7d1b1d15939cce6942d2c4bba4714b16b10070686",
+    "input_sha256": "0d5c8ad1c72687a50f130abe2d90d763069e9a7e6316a4d65afab382bd1d9a83"
+  },
+  "vendor_ini_sha256": "79992570253bcde938819785e9c5fa7226b88f74188b3efa11c6e2d556a74040",
+  "slicer": "PrusaSlicer-2.9.7 based on Slic3r (with GUI support)",
+  "presets": {
+    "printer": "Creality Ender-3 Pro (0.4 mm nozzle)",
+    "print": "0.20 mm NORMAL (0.4 mm nozzle) @CREALITY",
+    "filament": "Generic PETG @CREALITY"
+  },
+  "scope": "A/B bearing samples from the verified case base, supplied in bed orientation. No threading or brass is modeled. Trial short M2.5 OD3.5 × L2.5 insert; check the insert, real original screw, shoulder, ring and bottom clearance before printing or fitting the case. Offline slicer result only; no G-code published."
+}

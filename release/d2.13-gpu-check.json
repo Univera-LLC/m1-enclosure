@@ -1,0 +1,99 @@
+{
+  "artifact": {
+    "revision": "D2.13",
+    "route_count": 821,
+    "pages_sha256": "7c25cd4ca69727186ae5dcc190440cc02428732c43833c844bb6af2244bd2b89",
+    "index_sha256": "faeab20750aae37e272730f8bf9252f2678f43b4ba149454e0c91c63182a5b2c",
+    "suite_sha256": "d9e4842be91a2f5c0965c1c8b1859e0cc0d5529ec997c41e4118a73163db90de"
+  },
+  "result": {
+    "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.101.7085)",
+    "checks": [
+      {
+        "revision": "D2.13",
+        "views": 8,
+        "port_probes": 16,
+        "downloads": 11,
+        "shell_mm": [
+          167,
+          109.91,
+          32.9
+        ],
+        "static_gallery": true,
+        "mobile": true,
+        "service_motion": true
+      },
+      {
+        "revision": "D2.12",
+        "views": 8,
+        "port_probes": 16,
+        "downloads": 11,
+        "shell_mm": [
+          167,
+          109.91,
+          32.9
+        ],
+        "static_gallery": true,
+        "mobile": true,
+        "service_motion": true
+      },
+      {
+        "revision": "D2.11",
+        "views": 8,
+        "port_probes": 16,
+        "downloads": 11,
+        "shell_mm": [
+          167,
+          109.91,
+          33.9
+        ],
+        "static_gallery": true,
+        "mobile": true,
+        "service_motion": true
+      },
+      {
+        "revision": "D2.10",
+        "views": 8,
+        "port_probes": 16,
+        "downloads": 11,
+        "shell_mm": [
+          167,
+          109.91,
+          33.9
+        ],
+        "static_gallery": true,
+        "mobile": true,
+        "service_motion": true
+      },
+      {
+        "revision": "D2.9",
+        "views": 8,
+        "port_probes": 16,
+        "downloads": 11,
+        "shell_mm": [
+          167,
+          109.91,
+          35.4
+        ],
+        "static_gallery": true,
+        "mobile": true,
+        "service_motion": true
+      },
+      {
+        "revision": "D2.8",
+        "views": 8,
+        "port_probes": 16,
+        "downloads": 19,
+        "shell_mm": [
+          170,
+          111.91,
+          39
+        ],
+        "static_gallery": true,
+        "mobile": true,
+        "service_motion": true
+      }
+    ],
+    "d27_archive": "passed"
+  }
+}

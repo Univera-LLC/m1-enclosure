@@ -1,17 +1,17 @@
 # Rebuild the CAD and print kits
 
-The default build regenerates [D2.12](../cad/solidcraft-m1/prototype-d212/README.md) using the frozen public D2.11 inputs. To inspect or fit the released geometry, use the [full kit](../cad/solidcraft-m1/prototype-d212/candidate/d212-low-profile-cold-fit.zip), [native CAD](../cad/solidcraft-m1/prototype-d212/candidate/d212-workbench.sc) or [atlas](https://univera-llc.github.io/m1-enclosure/). A sample print or rebuild is not required.
+The default build regenerates [D2.13](../cad/solidcraft-m1/prototype-d213/README.md) using the frozen public D2.12 inputs and earlier fit references. To inspect or fit the released geometry, use the [full kit](../cad/solidcraft-m1/prototype-d213/candidate/d213-rear-channels.zip), [native CAD](../cad/solidcraft-m1/prototype-d213/candidate/d213-workbench.sc) or [atlas](https://univera-llc.github.io/m1-enclosure/). A sample print or rebuild is not required.
 
 To reproduce the engineering reports from source, install the pinned tools below and run in a new directory:
 
 ```powershell
 ./project.ps1 doctor -Profile cad
-./project.ps1 build -OutputPath build/d212-first
+./project.ps1 build -OutputPath build/d213-first
 ```
 
-The build writes the native workbench, both STEP files, four STLs, optional two-post sample, digital fit and slice reports, kit and dimensioned comparison into the selected directory. It never operates a printer or publishes the site. Dimensions exclude adhesive feet; the shell underside is at Z=6 mm in the registered board frame.
+The build writes the native workbench, both STEP files, four STLs, optional two-post sample, digital fit and slice reports, kit and rear channel sections into the selected directory under `kit/`. It never operates a printer or publishes the site. Dimensions exclude adhesive feet; the shell underside is at Z=6 mm in the registered board frame.
 
-The [D2.11](../cad/solidcraft-m1/prototype-d211/README.md) and [D2.8 sources](../cad/solidcraft-m1/prototype-d28/README.md) remain available. The external STL below is for historical D2.6/D2.7 rebuilds; D2.12 uses the released registered reference.
+The [D2.11](../cad/solidcraft-m1/prototype-d211/README.md) and [D2.8 sources](../cad/solidcraft-m1/prototype-d28/README.md) remain available. The external STL below is for historical D2.6/D2.7 rebuilds; D2.13 uses the released registered reference.
 
 ## Install the pinned tools
 

@@ -1,5 +1,7 @@
 # Sources and rights
 
+**D2.13 rear panel channels.** The [credits](cad/solidcraft-m1/prototype-d213/CREDITS.txt) and [independent terms](cad/solidcraft-m1/prototype-d213/THIRD_PARTY.md) accompany the revised base and lid. The panel, saddle, registered Mac and accessory references retain the D2.12 sources.
+
 **D2.11 aligned power input.** The [D2.11 credits](cad/solidcraft-m1/prototype-d211/CREDITS.txt) and [independent terms](cad/solidcraft-m1/prototype-d211/THIRD_PARTY.md) accompany the updated power saddle, rear panel and lid. The Mac and accessory references, insert samples and comparison imagery retain their original sources.
 
 **D2.10 lower enclosure.** The [credits](cad/solidcraft-m1/prototype-d210/CREDITS.txt) and [separate source terms](cad/solidcraft-m1/prototype-d210/THIRD_PARTY.md) accompany this kit. The Mac reference is translated from D2.9. The two-post sample is cut from the D2.10 base; the insert diameter gauge is unchanged from D2.8. Board, antenna, PCB and comparison sources retain the terms below.

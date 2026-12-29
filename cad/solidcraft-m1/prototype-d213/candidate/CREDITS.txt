@@ -1,0 +1,11 @@
+Mac mini M1 enclosure D2.13 · Enclosure Lab / Univera LLC
+
+Local unpowered fit trial. The project adds rear panel channels to the D2.12
+base and lid. The power saddle and panel are unchanged. No physical acceptance.
+
+Mac, ports, heatsink and antenna reference: Quinn Nelson / SnazzyLabs,
+“Shrink the M1 Mac mini!”, Printables 139893, CC BY-NC (version unspecified).
+The registered reference incorporates the project's port/fin reconstructions.
+3DParts: published M2.5 insert dimensions. CMTPD / Mini-560 are represented
+by project envelopes. Separate PCB v1 study: Yulii Maievskyi.
+Keep LICENSE and THIRD_PARTY.md with these files.

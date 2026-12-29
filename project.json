@@ -1,7 +1,7 @@
 {
-  "revision": "D2.12",
-  "cad": "cad/solidcraft-m1/prototype-d212",
+  "revision": "D2.13",
+  "cad": "cad/solidcraft-m1/prototype-d213",
   "viewer": "cad/solidcraft-m1/viewer/d28",
-  "first_fit": "cad/solidcraft-m1/prototype-d212/candidate/d212-low-profile-cold-fit.zip",
-  "published_manifest": "release/d2.12-manifest.json"
+  "first_fit": "cad/solidcraft-m1/prototype-d213/candidate/d213-rear-channels.zip",
+  "published_manifest": "release/d2.13-manifest.json"
 }

@@ -97,8 +97,8 @@ def stage_comparison(dest, viewer, revision, routes, add_tab=True):
     next(item for item in catalog["objects"] if item["id"] == "portrait")["photo"] = (
         "data:image/jpeg;base64," + base64.b64encode(photo).decode("ascii"))
     report = f"downloads/{revision.lower()}/fit-validation.json"
-    compact = revision in {"D2.9", "D2.10", "D2.11", "D2.12"}
-    case_size = load(routes[report])["bare_size_mm" if revision == "D2.12" else
+    compact = revision in {"D2.9", "D2.10", "D2.11", "D2.12","D2.13"}
+    case_size = load(routes[report])["bare_size_mm" if revision in {"D2.12", "D2.13"} else
                                     "bare_shell_size_xyz_mm" if compact else "assembled_size_xyz_mm"]
     label = revision
     if not compact and "reference/d2.8/m25/geometry.json" in routes:
@@ -415,14 +415,16 @@ def package(dest):
         return package_d28(dest)
     if revision == "D2.9":
         return package_d29(dest)
-    if revision not in {"D2.10","D2.11","D2.12"}:
+    if revision not in {"D2.10","D2.11","D2.12","D2.13"}:
         return package_legacy(dest)
     package_d29(dest, "release/d2.9-manifest.json")
     install_compact(dest, "D2.10", "D2.9")
-    if revision in {"D2.11","D2.12"}:
+    if revision in {"D2.11","D2.12","D2.13"}:
         install_compact(dest, "D2.11", "D2.10")
-    if revision == "D2.12":
+    if revision in {"D2.12", "D2.13"}:
         install_compact(dest, "D2.12", "D2.11")
+    if revision == "D2.13":
+        install_compact(dest, "D2.13", "D2.12")
 
 
 if __name__ == "__main__":

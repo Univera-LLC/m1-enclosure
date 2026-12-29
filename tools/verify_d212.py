@@ -1,39 +1,56 @@
-"""Bind the complete D2.12 kit, CAD reports, atlas and screenshots without a slicer or renderer."""
+"""Bind the D2.12 and D2.13 kits, CAD reports, atlas and screenshots without a slicer or renderer."""
 from zipfile import ZipFile
 
 from verify_d210 import GAUGE, SAMPLE
 from verify_d29 import PARTS, REPORTS, check_compact_atlas, digest
 from verify_release import load, require
 
-KIT = 'd212-low-profile-cold-fit.zip'
+KITS = {'D2.12':'d212-low-profile-cold-fit.zip','D2.13':'d213-rear-channels.zip'}
 
 
-def verify_profile(manifest,paths,previous,previous_scene):
-    D,R='downloads/d2.12/','reference/d2.12/'
+def verify_profile(manifest,paths,previous,previous_scene,fit_ref):
+    rev = manifest['revision']
+    channels = rev == 'D2.13'
+    slug = rev.lower().replace('.','')
+    D,R = f'downloads/{rev.lower()}/',f'reference/{rev.lower()}/'
+    variant = 'rear-channels' if channels else 'low-profile'
     def sha(route): return manifest['files'][route]['sha256']
     def d(n): return sha(D+n)
-    def prior(n): return previous['files']['downloads/d2.11/'+n]['sha256']
+    def prior(n): return previous['files']['downloads/'+previous['revision'].lower()+'/'+n]['sha256']
     reports=(*REPORTS,'sample-checks.json')
     cad,fit,stls,sliced,panel,sample=(load(paths[D+n]) for n in reports)
     scene,capture=(load(paths[R+n]) for n in ('geometry.json','posters.json'))
     src=scene['sources']
-    require(manifest['atlas_variant']=='low-profile' and manifest['kit_notices']==['LICENSE','THIRD_PARTY.md']
-            and all(r['revision']=='D2.12' for r in (manifest,cad,fit,stls,sliced,panel,sample,scene,capture))
+    require(manifest['atlas_variant']==variant and manifest['kit_notices']==['LICENSE','THIRD_PARTY.md']
+            and all(r['revision']==rev for r in (manifest,cad,fit,stls,sliced,panel,sample,scene,capture))
             and all(r['physical_status']=='NOT TESTED' for r in (manifest,cad,fit,stls,sliced,panel,sample,scene))
-            and fit['status']=='passed','wrong D2.12 revision or physical status')
+            and fit['status']=='passed',f'wrong {rev} revision or physical status')
     require(d(PARTS[2])==fit['measured_print_base_sha256']==scene['base_sha256']==sample['source_base_sha256'],'wrong printable base')
-    require(all(d(n)!=prior(n) for n in (*PARTS[:3],SAMPLE)) and all(d(n)==prior(n) for n in (PARTS[3],GAUGE))
+    changed = PARTS[2:] if channels else (*PARTS[:3],SAMPLE)
+    same = (*PARTS[:2],GAUGE) if channels else (PARTS[3],GAUGE)
+    require(all(d(n)!=prior(n) for n in changed) and all(d(n)==prior(n) for n in same)
             and [d(n) for n in PARTS]==[fit['measured_print_'+k+'_sha256'] for k in ('saddle','panel','base','lid')],
-            'incorrect D2.12 matched parts')
-    require(prior('cad-validation.json')==cad['baseline_cad_report_sha256'] and prior('fit-validation.json')==fit['baseline_fit_report_sha256']
+            f'incorrect {rev} matched parts')
+    if channels:
+        require(fit['rear_channels']==scene['trial_fit']['rear_channels'] and
+                all(r['straight_width_mm']==width and r['clearance_each_side_mm']==.18
+                    and len(r['center_sliced_width_by_bed_z_mm'])==layers
+                    for r,width,layers in [(fit['rear_channels'][PARTS[2]],2.76,11),
+                                           (fit['rear_channels'][PARTS[3]],2.96,9)]), 'wrong rear channels')
+        require(src['board_sha256']==previous_scene['sources']['board_sha256']
+                and fit['baseline_fit_report_sha256']==fit_ref['files']['downloads/d2.11/fit-validation.json']['sha256'],
+                'D2.12 registration or original fit reference changed')
+    else:
+        require(prior('fit-validation.json')==fit['baseline_fit_report_sha256']
+                and cad['board_registration_delta_xyz_mm']==cad['power_registration_delta_xyz_mm']==[0,0,-1]
+                and src['board_sha256']!=previous_scene['sources']['board_sha256'], 'wrong lowered board')
+    require(prior('cad-validation.json')==cad['baseline_cad_report_sha256']
             and src['prior_atlas_sha256']==previous_scene['assembly_sha256']
-            and cad['board_registration_delta_xyz_mm']==cad['power_registration_delta_xyz_mm']==[0,0,-1]
-            and cad['reference_nodes_checked_in_workbench']==59 and sha(R+'mac-board-reference.glb')==cad['owner_board_sha256']==src['board_sha256']
-            and src['board_sha256']!=previous_scene['sources']['board_sha256'], 'different baseline or board registration')
+            and cad['reference_nodes_checked_in_workbench']==59 and sha(R+'mac-board-reference.glb')==cad['owner_board_sha256']==src['board_sha256'], 'different baseline or board registration')
     require(d('cad-validation.json')==stls['cad_report_sha256']==sliced['cad_report_sha256']==sample['cad_report_sha256']
             ==fit['candidate_cad_report_sha256']==src['cad_report_sha256'] and d('fit-validation.json')==src['fit_report_sha256']
             and d('stl-checks.json')==src['stl_checks_sha256']==sample['stl_checks_sha256'], 'different CAD or fit evidence')
-    require(cad['readback']=={'d212-printable.step':4,'d212-assembly.step':16,'d212-workbench.sc':75}
+    require(cad['readback']=={slug+'-printable.step':4,slug+'-assembly.step':16,slug+'-workbench.sc':75}
             and cad['files_sha256']=={n:d(n) for n in cad['readback']}, 'wrong native assembly readbacks')
     require(cad['assembled_size_xyz_mm']==fit['bare_size_mm']==scene['size_xyz_mm']==[167,109.91,32.9]
             and len(fit['assembly_motions'])==4 and len(fit['air_corridors'])==21 and fit['seated_pairs']==136
@@ -51,7 +68,7 @@ def verify_profile(manifest,paths,previous,previous_scene):
     require(len(ports)==8 and ports.keys()==old.keys() and {k:p['axis_xz_mm'] for k,p in ports.items()}==fit['ports']['axes_xz_mm']
             and t['ports']==fit['ports'] and fit['ports']['pd_and_ethernet_opening_centers_z_mm']==[20.04]*2 and
             ports['PD']['opening_center_xz_mm'][1]==20.04 and ports['PD']['axis_xz_mm'][1]==20.14 and
-            all(abs(p['axis_xz_mm'][1]-old[k]['axis_xz_mm'][1]+1)<.001 and p['axis_xz_mm'][0]==old[k]['axis_xz_mm'][0]
+            all(abs(p['axis_xz_mm'][1]-old[k]['axis_xz_mm'][1]+(0 if channels else 1))<.001 and p['axis_xz_mm'][0]==old[k]['axis_xz_mm'][0]
                 for k,p in ports.items()),'wrong rear opening or PD alignment')
     require(t['power']==fit['power'] and [t['power'][k] for k in ('post_seated_mm','post_during_insertion_mm','mini_peg_clearance_mm')]
             ==[1.25,.55,.59] and src['translated_power_mesh_counts']=={'trigger':7,'buck':16,'socket':2}
@@ -61,8 +78,8 @@ def verify_profile(manifest,paths,previous,previous_scene):
             for n in PARTS) and panel['input_stl_sha256']==d(PARTS[1]) and sample['sample_mesh_sha256']==d(SAMPLE), 'wrong kit inputs')
     expected={n:d(n) for n in (*PARTS,GAUGE,SAMPLE,'LICENSE','THIRD_PARTY.md','CREDITS.txt','FIT-FIRST.md')}
     expected.update({'checks/'+n:d(n) for n in reports})
-    with ZipFile(paths[D+KIT]) as kit:
+    with ZipFile(paths[D+KITS[rev]]) as kit:
         require(sorted(kit.namelist())==sorted(expected),'wrong or duplicate kit entries')
         for name,signature in expected.items():
             require(digest(kit.read(name))==signature,'kit member differs: '+name)
-    check_compact_atlas(scene,capture,paths,stls,sha,D,R,'d212-overview.webp','low-profile full enclosure')
+    check_compact_atlas(scene,capture,paths,stls,sha,D,R,slug+'-overview.webp','rear panel channels' if channels else 'low-profile full enclosure')
